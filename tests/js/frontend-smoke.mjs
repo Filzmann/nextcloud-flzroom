@@ -21,7 +21,7 @@ for(const contract of ['name="reason"','minlength="10"','maxlength="500"','Keine
 for(const contract of ['const sequence = ++loadSequence','if (sequence !== loadSequence) return;','if (sequence === loadSequence) notice.error','let month = formatMonth(new Date())']) if(!sources.includes(contract)) throw new Error(`Monatsladevertrag fehlt: ${contract}`);
 for(const contract of ['class BookingTimeline','flz-room-day-schedule','gridTemplateRows = this.timeline.rows(points)','gridRow = `${this.timeline.line','points(bookings)','rows(points)']) if(!sources.includes(contract)) throw new Error(`Gemeinsamer Zeitachsenvertrag fehlt: ${contract}`);
 for(const contract of ['this.opener = document.activeElement','this.errorNode','showError(error, fallback)','this.opener?.focus()']) if(!sources.includes(contract)) throw new Error(`Dialogvertrag fehlt: ${contract}`);
-const context={window:{},Date,String,Set,Math,Number,TypeError}; runInNewContext(wallTimeSource,context,{filename:fileURLToPath(new URL('../../js/modules/booking-wall-time.js',import.meta.url))}); runInNewContext(timelineSource,context,{filename:fileURLToPath(new URL('../../js/modules/booking-timeline.js',import.meta.url))}); runInNewContext(calendarSource,context,{filename:fileURLToPath(new URL('../../js/components/month-calendar.js',import.meta.url))}); runInNewContext(dialogSource,context,{filename:fileURLToPath(new URL('../../js/components/booking-dialog.js',import.meta.url))}); const calculator=new context.window.FlzRoom.BookingTimeline();
+const context={window:{},Date,String,Set,Math,Number,TypeError,Intl}; runInNewContext(wallTimeSource,context,{filename:fileURLToPath(new URL('../../js/modules/booking-wall-time.js',import.meta.url))}); runInNewContext(timelineSource,context,{filename:fileURLToPath(new URL('../../js/modules/booking-timeline.js',import.meta.url))}); runInNewContext(calendarSource,context,{filename:fileURLToPath(new URL('../../js/components/month-calendar.js',import.meta.url))}); runInNewContext(dialogSource,context,{filename:fileURLToPath(new URL('../../js/components/booking-dialog.js',import.meta.url))}); const calculator=new context.window.FlzRoom.BookingTimeline();
 const timeline=calculator.points([
     {startsAt:'2026-07-13T08:00:00',endsAt:'2026-07-13T09:00:00'},
     {startsAt:'2026-07-13T10:00:00',endsAt:'2026-07-13T11:00:00'},
@@ -36,6 +36,17 @@ if(calculator.minute(offsetTimestamp)!==185) throw new Error('Die Zeitachse vers
 if(calendar.dateKey(offsetTimestamp)!=='2026-08-02'||calendar.time(offsetTimestamp)!=='03:05') throw new Error('Der Kalender verschiebt fachliche Buchungszeiten in die Browserzeitzone.');
 const localParts=dialog.localParts(offsetTimestamp);
 if(localParts.date!=='2026-08-02'||localParts.time!=='03:05') throw new Error('Der Bearbeitungsdialog verschiebt fachliche Buchungszeiten in die Browserzeitzone.');
+// ROOM-L10N: Wochentags-/Datumsnamen folgen der Nextcloud-Locale (Fallback de), nicht hartkodiertem Deutsch.
+const l10nDate=new Date(2026,7,2); // 02.08.2026
+const deLabel=calendar.dayLabelText(l10nDate);
+const expectedDe=`${new Intl.DateTimeFormat('de',{weekday:'short'}).format(l10nDate)}, ${new Intl.DateTimeFormat('de',{day:'2-digit',month:'2-digit'}).format(l10nDate)}`;
+if(deLabel!==expectedDe) throw new Error(`Fallback-Locale de fehlt: ${deLabel} != ${expectedDe}`);
+const enContext={window:{OC:{getLocale:()=>'en'}},Date,String,Set,Math,Number,TypeError,Intl};
+runInNewContext(calendarSource,enContext,{filename:fileURLToPath(new URL('../../js/components/month-calendar.js',import.meta.url))});
+const calEn=Object.create(enContext.window.FlzRoom.MonthCalendar.prototype);
+const enLabel=calEn.dayLabelText(l10nDate);
+const expectedEn=`${new Intl.DateTimeFormat('en',{weekday:'short'}).format(l10nDate)}, ${new Intl.DateTimeFormat('en',{day:'2-digit',month:'2-digit'}).format(l10nDate)}`;
+if(enLabel!==expectedEn||enLabel===deLabel) throw new Error(`Locale en wird nicht verwendet: ${enLabel} != ${expectedEn}`);
 const workflowContext={window:{confirm:()=>true,prompt:()=> 'Abgestimmter organisatorischer Raumkonflikt.'}}; runInNewContext(workflowSource,workflowContext,{filename:fileURLToPath(new URL('../../js/modules/booking-workflow.js',import.meta.url))}); const calls=[];
 const workflow=new workflowContext.window.FlzRoom.BookingWorkflow({
     repository:{createBooking:async(payload)=>calls.push(['create',payload]),updateBooking:async(id,payload)=>calls.push(['update',id,payload]),deleteBooking:async(id,payload)=>calls.push(['delete',id,payload])},

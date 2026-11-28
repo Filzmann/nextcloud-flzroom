@@ -113,14 +113,11 @@ produktübergreifender Werbung.
 
 ### ROOM-L10N – Oberfläche und Kalenderdarstellung lokalisieren
 
-Status seit 17. September 2026: Die Umsetzung beginnt erst nach allen höher
-priorisierten Roadmap-Aufgaben und einer erneuten ausdrücklichen Freigabe des
-Root-Vorhabens `ZM-06`. Neue Funktionen und Codeänderungen berücksichtigen
-die spätere Lokalisierbarkeit an den jeweils berührten Stellen, lösen aber
-keine flächige Umstellung oder Übersetzungsimplementierung aus.
-
-Bei der späteren Umsetzung werden sichtbare Texte sowie Monats- und
-Wochentagsnamen app-lokal auf Nextcloud-l10n umgestellt; ISO-Zeiträume,
-5-Minuten-Raster, Zweck-Schlüssel, Raum-IDs und API-Werte bleiben
-sprachneutral. Konfigurierte Titel und Raumnamen werden nicht automatisch
-übersetzt.
+**Erledigt 28. November 2026** (ZM-06-Freigabe Simon): Sichtbare Texte laufen
+bereits über Nextcloud-l10n mit vollständigen `en`/`en_GB`-Katalogen (131 Schlüssel,
+Rohtext-Gate via `L10nCatalogContractTest`). Neu hinzugekommen: Wochentags- und
+Datumsnamen der Monatsmatrix sowie die Datumsformatierung im Admin-Overlay folgen
+jetzt der Nextcloud-Nutzerlocale (`OC.getLocale()` + `Intl.DateTimeFormat`) statt
+hartkodiertem Deutsch. ISO-Zeiträume, 5-Minuten-Raster, Zweck-Schlüssel, Raum-IDs
+und API-Werte bleiben sprachneutral; konfigurierte Titel und Raumnamen werden nicht
+automatisch übersetzt.
