@@ -3,8 +3,11 @@
     const translate = typeof t === 'function' ? t : (_app, text, params) => Object.entries(params || {}).reduce((s, [k, v]) => s.split('{' + k + '}').join(String(v)), text)
 
 
-    const dayNames = ['So.', 'Mo.', 'Di.', 'Mi.', 'Do.', 'Fr.', 'Sa.'];
     const pad = value => String(value).padStart(2, '0');
+    // ZM-06/ROOM-L10N: Wochentags- und Datumsnamen folgen der Nextcloud-Nutzerlocale, nicht hartkodiertem Deutsch.
+    const locale = () => String((window.OC && typeof window.OC.getLocale === 'function' && window.OC.getLocale()) || 'de').replace('_', '-');
+    const dayName = index => new Intl.DateTimeFormat(locale(), {weekday: 'short'}).format(new Date(2024, 0, 7 + index)); // 07.01.2024 war ein Sonntag
+    const formatDayLabel = date => `${dayName(date.getDay())}, ${new Intl.DateTimeFormat(locale(), {day: '2-digit', month: '2-digit'}).format(date)}`;
 
     /**
      * Zweck: Rendert die Monatsmatrix mit einer gemeinsamen vertikalen Zeitachse je Tag.
@@ -71,11 +74,15 @@
             return row;
         }
 
+        dayLabelText(date) {
+            return formatDayLabel(date);
+        }
+
         dayLabel(date, month, day, holiday) {
             const label = document.createElement('th');
             label.scope = 'row';
             const value = document.createElement('strong');
-            value.textContent = `${dayNames[date.getDay()]}, ${pad(day)}.${pad(month)}.`;
+            value.textContent = this.dayLabelText(date);
             label.append(value);
             if (holiday) {
                 const note = document.createElement('small');

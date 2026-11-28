@@ -8,6 +8,12 @@
 
 ## Unreleased
 
+- ROOM-L10N (ZM-06-Freigabe 28.11.2026): Wochentags- und Datumsnamen der
+  Monatsmatrix sowie Datumsformatierung im Admin-Overlay folgen der
+  Nextcloud-Nutzerlocale (`OC.getLocale()` + `Intl.DateTimeFormat`) statt
+  hartkodiertem Deutsch; sichtbare Texte waren bereits vollständig über
+  l10n mit en/en_GB-Katalogen lokalisiert.
+
 - „Erste Schritte“-Karte im Adminbereich: Solange kein Raum existiert, weist eine
   Hinweis-Karte auf die Erstinbetriebnahme hin (ersten Raum anlegen,
   Standard-Rechtezuordnung über die Organigrammrollen, temporäre Admin-Freigabe
