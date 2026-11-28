@@ -13,7 +13,7 @@ spl_autoload_register(static function (string $class) use ($appRoot, $workspaceR
         // Contract tests exercise the real optional provider through this test-only boundary.
         'OCA\\FlzOrganization\\' => $workspaceRoot . '/flz_organization/lib/',
         'OCA\\FlzDataProtection\\' => $appRoot . '/tests/stubs/FlzDataProtection/',
-        'OCA\\LocalBase\\Tests\\' => $workspaceRoot . '/localbase/tests/',
+        'OCA\\LocalBase\\Tests\\' => $workspaceRoot . '/test-harness/',
     ];
 
     foreach ($mappings as $prefix => $root) {
