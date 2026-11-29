@@ -8,6 +8,18 @@
 
 ## Unreleased
 
+- Standalone-Permissions-Fallback ohne `flz_organization` (Freigabe Simon
+  29.11.2026, ROOM-STORE-03 Abschnitt 5): Ohne gueltigem
+  Organization-Snapshot entscheidet die native Nextcloud-App-Aktivierung
+  pro Gruppe (`IAppManager::isEnabledForUser('flzroom', $sessionUser)`)
+  serverseitig in `RoomAccessService` ueber die Nutzungsrechte Raumplan
+  lesen, eigene Buchungen verwalten und freie Buchungstitel lesen.
+  Raumverwaltung ohne Organization bleibt nativen Nextcloud-Admins
+  vorbehalten; Fremdeingriff, Rechtematrix, Retention und Admin-Vollzugriff
+  ohne Organization bleiben deny / fail-closed. Mit gueltigem
+  Organization-Snapshot ist die bestehende Rollenlogik unveraendert.
+  TDD-Nachweis: `tests/Service/RoomAccessStandaloneFallbackTest.php`.
+
 - ROOM-L10N (ZM-06-Freigabe 28.11.2026): Wochentags- und Datumsnamen der
   Monatsmatrix sowie Datumsformatierung im Admin-Overlay folgen der
   Nextcloud-Nutzerlocale (`OC.getLocale()` + `Intl.DateTimeFormat`) statt
