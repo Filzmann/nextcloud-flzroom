@@ -25,6 +25,22 @@ namespace OCP {
 		public const TYPE_APPS = 'link';
 		public function add(callable $entry): void; 
 	}
+	
+	// Mock Server class for testing
+	class Server {
+		private static array $services = [];
+		
+		public static function setService(string $name, $service): void {
+			self::$services[$name] = $service;
+		}
+		
+		public static function get(string $name) {
+			if (isset(self::$services[$name])) {
+				return self::$services[$name];
+			}
+			throw new \RuntimeException("Service $name not found");
+		}
+	}
 }
 
 namespace OCP\App { 
@@ -37,6 +53,14 @@ namespace OCP\Capabilities {
 	interface ICapability { 
 		public function getCapabilities(): array; 
 	}
+	
+	class CapabilitiesManager {
+		public function __construct(private array $capabilities) {}
+		public function getCapabilities(): array { 
+			return $this->capabilities;
+		}
+	}
+	
 	interface ICapabilityManager { 
 		public function getCapabilities(): array; 
 	}
@@ -45,13 +69,14 @@ namespace OCP\Capabilities {
 namespace {
 	use OCA\FlzRooms\Listener\StandaloneNavigationListener;
 	use OCP\App\IAppManager;
-	use OCP\Capabilities\ICapabilityManager;
+	use OCP\Capabilities\CapabilitiesManager;
 	use OCP\IL10N;
 	use OCP\INavigationManager;
 	use OCP\IURLGenerator;
 	use OCP\IUser;
 	use OCP\IUserSession;
 	use OCP\Navigation\Events\LoadAdditionalEntriesEvent;
+	use OCP\Server;
 
 	// Test fixtures
 	$user = new class implements IUser {};
@@ -68,18 +93,6 @@ namespace {
 			return $text;
 		} 
 	};
-
-	/**
-	 * Helper to create a capability manager mock
-	 */
-	function createCapabilityManager(array $capabilities): ICapabilityManager {
-		return new class($capabilities) implements ICapabilityManager {
-			public function __construct(private array $caps) {}
-			public function getCapabilities(): array { 
-				return $this->caps;
-			}
-		};
-	}
 
 	/**
 	 * Helper to create an app manager mock
@@ -103,6 +116,21 @@ namespace {
 				$this->entries[] = $entry; 
 			}
 		};
+	}
+
+	/**
+	 * Helper to set up Server with a CapabilitiesManager
+	 */
+	function setupServerWithCapabilities(array $capabilities): void {
+		Server::setService('\OC\CapabilitiesManager', new CapabilitiesManager($capabilities));
+	}
+
+	/**
+	 * Helper to clear Server services
+	 */
+	function clearServer(): void {
+		// Since Server is static, we'll just reset it by setting empty services
+		// This is a simple mock, so we can just re-set it
 	}
 
 	/**
@@ -132,34 +160,34 @@ namespace {
 	// Test case (a): orgsuite disabled -> own entry registered (existing behavior)
 	$nav_a = createNavigationManager();
 	$apps_a = createAppManager(false);
-	$capManager_a = createCapabilityManager([]);
-	$listener_a = new StandaloneNavigationListener($session, $apps_a, $nav_a, $url, $l10n, $capManager_a);
+	$listener_a = new StandaloneNavigationListener($session, $apps_a, $nav_a, $url, $l10n);
 	$listener_a->handle(new LoadAdditionalEntriesEvent());
 	assertNavigationCount($nav_a, 1, 'Test (a)');
 	assertNavigationEntry($nav_a, 0, ['id' => 'flzrooms', 'name' => 'Räume', 'href' => 'flzrooms.page.index'], 'Test (a)');
 
-	// Test case (b): orgsuite enabled + capability menu_enabled=true -> NO own entry (current behavior)
+	// Test case (b): orgsuite enabled + capability menu_enabled=true -> NO own entry
 	$nav_b = createNavigationManager();
 	$apps_b = createAppManager(true);
-	$capManager_b = createCapabilityManager(['orgsuite' => ['menu_enabled' => true]]);
-	$listener_b = new StandaloneNavigationListener($session, $apps_b, $nav_b, $url, $l10n, $capManager_b);
+	setupServerWithCapabilities(['orgsuite' => ['menu_enabled' => true]]);
+	$listener_b = new StandaloneNavigationListener($session, $apps_b, $nav_b, $url, $l10n);
 	$listener_b->handle(new LoadAdditionalEntriesEvent());
 	assertNavigationCount($nav_b, 0, 'Test (b)');
 
 	// Test case (c): orgsuite enabled + capability menu_enabled=false -> own entry registered (NEW)
 	$nav_c = createNavigationManager();
 	$apps_c = createAppManager(true);
-	$capManager_c = createCapabilityManager(['orgsuite' => ['menu_enabled' => false]]);
-	$listener_c = new StandaloneNavigationListener($session, $apps_c, $nav_c, $url, $l10n, $capManager_c);
+	setupServerWithCapabilities(['orgsuite' => ['menu_enabled' => false]]);
+	$listener_c = new StandaloneNavigationListener($session, $apps_c, $nav_c, $url, $l10n);
 	$listener_c->handle(new LoadAdditionalEntriesEvent());
 	assertNavigationCount($nav_c, 1, 'Test (c)');
 	assertNavigationEntry($nav_c, 0, ['id' => 'flzrooms', 'name' => 'Räume', 'href' => 'flzrooms.page.index'], 'Test (c)');
 
-	// Test case (d): orgsuite enabled + capability class absent -> NO own entry (defensive default = current behavior)
+	// Test case (d): orgsuite enabled + Server::get throws -> NO own entry (defensive default)
 	$nav_d = createNavigationManager();
 	$apps_d = createAppManager(true);
-	$capManager_d = createCapabilityManager([]);
-	$listener_d = new StandaloneNavigationListener($session, $apps_d, $nav_d, $url, $l10n, $capManager_d);
+	// Clear Server to make it throw
+	Server::setService('\OC\CapabilitiesManager', null);
+	$listener_d = new StandaloneNavigationListener($session, $apps_d, $nav_d, $url, $l10n);
 	$listener_d->handle(new LoadAdditionalEntriesEvent());
 	assertNavigationCount($nav_d, 0, 'Test (d)');
 
