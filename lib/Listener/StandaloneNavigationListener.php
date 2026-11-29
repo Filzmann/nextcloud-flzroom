@@ -5,14 +5,15 @@ declare(strict_types=1);
 namespace OCA\FlzRooms\Listener;
 
 use OCP\App\IAppManager;
-use OCP\Capabilities\ICapabilityManager;
 use OCP\EventDispatcher\Event;
-use OCP\IL10N;
 use OCP\EventDispatcher\IEventListener;
+use OCP\IL10N;
 use OCP\IURLGenerator;
 use OCP\IUserSession;
 use OCP\Navigation\Events\LoadAdditionalEntriesEvent;
 use OCP\INavigationManager;
+use OCP\Server;
+use Throwable;
 
 /** @template-implements IEventListener<LoadAdditionalEntriesEvent> */
 final class StandaloneNavigationListener implements IEventListener {
@@ -23,15 +24,14 @@ final class StandaloneNavigationListener implements IEventListener {
         private IAppManager $appManager,
         private INavigationManager $navigation,
         private IURLGenerator $url,
-        private ?IL10N $l10n = null,
-        private ?ICapabilityManager $capabilityManager = null,
+        private IL10N $l10n,
     ) {
     }
 
     /** Lokalisierung fachlicher Texte; im Test ohne IL10N identity. */
     private function t(string $text): string
     {
-        return $this->l10n?->t($text) ?? $text;
+        return $this->l10n->t($text);
     }
 
     public function handle(Event $event): void {
@@ -39,31 +39,33 @@ final class StandaloneNavigationListener implements IEventListener {
         $user = $this->userSession->getUser();
         if ($user === null) return;
         
-        // Check if orgsuite is enabled for this user
-        $orgsuiteEnabled = $this->appManager->isEnabledForUser(self::SUITE_APP_ID, $user);
-        
-        // If orgsuite is NOT enabled, register own entry (existing behavior)
-        if (!$orgsuiteEnabled) {
+        // If orgsuite is NOT enabled for this user, show our own navigation entry
+        if (!$this->appManager->isEnabledForUser(self::SUITE_APP_ID, $user)) {
             $this->registerOwnNavigation();
             return;
         }
-        
-        // orgsuite IS enabled: check the SuiteMenuCapability
-        // Defensive: if capability manager is not available or capability is absent/errored, 
-        // default to current behavior (NO own entry)
+
+        // OrgSuite IS enabled for this user
+        // Check the SuiteMenuCapability: if menu_enabled === false, show our own entry
+        // If capability is missing or throws, default to current behavior (no entry)
         try {
-            $capabilities = $this->capabilityManager?->getCapabilities() ?? [];
-            $menuEnabled = $capabilities['orgsuite']['menu_enabled'] ?? true;
+            /** @var \OC\CapabilitiesManager $manager */
+            $manager = Server::get('\OC\CapabilitiesManager');
+            $capabilities = $manager->getCapabilities();
             
-            // Consumer rule: register own entry if menu_enabled === false
-            // If menu_enabled is true (or missing/true by default), do NOT register
-            if ($menuEnabled === false) {
+            // Defensively check for the orgsuite capability and menu_enabled flag
+            if (isset($capabilities['orgsuite']['menu_enabled']) 
+                && $capabilities['orgsuite']['menu_enabled'] === false) {
                 $this->registerOwnNavigation();
+                return;
             }
-        } catch (\Throwable) {
-            // Capability query failed (class absent, throws, etc.) -> defensive default
-            // NO own entry (current behavior)
+        } catch (Throwable) {
+            // Capability access failed (old orgsuite version, missing class, etc.)
+            // Default to current behavior: don't show our own entry
         }
+
+        // Default: orgsuite is enabled and (capability missing or menu_enabled !== false)
+        // Don't show our own entry, orgsuite handles navigation
     }
     
     /** Register the app's own navigation entry. */
