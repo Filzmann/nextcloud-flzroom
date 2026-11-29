@@ -13,7 +13,7 @@ namespace OCP\Config {
 namespace Psr\Log { interface LoggerInterface { public function warning(string $message, array $context=[]):void; } }
 
 namespace {
-    use OCA\FlzRoom\Service\RoomAdminLayoutService;
+    use OCA\FlzRooms\Service\RoomAdminLayoutService;
 
     $config = new class implements OCP\Config\IUserConfig {
         public array $values=[];
@@ -30,14 +30,14 @@ namespace {
     if ($saved['scopes']['main']['order'][0] !== 'demo' || $saved['scopes']['main']['collapsed'] !== ['demo']) throw new RuntimeException('Persönliche Kartenanordnung wird nicht gespeichert.');
     if ($service->personalDataForUid('admin') !== $saved) throw new RuntimeException('Gespeichertes Adminlayout ist nicht subjectgebunden projizierbar.');
     if ($service->personalDataForUid('other') !== null) throw new RuntimeException('Ein nicht gespeichertes Standardlayout wurde als Personendate projiziert.');
-    $config->values['legacy']['flzroom']['admin_dashboard_layout'] = ['version'=>1,'scopes'=>['main'=>['order'=>['retention','demo','rooms'],'collapsed'=>['retention','demo']]],'organigram'=>['zoom'=>100]];
+    $config->values['legacy']['flzrooms']['admin_dashboard_layout'] = ['version'=>1,'scopes'=>['main'=>['order'=>['retention','demo','rooms'],'collapsed'=>['retention','demo']]],'organigram'=>['zoom'=>100]];
     if ($service->layout('legacy') !== ['version'=>1,'scopes'=>['main'=>['order'=>['demo','rooms'],'collapsed'=>['demo']]],'organigram'=>['zoom'=>100]]) throw new RuntimeException('Alte Retention-Karte wird nicht verlustarm aus dem persönlichen Layout entfernt.');
     try {
         $service->save('admin',['version'=>1,'scopes'=>['main'=>['order'=>['unknown'],'collapsed'=>[]]],'organigram'=>['zoom'=>100]]);
         throw new RuntimeException('Unbekannte Admin-Karte wurde akzeptiert.');
     } catch (InvalidArgumentException) {
     }
-    $config->values['broken']['flzroom']['admin_dashboard_layout'] = ['version'=>2];
+    $config->values['broken']['flzrooms']['admin_dashboard_layout'] = ['version'=>2];
     try {
         $service->personalDataForUid('broken');
         throw new RuntimeException('Ungültiges persönliches Layout wurde als fehlender Wert behandelt.');
@@ -46,13 +46,13 @@ namespace {
     if ($logger->warnings === []) throw new RuntimeException('Ungültiges persönliches Layout wird nicht diagnostizierbar ausgeschlossen.');
     if ($service->layout('other') !== $default) throw new RuntimeException('Persönliche Layouts sind nicht getrennt.');
     $reset = $service->reset('admin');
-    if ($reset !== $default || isset($config->values['admin']['flzroom']['admin_dashboard_layout'])) throw new RuntimeException('Self-Reset löscht das eigene Layout nicht und liefert nicht das Standardlayout.');
+    if ($reset !== $default || isset($config->values['admin']['flzrooms']['admin_dashboard_layout'])) throw new RuntimeException('Self-Reset löscht das eigene Layout nicht und liefert nicht das Standardlayout.');
     $service->save('admin', $saved);
     $service->deleteForUser('admin');
-    if (isset($config->values['admin']['flzroom']['admin_dashboard_layout'])) throw new RuntimeException('Kontolöschung löscht das Layout des Kontoinhabers nicht.');
+    if (isset($config->values['admin']['flzrooms']['admin_dashboard_layout'])) throw new RuntimeException('Kontolöschung löscht das Layout des Kontoinhabers nicht.');
     $service->save('admin', $saved);
     $service->save('other', $saved);
     $service->deleteAll();
-    if (($config->values['admin']['flzroom'] ?? null) !== null || ($config->values['other']['flzroom'] ?? null) !== null) throw new RuntimeException('App-Deinstallation löscht nicht alle persönlichen Layouts der App.');
-    echo "Filzmann Raumplaner admin layout test passed\n";
+    if (($config->values['admin']['flzrooms'] ?? null) !== null || ($config->values['other']['flzrooms'] ?? null) !== null) throw new RuntimeException('App-Deinstallation löscht nicht alle persönlichen Layouts der App.');
+    echo "Filzmann Rooms admin layout test passed\n";
 }

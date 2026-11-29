@@ -1,10 +1,10 @@
 (function() {
     'use strict';
 
-    const shared = window.OCA.FlzRoom?.Shared?.ui;
-    if (!shared?.AdminAccessOverlay || !window.OCA.FlzRoom?.Shared?.api?.ApiClient) return;
+    const shared = window.OCA.FlzRooms?.Shared?.ui;
+    if (!shared?.AdminAccessOverlay || !window.OCA.FlzRooms?.Shared?.api?.ApiClient) return;
 
-    const client = new window.OCA.FlzRoom.Shared.api.ApiClient({ appId: 'flzroom' });
+    const client = new window.OCA.FlzRooms.Shared.api.ApiClient({ appId: 'flzrooms' });
 
     new shared.AdminAccessOverlay({
         overlayId: 'flz-room-admin-access-overlay',

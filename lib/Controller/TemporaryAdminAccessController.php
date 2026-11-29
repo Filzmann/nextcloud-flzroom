@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace OCA\FlzRoom\Controller;
+namespace OCA\FlzRooms\Controller;
 
 use DateTimeInterface;
 use InvalidArgumentException;
-use OCA\FlzRoom\AppInfo\AppId;
-use OCA\FlzRoom\Service\TemporaryAdminAccessDeniedException;
-use OCA\FlzRoom\Service\TemporaryAdminAccessService;
+use OCA\FlzRooms\AppInfo\AppId;
+use OCA\FlzRooms\Service\TemporaryAdminAccessDeniedException;
+use OCA\FlzRooms\Service\TemporaryAdminAccessService;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;

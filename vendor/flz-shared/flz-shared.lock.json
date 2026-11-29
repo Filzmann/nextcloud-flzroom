@@ -1,14 +1,14 @@
 {
     "schema": 1,
-    "app_id": "flzroom",
-    "app_namespace": "FlzRoom",
-    "php_namespace": "OCA\\FlzRoom\\Vendor\\Filzmann\\Shared",
-    "browser_global": "window.OCA.FlzRoom.Shared",
+    "app_id": "flzrooms",
+    "app_namespace": "FlzRooms",
+    "php_namespace": "OCA\\FlzRooms\\Vendor\\Filzmann\\Shared",
+    "browser_global": "window.OCA.FlzRooms.Shared",
     "packages": {
         "php": {
             "name": "filzmann/shared-runtime",
-            "version": "0.2.0",
-            "sha256": "ff892d12d9196d5a7b41b2b303f25cd3e458e8aa2092cb7db6a942a5fa3a187d"
+            "version": "0.3.0",
+            "sha256": "dca70d390fc47bef9b67bf219b50a664a3581be01e8b953d5d972648e9a8c130"
         },
         "browser": {
             "name": "@filzmann/shared-browser",

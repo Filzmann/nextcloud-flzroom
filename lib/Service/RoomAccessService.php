@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace OCA\FlzRoom\Service;
+namespace OCA\FlzRooms\Service;
 
-use OCA\FlzRoom\AppInfo\AppId;
-use OCA\FlzRoom\Model\Booking;
+use OCA\FlzRooms\AppInfo\AppId;
+use OCA\FlzRooms\Model\Booking;
 use OCP\App\IAppManager;
 use OCP\IGroupManager;
 use OCP\IUser;

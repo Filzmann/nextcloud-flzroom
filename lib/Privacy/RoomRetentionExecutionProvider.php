@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace OCA\FlzRoom\Privacy;
+namespace OCA\FlzRooms\Privacy;
 
 use DateInterval;
 use DateTimeImmutable;
-use OCA\FlzRoom\AppInfo\AppId;
-use OCA\FlzRoom\Model\Booking;
-use OCA\FlzRoom\Repository\BookingRepository;
-use OCA\FlzRoom\Repository\RetentionHoldRepository;
-use OCA\FlzRoom\Repository\TemporaryAdminAccessRepository;
-use OCA\FlzRoom\Service\RoomRetentionPolicyService;
+use OCA\FlzRooms\AppInfo\AppId;
+use OCA\FlzRooms\Model\Booking;
+use OCA\FlzRooms\Repository\BookingRepository;
+use OCA\FlzRooms\Repository\RetentionHoldRepository;
+use OCA\FlzRooms\Repository\TemporaryAdminAccessRepository;
+use OCA\FlzRooms\Service\RoomRetentionPolicyService;
 use OCA\FlzDataProtection\PublicApi\V2\RetentionExecutionBatch;
 use OCA\FlzDataProtection\PublicApi\V2\RetentionExecutionCandidate;
 use OCA\FlzDataProtection\PublicApi\V2\RetentionExecutionPage;
@@ -27,7 +27,7 @@ final class RoomRetentionExecutionProvider implements RetentionExecutionProvider
     public const BOOKING_POLICY_ID='room_booking_delete';
     public const ADMIN_HISTORY_POLICY_ID='temporary_admin_access_history_delete';
     public function __construct(private BookingRepository $bookings,private TemporaryAdminAccessRepository $adminHistory,private RetentionHoldRepository $holds,private RoomRetentionPolicyService $policy,private IDBConnection $db){}
-    public function descriptor():RetentionExecutionProviderDescriptor{return new RetentionExecutionProviderDescriptor(AppId::VALUE,'Filzmann Raumplaner','2.0',100);}
+    public function descriptor():RetentionExecutionProviderDescriptor{return new RetentionExecutionProviderDescriptor(AppId::VALUE,'Filzmann Rooms','2.0',100);}
     public function policies():array{$current=$this->policy->policy();$version='2.'.(int)$current['revision'];return[
         new RetentionExecutionPolicy(self::BOOKING_POLICY_ID,'Raumbuchungen','Vollständige Löschung nach app-lokaler Frist','COMPLETED_AT',$current['durationPeriod'],'DELETE',$version),
         new RetentionExecutionPolicy(self::ADMIN_HISTORY_POLICY_ID,'Adminfreigabehistorie','Vollständige Löschung sechs Monate nach tatsächlichem Ende','COMPLETED_AT','P6M','DELETE',$version),

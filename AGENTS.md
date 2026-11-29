@@ -1,19 +1,19 @@
-# AGENTS.md - Filzmann Raumplaner
+# AGENTS.md - Filzmann Rooms
 
 ## Projekt
 
-- Lokalisierung (ZM-06): Sichtbare Texte ausschließlich über Nextcloud-l10n — deutsche Quelltexte via `IL10N::t()`/`window.t('flzroom', …)`, Kataloge `l10n/en.*` und `l10n/en_GB.*` (Englisch); technische IDs bleiben unübersetzt. `tests/Ui/L10nCatalogContractTest.php` erzwingt das Rohtext-Gate (siehe `docs/l10n-inventory.md`).
+- Lokalisierung (ZM-06): Sichtbare Texte ausschließlich über Nextcloud-l10n — deutsche Quelltexte via `IL10N::t()`/`window.t('flzrooms', …)`, Kataloge `l10n/en.*` und `l10n/en_GB.*` (Englisch); technische IDs bleiben unübersetzt. `tests/Ui/L10nCatalogContractTest.php` erzwingt das Rohtext-Gate (siehe `docs/l10n-inventory.md`).
 
 
-Nextcloud-App `flzroom` fuer die gemeinsame Buchung und Verwaltung von Besprechungsraeumen.
+Nextcloud-App `flzrooms` fuer die gemeinsame Buchung und Verwaltung von Besprechungsraeumen.
 
 Lokale App-URL:
 
-    https://nextcloud-dev.ddev.site/apps/flzroom/
+    https://nextcloud-dev.ddev.site/apps/flzrooms/ (Ziel-URL nach App-ID-Wechsel; DDEV-Mount siehe unten)
 
 Nextcloud-App-ID:
 
-    flzroom
+    flzrooms
 
 Die priorisierte Produktplanung und offene Entscheidungen stehen in `ROADMAP.md`; verbindliche Fach-, Sicherheits- und Architekturregeln bleiben in dieser Datei.
 
@@ -45,7 +45,7 @@ Die priorisierte Produktplanung und offene Entscheidungen stehen in `ROADMAP.md`
 
 ## Architektur und Sicherheit
 
-- Filzmann Raumplaner registriert seinen app-lokalen `PersonalDataProvider` lazy
+- Filzmann Rooms registriert seinen app-lokalen `PersonalDataProvider` lazy
   über den öffentlichen V1-Registry-Event der optionalen App
   `flz_data_protection`. Fehlt oder ist diese App deaktiviert, bleibt der
   Raumplaner funktionsfähig und instanziiert die Datenschutzprovider nicht.
@@ -75,7 +75,7 @@ Die priorisierte Produktplanung und offene Entscheidungen stehen in `ROADMAP.md`
 - Adminblöcke sind zugänglich klappbar und per Tastatur oder Drag-and-drop
   verschiebbar. Ihre persönliche Anordnung verändert keine Fachwerte.
 - Controller bleiben duenn. Validierung und Kollisionspruefung liegen im `BookingService`, Rechte im `RoomAccessService`, Datenzugriff in Repositories.
-- `HolidayService` ist nur ein app-spezifischer Projektionsadapter auf den öffentlichen, zwischengespeicherten V1-Feiertagssnapshot von `flz_organization`; Filzmann Raumplaner pflegt keine eigene Feiertagsquelle oder Regionstabelle.
+- `HolidayService` ist nur ein app-spezifischer Projektionsadapter auf den öffentlichen, zwischengespeicherten V1-Feiertagssnapshot von `flz_organization`; Filzmann Rooms pflegt keine eigene Feiertagsquelle oder Regionstabelle.
 - Deny by default: Jede schreibende API prueft die angemeldete Person und die Zielbuchung serverseitig.
 - Temporärer Admin-Vollzugriff bleibt bewusst lokaler Raumplanervertrag ohne
   zentrale Runtime-Abhängigkeit. Fehlende, abgelaufene, widerrufene oder
@@ -92,18 +92,18 @@ Die priorisierte Produktplanung und offene Entscheidungen stehen in `ROADMAP.md`
 - Persistente Modelle bieten `get(...)`, `get_all([...])` und `toArray()`; direkte Modellpersistenz ist nicht erlaubt.
 - Der Frontend-Unterbau nutzt die app-lokal gebündelten Kategorie-A-Verträge
   `ApiClient`, `Repository`, `Model` und `Notice` aus `flz_shared` unter
-  `window.OCA.FlzRoom.Shared`. Zur Laufzeit werden weder die entsprechenden
+  `window.OCA.FlzRooms.Shared`. Zur Laufzeit werden weder die entsprechenden
   privaten LocalBase-Browserassets noch das benachbarte Paketrepository
   geladen. Die eigenständige Dashboard-Komponente bleibt bis zu ihrem
   getrennten Kategorie-B-Schritt unverändert.
 - QueryBuilder-Parameter werden gebunden. Keine SQL-Fragmente aus Requests.
 - Der App-Root erfuellt den Nextcloud-Scrollvertrag; nur die Monatsmatrix scrollt horizontal.
-- Die Raumverwaltung betrifft ausschließlich den Filzmann Raumplaner. Native Nextcloud-Administrationskonten erreichen sie im eigenen Adminabschnitt `Filzmann Raumplaner`; nichtadministrative berechtigte Rollen erreichen sie im semantisch getrennten App-Tab `Einstellungen`. Der Raumkalender enthält nur fachliche Buchungsfunktionen. Rechtematrix, Retention, Holds und temporäre Freigaben liegen ebenfalls im nur für die jeweils berechtigte Rolle sichtbaren Einstellungstab und bleiben serverseitig geschützt.
+- Die Raumverwaltung betrifft ausschließlich den Filzmann Rooms. Native Nextcloud-Administrationskonten erreichen sie im eigenen Adminabschnitt `Filzmann Rooms`; nichtadministrative berechtigte Rollen erreichen sie im semantisch getrennten App-Tab `Einstellungen`. Der Raumkalender enthält nur fachliche Buchungsfunktionen. Rechtematrix, Retention, Holds und temporäre Freigaben liegen ebenfalls im nur für die jeweils berechtigte Rolle sichtbaren Einstellungstab und bleiben serverseitig geschützt.
 
 ## Gemeinsame Suite-Navigation
 
-- Ohne aktive OrgSuite registriert Filzmann Raumplaner einen eigenen Nextcloud-Hauptnavigationseintrag. Ab zwei FLZ-Produkten ersetzt `orgsuite` diesen durch den gemeinsamen Einstieg `FLZ`.
-- Das Template stellt den optionalen Menühost mit `data-suite="flz"` und `data-current-app="flzroom"` bereit, lädt aber keine OrgSuite-Assets direkt.
+- Ohne aktive OrgSuite registriert Filzmann Rooms einen eigenen Nextcloud-Hauptnavigationseintrag. Ab zwei FLZ-Produkten ersetzt `orgsuite` diesen durch den gemeinsamen Einstieg `FLZ`.
+- Das Template stellt den optionalen Menühost mit `data-suite="flz"` und `data-current-app="flzrooms"` bereit, lädt aber keine OrgSuite-Assets direkt.
 - Ohne Kalender oder Assistenzplanung bleiben Raumbuchungen vollständig manuell nutzbar; optionale Direktbuchungen dürfen nicht als harte Abhängigkeit modelliert werden.
 - Menuesichtbarkeit ist keine Berechtigung.
 
@@ -111,7 +111,7 @@ Die priorisierte Produktplanung und offene Entscheidungen stehen in `ROADMAP.md`
 
 - Eigenstaendiges Git-Repository. Diese Datei und lokal referenzierte Skills bilden bei einem direkten Start die vollständige Repository-Steuerung.
 - Fuer Git-, Sandbox-, DDEV-/`occ`-Sicherheit, Verifikation und Learning Candidates gilt der lokal mitgefuehrte Skill `work-in-nextcloud-app`; die folgenden Raumplaner-Regeln und Pruefungen ergaenzen ihn.
-- DDEV-Mount: `/var/www/html/html/custom_apps/flzroom`.
+- DDEV-Mount: `/var/www/html/html/custom_apps/flzroom` (alter Stand; die Mount-/Verzeichnis-Umbenennung auf `custom_apps/flzrooms` ist eine offene DDEV-Folgeaufgabe in `nextcloud-dev` und hier NICHT umgesetzt).
 - Schnelle Tests: `php tests/run.php` und `node tests/run-js.mjs`.
 - Controller-, DI- und Migrationsaenderungen zusaetzlich in DDEV pruefen.
 

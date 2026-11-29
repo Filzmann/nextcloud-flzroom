@@ -1,7 +1,7 @@
 (function() {
     'use strict';
 
-    const BaseModel = window.OCA.FlzRoom.Shared.models.Model;
+    const BaseModel = window.OCA.FlzRooms.Shared.models.Model;
 
     /** Zweck: Repräsentiert eine Raumbuchung einschließlich Besitzeranzeige und serverseitig berechneter UI-Capability. */
     class Booking extends BaseModel {
@@ -35,6 +35,6 @@
         }
     }
 
-    window.FlzRoom = window.FlzRoom || {};
-    window.FlzRoom.Booking = Booking;
+    window.FlzRooms = window.FlzRooms || {};
+    window.FlzRooms.Booking = Booking;
 }());

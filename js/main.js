@@ -3,21 +3,21 @@
     const translate = typeof t === 'function' ? t : (_app, text, params) => Object.entries(params || {}).reduce((s, [k, v]) => s.split('{' + k + '}').join(String(v)), text)
 
 
-    const shared = window.OCA.FlzRoom.Shared;
+    const shared = window.OCA.FlzRooms.Shared;
     const byId = shared.ui.byId;
-    const client = new shared.api.ApiClient({ appId: 'flzroom' });
-    const repository = new window.FlzRoom.RoomRepository(client);
+    const client = new shared.api.ApiClient({ appId: 'flzrooms' });
+    const repository = new window.FlzRooms.RoomRepository(client);
     const notice = new shared.ui.Notice('flz-room-notice', { baseClass: 'flz-room-notice', typeClassPrefix: 'is-' });
-    const calendar = new window.FlzRoom.MonthCalendar(byId('flz-room-calendar-head'), byId('flz-room-calendar-body'));
+    const calendar = new window.FlzRooms.MonthCalendar(byId('flz-room-calendar-head'), byId('flz-room-calendar-body'));
     let month = formatMonth(new Date());
     let loadSequence = 0;
     let workflow;
-    const dialog = new window.FlzRoom.BookingDialog(
+    const dialog = new window.FlzRooms.BookingDialog(
         byId('flz-room-booking-dialog'),
         byId('flz-room-booking-form'),
         data => workflow.save(data),
     );
-    workflow = new window.FlzRoom.BookingWorkflow({ repository, notice, dialog, reload: load });
+    workflow = new window.FlzRooms.BookingWorkflow({ repository, notice, dialog, reload: load });
 
     async function load() {
         const sequence = ++loadSequence;
@@ -29,7 +29,7 @@
             calendar.render(data);
             dialog.setRooms(data.rooms);
         } catch (error) {
-            if (sequence === loadSequence) notice.error(error, translate('flzroom', 'Der Raumplan konnte nicht geladen werden.'));
+            if (sequence === loadSequence) notice.error(error, translate('flzrooms', 'Der Raumplan konnte nicht geladen werden.'));
         }
     }
 
@@ -51,8 +51,8 @@
         month = event.target.value;
         void load();
     });
-    window.addEventListener('flzroom:add-booking', event => dialog.create(event.detail.room, event.detail.date));
-    window.addEventListener('flzroom:edit-booking', event => dialog.edit(event.detail.booking));
-    window.addEventListener('flzroom:delete-booking', event => { void workflow.remove(event.detail.booking); });
+    window.addEventListener('flzrooms:add-booking', event => dialog.create(event.detail.room, event.detail.date));
+    window.addEventListener('flzrooms:edit-booking', event => dialog.edit(event.detail.booking));
+    window.addEventListener('flzrooms:delete-booking', event => { void workflow.remove(event.detail.booking); });
     void load();
 }());

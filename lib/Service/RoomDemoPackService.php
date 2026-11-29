@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace OCA\FlzRoom\Service;
+namespace OCA\FlzRooms\Service;
 
 use DateTimeImmutable;
-use OCA\FlzRoom\Exception\BookingConflictException;
-use OCA\FlzRoom\Vendor\Filzmann\Shared\Service\DemoAccountProvisioningService;
+use OCA\FlzRooms\Exception\BookingConflictException;
+use OCA\FlzRooms\Vendor\Filzmann\Shared\Service\DemoAccountProvisioningService;
 
 /** Zweck: Installiert neutrale Räume und Beispielbuchungen unter einem registrierten lokalen Demokonto. */
 final class RoomDemoPackService {
@@ -19,7 +19,7 @@ final class RoomDemoPackService {
 
     /** @return array{accounts:array,rooms:int,createdBookings:int,skippedBookings:int} */
     public function install(): array {
-        $accounts = $this->accounts->provision('flzroom-demo', [[
+        $accounts = $this->accounts->provision('flzrooms-demo', [[
             'uid' => 'flz-demo-room', 'displayName' => 'Romy Baum (Raumplaner-Demo)', 'groups' => [],
         ]]);
         $definitions = [

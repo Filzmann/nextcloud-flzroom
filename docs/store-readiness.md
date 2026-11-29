@@ -26,19 +26,33 @@ Kernvorgaben daraus:
 
 | Objekt | heute | Ziel |
 | --- | --- | --- |
-| App-ID | `flzroom` | `flzrooms` |
-| Sichtbarer Name | Filzmann Raumplaner | **Filzmann Rooms** |
-| PHP-Namespace | `OCA\FlzRoom` | `OCA\FlzRooms` |
-| JS-Global | `OCA.FlzRoom` / `window.FlzRoom` | `OCA.FlzRooms` |
+| App-ID | `flzrooms` | `flzrooms` |
+| Sichtbarer Name | Filzmann Rooms | **Filzmann Rooms** |
+| PHP-Namespace | `OCA\FlzRooms` | `OCA\FlzRoomss` |
+| JS-Global | `OCA.FlzRooms` / `window.FlzRooms` | `OCA.FlzRoomss` |
 | CSS/DOM-Präfix | `flz-room-*` | `flz-rooms-*` |
-| Routen | `/apps/flzroom/...` | `/apps/flzrooms/...` |
-| l10n-Domain | `flzroom` | `flzrooms` |
-| AppConfig-/Config-Keys | `flzroom_*` | `flzrooms_*` |
-| occ-Kommandos | `flzroom:*` | `flzrooms:*` |
+| Routen | `/apps/flzrooms/...` | `/apps/flzrooms/...` |
+| l10n-Domain | `flzrooms` | `flzrooms` |
+| AppConfig-/Config-Keys | `flzrooms_*` | `flzrooms_*` |
+| occ-Kommandos | `flzrooms:*` | `flzrooms:*` |
 | Repositorium/Archiv | `nextcloud-flzroom` | `nextcloud-flzrooms` (Umbenennung als eigener Schritt) |
 
-Inventar: 87 produktive Dateien (ohne tests) tragen heute `flzroom`/`FlzRoom`/
+Inventar: 87 produktive Dateien (ohne tests) tragen heute `flzrooms`/`FlzRooms`/
 `Flzroom`-Bezüge; CSS/JS zusätzlich `flz-room`-Präfixe. Erhaltungsbedarf:
 Entwicklungsphase ohne produktiven Bestand — Fresh Install/Reinstall ist der
 kanonische Weg; Rückbau = Reinstall auf Ziel-ID. Consumer anderer Repositories
 werden nur in jeweils separat freigegebenen Aufträgen angepasst (ROOM-STORE-04).
+
+## Umsetzungsstand ROOM-STORE-04 (29.11.2026)
+
+Die Matrix wurde im Repo `flzroom` (Branch `feat/rebrand-flzrooms`)
+vollständig umgesetzt: App-ID `flzrooms`, Name „Filzmann Rooms“, Namespace
+`FlzRooms`, JS-Global `OCA.FlzRooms`, Routen `/apps/flzrooms/...`,
+l10n-Domain `flzrooms`, Config-Keys `flzrooms_*`, occ `flzrooms:*`,
+Kategorie-A-Bundle neu gebaut. **Ausnahmen (bewusst nicht umbenannt):**
+DB-Tabellen `flz_room_*` (interne Identifier, keine Produktidentität),
+privacy-`processing_id`s und der Risk-Scope
+`flzroom.secretariat_foreign_booking_intervention` (öffentliche Verträge),
+Providerlabel `flzroom:RoomAccessService`, CSS-/DOM-Präfix `flz-room-*`,
+Repo-/Archivname `nextcloud-flzroom` (eigener Schritt), DDEV-Mount.
+Consumer-Folgeaufgaben siehe ROADMAP.md.

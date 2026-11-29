@@ -1,7 +1,7 @@
 (function() {
     'use strict';
 
-    const BaseRepository = window.OCA.FlzRoom.Shared.repositories.Repository;
+    const BaseRepository = window.OCA.FlzRooms.Shared.repositories.Repository;
 
     /** Zweck: Kapselt Raum-, Buchungs- und Monatsendpunkte hinter dem app-lokal gebündelten Repositoryvertrag. */
     class RoomRepository extends BaseRepository {
@@ -9,14 +9,14 @@
             const data = await this.request(`/api/month/${this.encode(month)}`);
             return {
                 ...data,
-                rooms: window.FlzRoom.Room.get_all(data.rooms),
-                bookings: window.FlzRoom.Booking.get_all(data.bookings),
+                rooms: window.FlzRooms.Room.get_all(data.rooms),
+                bookings: window.FlzRooms.Booking.get_all(data.bookings),
             };
         }
 
         async rooms() {
             const data = await this.request('/api/rooms');
-            return { ...data, rooms: window.FlzRoom.Room.get_all(data.rooms) };
+            return { ...data, rooms: window.FlzRooms.Room.get_all(data.rooms) };
         }
 
         createBooking(payload) {
@@ -44,6 +44,6 @@
         }
     }
 
-    window.FlzRoom = window.FlzRoom || {};
-    window.FlzRoom.RoomRepository = RoomRepository;
+    window.FlzRooms = window.FlzRooms || {};
+    window.FlzRooms.RoomRepository = RoomRepository;
 }());

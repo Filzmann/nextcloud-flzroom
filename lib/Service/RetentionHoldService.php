@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace OCA\FlzRoom\Service;
+namespace OCA\FlzRooms\Service;
 
 use DateInterval;
 use DateTimeImmutable;
 use DomainException;
 use InvalidArgumentException;
-use OCA\FlzRoom\Privacy\RoomRetentionExecutionProvider;
-use OCA\FlzRoom\Repository\BookingRepository;
-use OCA\FlzRoom\Repository\RetentionHoldRepository;
-use OCA\FlzRoom\Repository\TemporaryAdminAccessRepository;
+use OCA\FlzRooms\Privacy\RoomRetentionExecutionProvider;
+use OCA\FlzRooms\Repository\BookingRepository;
+use OCA\FlzRooms\Repository\RetentionHoldRepository;
+use OCA\FlzRooms\Repository\TemporaryAdminAccessRepository;
 use OCP\AppFramework\Utility\ITimeFactory;
 use OCP\IDBConnection;
 use OCP\IGroupManager;

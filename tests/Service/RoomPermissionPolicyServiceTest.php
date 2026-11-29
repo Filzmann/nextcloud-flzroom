@@ -21,8 +21,8 @@ namespace Psr\Log {
 }
 
 namespace {
-    use OCA\FlzRoom\Service\OrganizationRoleCatalogService;
-    use OCA\FlzRoom\Service\RoomPermissionPolicyService;
+    use OCA\FlzRooms\Service\OrganizationRoleCatalogService;
+    use OCA\FlzRooms\Service\RoomPermissionPolicyService;
 
     final class RoomPermissionCatalogFake extends OrganizationRoleCatalogService {
         public array $payload = ['status' => 'VALID', 'message' => null, 'roles' => []];
@@ -152,5 +152,5 @@ namespace {
         }
     }
 
-    echo "Filzmann Raumplaner permission policy tests passed\n";
+    echo "Filzmann Rooms permission policy tests passed\n";
 }

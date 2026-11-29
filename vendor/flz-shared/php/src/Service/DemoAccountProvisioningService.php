@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace OCA\FlzRoom\Vendor\Filzmann\Shared\Service;
+namespace OCA\FlzRooms\Vendor\Filzmann\Shared\Service;
 
 use InvalidArgumentException;
 use OCP\IAppConfig;

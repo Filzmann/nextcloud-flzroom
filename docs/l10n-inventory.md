@@ -1,7 +1,7 @@
-# L10N-Inventar – Filzmann Raumplaner (`flzroom`)
+# L10N-Inventar – Filzmann Rooms (`flzrooms`)
 
 Stand: migriert (ZM-06). Quellsprache ist Deutsch (Suite-Konvention); sichtbare
-Texte sind mit `IL10N::t()` bzw. `window.t('flzroom', …)` markiert; die Kataloge
+Texte sind mit `IL10N::t()` bzw. `window.t('flzrooms', …)` markiert; die Kataloge
 `l10n/en.json`/`en.js` und `l10n/en_GB.json`/`en_GB.js` liefern Englisch. Ohne
 Katalogeintrag greift der deutsche Quelltext; die Locale kommt aus Nextcloud
 (`OC.getLocale()`, serverseitig `config.php locale`), fachlicher Fallback `de-DE`.

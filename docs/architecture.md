@@ -1,8 +1,8 @@
-# Architektur – Filzmann Raumplaner
+# Architektur – Filzmann Rooms
 
 ## Verantwortung
 
-Filzmann Raumplaner ist die kanonische Quelle für Räume und Raumbuchungen. Kalender,
+Filzmann Rooms ist die kanonische Quelle für Räume und Raumbuchungen. Kalender,
 Assistenzplanung und OrgSuite bleiben optionale Integrationen ohne direkten
 Zugriff auf Raumtabellen oder private Assets.
 
@@ -29,7 +29,7 @@ die app-lokal gebündelten Kategorie-A-Verträge `ApiClient`, `Model`,
 `Repository` und `Notice` aus `flz_shared`. Das reproduzierbare
 Browserartefakt liegt vollständig unter `js/shared`, besitzt einen eigenen
 Paket-Lock und stellt seine Laufzeittypen ausschließlich unter
-`window.OCA.FlzRoom.Shared` bereit. Es lädt weder die entsprechenden privaten
+`window.OCA.FlzRooms.Shared` bereit. Es lädt weder die entsprechenden privaten
 LocalBase-Browserassets noch Dateien aus einem benachbarten
 Workspace-Repository.
 

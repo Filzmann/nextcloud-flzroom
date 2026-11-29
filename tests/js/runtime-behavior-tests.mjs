@@ -178,7 +178,7 @@ function baseContext(window, document)
         'PUT /api/privacy/retention-policy': {retentionPolicy: {...policy, durationPeriod: 'P5Y', revision: 5}},
         'POST /api/privacy/retention-policy/review': {retentionPolicy: {...policy, reviewDue: false}},
     });
-    const window = {OCA: {FlzRoom: {Shared: shared}}};
+    const window = {OCA: {FlzRooms: {Shared: shared}}};
     const document = {getElementById: id => ({'flz-room-retention-policy-form': form, 'flz-room-retention-policy-status': status}[id] ?? null)};
     runInNewContext(loadSource('retention-policy.js'), baseContext(window, document), {filename: jsPath('retention-policy.js')});
     await flush();
@@ -214,7 +214,7 @@ function baseContext(window, document)
         'GET /api/privacy/retention-policy': {retentionPolicy: {durationPeriod: 'P7Y', adminHistoryDurationPeriod: 'P3Y', interventionAuditDurationPeriod: 'P90D', failedNotificationDurationPeriod: 'P7D', revision: 9, reviewDue: true}},
         'PUT /api/privacy/retention-policy': new Error('Konflikt'),
     });
-    const window2 = {OCA: {FlzRoom: {Shared: shared2}}};
+    const window2 = {OCA: {FlzRooms: {Shared: shared2}}};
     const document2 = {getElementById: id => ({'flz-room-retention-policy-form': form2, 'flz-room-retention-policy-status': status2}[id] ?? null)};
     runInNewContext(loadSource('retention-policy.js'), baseContext(window2, document2), {filename: jsPath('retention-policy.js')});
     await flush();
@@ -277,7 +277,7 @@ function baseContext(window, document)
     }
     const shared = makeShared(calls, {});
     shared.ui.byId = id => elements[id] ?? null;
-    const window = {OCA: {FlzRoom: {Shared: shared}}, FlzRoom: {RoomRepository, RoomWorkflow, RoomSettings}};
+    const window = {OCA: {FlzRooms: {Shared: shared}}, FlzRooms: {RoomRepository, RoomWorkflow, RoomSettings}};
     const document = {getElementById: () => null};
     runInNewContext(loadSource('room-management-settings.js'), baseContext(window, document), {filename: jsPath('room-management-settings.js')});
     await flush();
@@ -299,7 +299,7 @@ function baseContext(window, document)
     }
     const shared2 = makeShared(calls2, {});
     shared2.ui.byId = id => elements2[id] ?? null;
-    const window2 = {OCA: {FlzRoom: {Shared: shared2}}, FlzRoom: {RoomRepository: FailingRepository, RoomWorkflow, RoomSettings}};
+    const window2 = {OCA: {FlzRooms: {Shared: shared2}}, FlzRooms: {RoomRepository: FailingRepository, RoomWorkflow, RoomSettings}};
     runInNewContext(loadSource('room-management-settings.js'), baseContext(window2, document), {filename: jsPath('room-management-settings.js')});
     await flush();
     if (!calls2.some(call => call[0] === 'notice-error' && call[1] === 'Netzwerkfehler')) throw new Error('Room-Management-Settings meldet Ladefehler nicht.');
@@ -309,7 +309,7 @@ function baseContext(window, document)
     const calls3 = [];
     const shared3 = makeShared(calls3, {});
     shared3.ui.byId = () => null;
-    runInNewContext(loadSource('room-management-settings.js'), baseContext({OCA: {FlzRoom: {Shared: shared3}}, FlzRoom: {}}, document), {filename: jsPath('room-management-settings.js')});
+    runInNewContext(loadSource('room-management-settings.js'), baseContext({OCA: {FlzRooms: {Shared: shared3}}, FlzRooms: {}}, document), {filename: jsPath('room-management-settings.js')});
     await flush();
     if (calls3.length) throw new Error('Room-Management-Settings ohne DOM-Elemente darf keine Requests auslösen.');
     console.log('room-management-settings.js Verhaltenscharakterisierung OK');
@@ -337,7 +337,7 @@ function baseContext(window, document)
         'POST /api/admin/full-access': {},
         'DELETE /api/admin/full-access/admin1': {},
     });
-    const window = {OCA: {FlzRoom: {Shared: shared}}};
+    const window = {OCA: {FlzRooms: {Shared: shared}}};
     const overlay = makeElement('div');
     overlay.hidden = true;
     const trigger = makeElement('button');
@@ -412,7 +412,7 @@ function baseContext(window, document)
         'GET /api/admin/full-access': {history: []},
         'POST /api/admin/full-access': new Error('Serverfehler'),
     });
-    const window2 = {OCA: {FlzRoom: {Shared: shared2}}};
+    const window2 = {OCA: {FlzRooms: {Shared: shared2}}};
     const overlay2 = makeElement('div');
     overlay2.hidden = true;
     const trigger2 = makeElement('button');
@@ -468,10 +468,10 @@ function baseContext(window, document)
     root.addEventListener = () => {};
     root.querySelectorAll = selector => (selector === '[data-dashboard-scope]' ? [scope] : []);
     root.querySelector = selector => (selector === '[data-dashboard-feedback]' ? feedback : null);
-    const window = {FlzRoom: {}};
+    const window = {FlzRooms: {}};
     runInNewContext(loadSource('components/organization-dashboard.js'), baseContext(window, {getElementById: () => null}), {filename: jsPath('components/organization-dashboard.js')});
-    const Dashboard = window.FlzRoom.OrganizationDashboard;
-    if (typeof Dashboard !== 'function') throw new Error('Dashboard-Komponente registriert kein window.FlzRoom.OrganizationDashboard.');
+    const Dashboard = window.FlzRooms.OrganizationDashboard;
+    if (typeof Dashboard !== 'function') throw new Error('Dashboard-Komponente registriert kein window.FlzRooms.OrganizationDashboard.');
     const dashboard = new Dashboard({root, onChange: layout => changes.push(layout)});
     dashboard.set({version: 1, scopes: {main: {order: ['rooms'], collapsed: []}}, organigram: {zoom: 100}});
     if (dashboard.collectLayout().scopes.main.order[0] !== 'rooms') throw new Error('Dashboard sammelt die Widget-Reihenfolge nicht.');
@@ -487,7 +487,7 @@ function baseContext(window, document)
 {
     const calls = [];
     const ids = {};
-    for (const id of ['flzroom-admin', 'flz-room-admin-room-body', 'flz-room-admin-room-form', 'flz-room-demo-confirm', 'flz-room-demo-install', 'flz-room-demo-notice', 'flz-room-admin-notice', 'flz-room-first-start', 'flz-room-first-start-button'])
+    for (const id of ['flzrooms-admin', 'flz-room-admin-room-body', 'flz-room-admin-room-form', 'flz-room-demo-confirm', 'flz-room-demo-install', 'flz-room-demo-notice', 'flz-room-admin-notice', 'flz-room-first-start', 'flz-room-first-start-button'])
         ids[id] = makeElement();
     const submit = makeElement('button');
     const nameInput = makeElement('input');
@@ -560,8 +560,8 @@ function baseContext(window, document)
     });
     shared.ui.byId = id => ids[id] ?? null;
     const window = {
-        OCA: {FlzRoom: {Shared: shared}},
-        FlzRoom: {RoomRepository, RoomWorkflow, RoomSettings, OrganizationDashboard, FirstStart},
+        OCA: {FlzRooms: {Shared: shared}},
+        FlzRooms: {RoomRepository, RoomWorkflow, RoomSettings, OrganizationDashboard, FirstStart},
     };
     const document = {getElementById: () => null};
     runInNewContext(loadSource('admin.js'), baseContext(window, document), {filename: jsPath('admin.js')});
@@ -629,8 +629,8 @@ function baseContext(window, document)
     });
     shared2.ui.byId = id => ids2[id] ?? null;
     const window2 = {
-        OCA: {FlzRoom: {Shared: shared2}},
-        FlzRoom: {RoomRepository: FailingRepository, RoomWorkflow, RoomSettings, OrganizationDashboard: OrganizationDashboard2, FirstStart: FirstStart2},
+        OCA: {FlzRooms: {Shared: shared2}},
+        FlzRooms: {RoomRepository: FailingRepository, RoomWorkflow, RoomSettings, OrganizationDashboard: OrganizationDashboard2, FirstStart: FirstStart2},
     };
     runInNewContext(loadSource('admin.js'), baseContext(window2, document), {filename: jsPath('admin.js')});
     await flush();
@@ -723,8 +723,8 @@ function baseContext(window, document)
     const shared = makeShared(calls, {});
     shared.ui.byId = id => ids[id] ?? null;
     const window = {
-        OCA: {FlzRoom: {Shared: shared}},
-        FlzRoom: {RoomRepository, MonthCalendar, BookingDialog, BookingWorkflow},
+        OCA: {FlzRooms: {Shared: shared}},
+        FlzRooms: {RoomRepository, MonthCalendar, BookingDialog, BookingWorkflow},
         addEventListener(name, listener)
         {
             (windowListeners[name] ??= []).push(listener);
@@ -779,7 +779,7 @@ function baseContext(window, document)
         throw new Error('Veraltete Monatsantwort wird trotzdem gerendert.');
 
     // Fenster-Events
-    for (const [name, detail] of [['flzroom:add-booking', {room: 5, date: '2027-02-01'}], ['flzroom:edit-booking', {booking: {id: 9}}], ['flzroom:delete-booking', {booking: {id: 10}}]])
+    for (const [name, detail] of [['flzrooms:add-booking', {room: 5, date: '2027-02-01'}], ['flzrooms:edit-booking', {booking: {id: 9}}], ['flzrooms:delete-booking', {booking: {id: 10}}]])
     {
         for (const listener of windowListeners[name] || [])
         {
@@ -797,10 +797,10 @@ function baseContext(window, document)
 // js/components/first-start.js (Erste-Schritte-Karte im Adminbereich)
 // ---------------------------------------------------------------------------
 {
-    const window = {FlzRoom: {}};
+    const window = {FlzRooms: {}};
     runInNewContext(loadSource('components/first-start.js'), baseContext(window, {getElementById: () => null}), {filename: jsPath('components/first-start.js')});
-    const FirstStart = window.FlzRoom.FirstStart;
-    if (typeof FirstStart !== 'function') throw new Error('FirstStart registriert kein window.FlzRoom.FirstStart.');
+    const FirstStart = window.FlzRooms.FirstStart;
+    if (typeof FirstStart !== 'function') throw new Error('FirstStart registriert kein window.FlzRooms.FirstStart.');
 
     const card = makeElement('section');
     card.hidden = true; // initialer Zustand laut Template
@@ -831,4 +831,4 @@ function baseContext(window, document)
     console.log('first-start.js Verhaltenscharakterisierung OK');
 }
 
-console.log('Filzmann Raumplaner runtime behavior tests passed');
+console.log('Filzmann Rooms runtime behavior tests passed');

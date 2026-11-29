@@ -1,39 +1,39 @@
 <?php
-\OCP\Util::addScript('flzroom','shared/api-client');
-\OCP\Util::addScript('flzroom','shared/model');
-\OCP\Util::addScript('flzroom','shared/repository');
-\OCP\Util::addScript('flzroom','shared/ui');
-\OCP\Util::addScript('flzroom','models/room');
-\OCP\Util::addScript('flzroom','models/booking');
-\OCP\Util::addScript('flzroom','repositories/room-repository');
-\OCP\Util::addScript('flzroom','modules/booking-wall-time');
-\OCP\Util::addScript('flzroom','modules/booking-timeline');
-\OCP\Util::addScript('flzroom','modules/booking-workflow');
-\OCP\Util::addScript('flzroom','components/month-calendar');
-\OCP\Util::addScript('flzroom','components/booking-dialog');
-\OCP\Util::addScript('flzroom','shared/overlay');
-\OCP\Util::addScript('flzroom','admin-access');
-\OCP\Util::addScript('flzroom','retention-policy');
-\OCP\Util::addScript('flzroom','permission-settings');
-\OCP\Util::addScript('flzroom','settings-tabs');
+\OCP\Util::addScript('flzrooms','shared/api-client');
+\OCP\Util::addScript('flzrooms','shared/model');
+\OCP\Util::addScript('flzrooms','shared/repository');
+\OCP\Util::addScript('flzrooms','shared/ui');
+\OCP\Util::addScript('flzrooms','models/room');
+\OCP\Util::addScript('flzrooms','models/booking');
+\OCP\Util::addScript('flzrooms','repositories/room-repository');
+\OCP\Util::addScript('flzrooms','modules/booking-wall-time');
+\OCP\Util::addScript('flzrooms','modules/booking-timeline');
+\OCP\Util::addScript('flzrooms','modules/booking-workflow');
+\OCP\Util::addScript('flzrooms','components/month-calendar');
+\OCP\Util::addScript('flzrooms','components/booking-dialog');
+\OCP\Util::addScript('flzrooms','shared/overlay');
+\OCP\Util::addScript('flzrooms','admin-access');
+\OCP\Util::addScript('flzrooms','retention-policy');
+\OCP\Util::addScript('flzrooms','permission-settings');
+\OCP\Util::addScript('flzrooms','settings-tabs');
 $canManageRooms = $_['canManageRooms'] ?? false;
 if ($canManageRooms) {
-    \OCP\Util::addScript('flzroom','modules/room-workflow');
-    \OCP\Util::addScript('flzroom','components/room-settings');
-    \OCP\Util::addScript('flzroom','room-management-settings');
+    \OCP\Util::addScript('flzrooms','modules/room-workflow');
+    \OCP\Util::addScript('flzrooms','components/room-settings');
+    \OCP\Util::addScript('flzrooms','room-management-settings');
 }
-if ($_['canViewRoomPlan'] ?? false) \OCP\Util::addScript('flzroom','main');
-\OCP\Util::addStyle('flzroom','style');
+if ($_['canViewRoomPlan'] ?? false) \OCP\Util::addScript('flzrooms','main');
+\OCP\Util::addStyle('flzrooms','style');
 $canViewRoomPlan = $_['canViewRoomPlan'] ?? false;
 $hasSettings = ($_['canConfigurePermissions'] ?? false)
     || ($_['canConfigureRetention'] ?? false)
     || ($_['canManageAdminAccess'] ?? false)
     || $canManageRooms;
 ?>
-<main id="flzroom-app" class="flz-room-app">
-    <div class="orgsuite-host" data-orgsuite data-suite="flz" data-current-app="flzroom"></div>
+<main id="flzrooms-app" class="flz-room-app">
+    <div class="orgsuite-host" data-orgsuite data-suite="flz" data-current-app="flzrooms"></div>
     <header class="flz-room-header">
-        <div class="flz-room-title-row"><h1>Filzmann Raumplaner</h1><?php if ($_['showMissingAdminGrant'] ?? false): ?><button type="button" id="flz-room-admin-grant-warning" class="flz-shared-warn-trigger" aria-haspopup="dialog" aria-expanded="false" aria-controls="flz-room-admin-access-overlay" aria-label="Fehlender fachlicher Admin-Vollzugriff: Freigabesteuerung im Overlay öffnen"><span aria-hidden="true">⚠</span></button><?php endif; ?><p>Räume und Buchungen im Monatsüberblick</p></div>
+        <div class="flz-room-title-row"><h1>Filzmann Rooms</h1><?php if ($_['showMissingAdminGrant'] ?? false): ?><button type="button" id="flz-room-admin-grant-warning" class="flz-shared-warn-trigger" aria-haspopup="dialog" aria-expanded="false" aria-controls="flz-room-admin-access-overlay" aria-label="Fehlender fachlicher Admin-Vollzugriff: Freigabesteuerung im Overlay öffnen"><span aria-hidden="true">⚠</span></button><?php endif; ?><p>Räume und Buchungen im Monatsüberblick</p></div>
     </header>
     <div id="flz-room-notice" class="flz-room-notice" role="status" aria-live="polite" hidden></div>
     <?php if ($canViewRoomPlan || $hasSettings): ?>

@@ -1,9 +1,9 @@
 {
     "schema": 1,
     "component": "browser",
-    "app_id": "flzroom",
-    "app_namespace": "FlzRoom",
-    "browser_global": "window.OCA.FlzRoom.Shared",
+    "app_id": "flzrooms",
+    "app_namespace": "FlzRooms",
+    "browser_global": "window.OCA.FlzRooms.Shared",
     "packages": {
         "browser": {
             "name": "@filzmann/shared-browser",

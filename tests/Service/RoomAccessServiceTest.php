@@ -7,7 +7,7 @@ namespace OCP {
     interface IUserSession { public function getUser(): ?IUser; }
     interface IGroupManager { public function isAdmin(string $uid): bool; }
 }
-namespace OCA\FlzRoom\Service {
+namespace OCA\FlzRooms\Service {
     interface TemporaryAdminAccessChecker { public function hasActiveGrant(string $uid): bool; }
     class RoomPermissionPolicyService {
         public const ROOM_READ='room.read';
@@ -17,28 +17,28 @@ namespace OCA\FlzRoom\Service {
         public array $grants=[];
         public function isGranted(string $uid,string $permission):bool{return$uid==='anna'&&($this->grants[$permission]??false);}
     }
-    final class SecretariatForeignBookingInterventionGuard { public bool $allowed=false; public function allows(\OCA\FlzRoom\Model\Booking $booking):bool{return $this->allowed&&$booking->userUid()!=='anna';} }
+    final class SecretariatForeignBookingInterventionGuard { public bool $allowed=false; public function allows(\OCA\FlzRooms\Model\Booking $booking):bool{return $this->allowed&&$booking->userUid()!=='anna';} }
 }
 namespace {
     $user=new class implements OCP\IUser { public function getUID(): string { return 'anna'; } };
     $session=new class($user) implements OCP\IUserSession { public function __construct(private ?OCP\IUser $user){} public function getUser(): ?OCP\IUser{return $this->user;} };
     $groups=new class implements OCP\IGroupManager { public bool $admin=false; public function isAdmin(string $uid): bool{return $this->admin;} };
-    $grants=new class implements OCA\FlzRoom\Service\TemporaryAdminAccessChecker {
+    $grants=new class implements OCA\FlzRooms\Service\TemporaryAdminAccessChecker {
         public bool $active=false;
         public function hasActiveGrant(string $uid): bool { return $this->active && $uid === 'anna'; }
     };
-    $permissions=new OCA\FlzRoom\Service\RoomPermissionPolicyService();
-    $foreignGuard=new OCA\FlzRoom\Service\SecretariatForeignBookingInterventionGuard();
-    $access=new OCA\FlzRoom\Service\RoomAccessService($session,$groups,$grants,$permissions,$foreignGuard);
-    $own=OCA\FlzRoom\Model\Booking::get(['roomId'=>1,'userUid'=>'anna','purpose'=>'AT','title'=>'ASN Nordost','startsAt'=>'2026-07-13T08:00:00+00:00','endsAt'=>'2026-07-13T09:00:00+00:00']);
-    $foreign=OCA\FlzRoom\Model\Booking::get(['roomId'=>1,'userUid'=>'bea','purpose'=>'AT','title'=>'ASN West','startsAt'=>'2026-07-13T08:00:00+00:00','endsAt'=>'2026-07-13T09:00:00+00:00']);
+    $permissions=new OCA\FlzRooms\Service\RoomPermissionPolicyService();
+    $foreignGuard=new OCA\FlzRooms\Service\SecretariatForeignBookingInterventionGuard();
+    $access=new OCA\FlzRooms\Service\RoomAccessService($session,$groups,$grants,$permissions,$foreignGuard);
+    $own=OCA\FlzRooms\Model\Booking::get(['roomId'=>1,'userUid'=>'anna','purpose'=>'AT','title'=>'ASN Nordost','startsAt'=>'2026-07-13T08:00:00+00:00','endsAt'=>'2026-07-13T09:00:00+00:00']);
+    $foreign=OCA\FlzRooms\Model\Booking::get(['roomId'=>1,'userUid'=>'bea','purpose'=>'AT','title'=>'ASN West','startsAt'=>'2026-07-13T08:00:00+00:00','endsAt'=>'2026-07-13T09:00:00+00:00']);
     if ($access->canView() || $access->canCreateOwnBooking() || $access->canManageBooking($own) || $access->canManageBooking($foreign) || $access->canManageRooms() || $access->canManageAllBookings()) throw new RuntimeException('Nicht konfigurierte Konten müssen vollständig ausgeschlossen bleiben.');
-    $permissions->grants[OCA\FlzRoom\Service\RoomPermissionPolicyService::ROOM_READ]=true;
-    $permissions->grants[OCA\FlzRoom\Service\RoomPermissionPolicyService::BOOKING_MANAGE_OWN]=true;
-    $permissions->grants[OCA\FlzRoom\Service\RoomPermissionPolicyService::BOOKING_TITLE_READ]=true;
+    $permissions->grants[OCA\FlzRooms\Service\RoomPermissionPolicyService::ROOM_READ]=true;
+    $permissions->grants[OCA\FlzRooms\Service\RoomPermissionPolicyService::BOOKING_MANAGE_OWN]=true;
+    $permissions->grants[OCA\FlzRooms\Service\RoomPermissionPolicyService::BOOKING_TITLE_READ]=true;
     if (!$access->canView() || !$access->canManageBooking($own) || $access->canManageBooking($foreign) || $access->canManageRooms()) throw new RuntimeException('Eigenrechte einer Organisationskraft sind fehlerhaft.');
     if (!$access->canCreateOwnBooking() || !$access->canViewBookingTitle($own) || !$access->canViewBookingTitle($foreign)) throw new RuntimeException('Getrennte Eigenbuchungs- oder Freititelrechte fehlen.');
-    $permissions->grants[OCA\FlzRoom\Service\RoomPermissionPolicyService::ROOM_MANAGE]=true;
+    $permissions->grants[OCA\FlzRooms\Service\RoomPermissionPolicyService::ROOM_MANAGE]=true;
     if (!$access->canManageRooms() || $access->canManageAllBookings() || $access->canManageBooking($foreign)) throw new RuntimeException('Raumverwaltung erteilt unzulässig Vollzugriff auf fremde Buchungen.');
     $foreignGuard->allowed=true;
     if (!$access->canInterveneInBooking($foreign) || $access->canInterveneInBooking($own)) throw new RuntimeException('Die UI-Capability bildet den serverseitigen Fremdeingriffs-Guard nicht korrekt ab.');
@@ -51,5 +51,5 @@ namespace {
     if ($access->canViewBookingTitle($foreign)) throw new RuntimeException('Technischer Admin-Vollzugriff darf den Freititel nicht ohne eigenständiges Freititelrecht offenlegen.');
     $groups->admin=false;
     if ($access->canManageBooking($foreign) || $access->canManageRooms() || $access->canManageAllBookings()) throw new RuntimeException('Eine gespeicherte Freigabe darf ohne aktuellen Nextcloud-Adminstatus keinen Vollzugriff erteilen.');
-    echo "Filzmann Raumplaner access tests passed\n";
+    echo "Filzmann Rooms access tests passed\n";
 }

@@ -40,9 +40,9 @@ const permissionDocument={
 };
 const calls=[];
 const client={request:async(path,options)=>{calls.push([path,options]);return {assignments:{'room.read':['pfk'],'room.manage':[]}};}};
-const permissionsContext={window:{OCA:{FlzRoom:{Shared:{api:{ApiClient:class{}}}}}},document:permissionDocument,Array,JSON,Set};
+const permissionsContext={window:{OCA:{FlzRooms:{Shared:{api:{ApiClient:class{}}}}}},document:permissionDocument,Array,JSON,Set};
 runInNewContext(permissionsSource,permissionsContext,{filename:permissionsPath});
-const settings=new permissionsContext.window.FlzRoom.PermissionSettings({form,status,client,document:permissionDocument});
+const settings=new permissionsContext.window.FlzRooms.PermissionSettings({form,status,client,document:permissionDocument});
 if(!submit.disabled)throw new Error('Die Rechtezuordnung ist vor dem vollständigen Laden des Organigrammkatalogs schreibbar.');
 settings.render({
     status:'VALID',message:null,
@@ -61,4 +61,4 @@ if(body.assignments['room.manage'].join(',')!=='pfk'||body.assignments['room.rea
 settings.render({status:'INVALID',message:'Ungültig',roles:[],permissions:[],assignments:{}});
 if(!submit.disabled||status.attributes.get('role')!=='alert')throw new Error('Ein ungültiger Snapshot sperrt die Rechtezuordnung nicht fail-closed.');
 
-console.log('Filzmann Raumplaner settings controls smoke passed');
+console.log('Filzmann Rooms settings controls smoke passed');

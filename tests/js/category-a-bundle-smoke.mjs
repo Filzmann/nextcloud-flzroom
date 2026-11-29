@@ -5,11 +5,11 @@ import vm from 'node:vm';
 const bundleRoot = new URL('../../js/shared/', import.meta.url);
 const lock = JSON.parse(readFileSync(new URL('flz-shared.lock.json', bundleRoot), 'utf8'));
 if (lock.component !== 'browser'
-    || lock.app_id !== 'flzroom'
-    || lock.app_namespace !== 'FlzRoom'
-    || lock.browser_global !== 'window.OCA.FlzRoom.Shared'
+    || lock.app_id !== 'flzrooms'
+    || lock.app_namespace !== 'FlzRooms'
+    || lock.browser_global !== 'window.OCA.FlzRooms.Shared'
     || Object.keys(lock.packages || {}).join(',') !== 'browser') {
-    throw new Error('Der Browser-Lock beschreibt nicht ausschließlich das isolierte flzroom-Bundle.');
+    throw new Error('Der Browser-Lock beschreibt nicht ausschließlich das isolierte flzrooms-Bundle.');
 }
 readFileSync(new URL('LICENSE', bundleRoot), 'utf8');
 
@@ -49,7 +49,7 @@ for (const file of ['models/room.js', 'models/booking.js', 'repositories/room-re
     );
 }
 
-const shared = window.OCA?.FlzRoom?.Shared;
+const shared = window.OCA?.FlzRooms?.Shared;
 if (!shared?.api?.ApiClient || !shared?.models?.Model || !shared?.repositories?.Repository || !shared?.ui?.Notice || !shared?.ui?.Overlay || !shared?.ui?.AdminAccessOverlay) {
     throw new Error('Das app-lokale Browser-Bundle stellt seine Primitives nicht vollständig isoliert bereit.');
 }
@@ -57,10 +57,10 @@ if ('LocalBase' in window) {
     throw new Error('Das app-lokale Browser-Bundle erzeugt ein window.LocalBase-Global.');
 }
 
-const client = new shared.api.ApiClient({ appId: 'flzroom' });
+const client = new shared.api.ApiClient({ appId: 'flzrooms' });
 await client.request('/api/rooms');
 if (requests.length !== 1
-    || requests[0].url !== '/index.php/apps/flzroom/api/rooms'
+    || requests[0].url !== '/index.php/apps/flzrooms/api/rooms'
     || requests[0].options.headers.requesttoken !== 'room-token') {
     throw new Error('Der gebündelte ApiClient bewahrt URL- und CSRF-Vertrag nicht.');
 }
@@ -77,7 +77,7 @@ if (requests.at(-1)?.options.method !== 'POST'
     throw new Error('Das gebündelte Repository bewahrt den POST-Vertrag nicht.');
 }
 
-const roomRepository = new window.FlzRoom.RoomRepository({
+const roomRepository = new window.FlzRooms.RoomRepository({
     encode: value => encodeURIComponent(String(value)),
     request: async path => ({
         month: path.split('/').at(-1),
@@ -86,8 +86,8 @@ const roomRepository = new window.FlzRoom.RoomRepository({
     }),
 });
 const month = await roomRepository.month('2026-11');
-if (!(month.rooms[0] instanceof window.FlzRoom.Room)
-    || !(month.bookings[0] instanceof window.FlzRoom.Booking)
+if (!(month.rooms[0] instanceof window.FlzRooms.Room)
+    || !(month.bookings[0] instanceof window.FlzRooms.Booking)
     || month.month !== '2026-11') {
     throw new Error('Die Raumplaner-Modelle und das Repository konsumieren das isolierte Bundle nicht korrekt.');
 }
@@ -103,4 +103,4 @@ if (noticeElement.textContent !== 'Bereit'
     throw new Error('Die gebündelte Notice bewahrt ihren sichtbaren Erfolgszustand nicht.');
 }
 
-console.log('flzroom isolated Category-A browser bundle smoke passed');
+console.log('flzrooms isolated Category-A browser bundle smoke passed');

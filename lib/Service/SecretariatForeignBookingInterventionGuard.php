@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace OCA\FlzRoom\Service;
+namespace OCA\FlzRooms\Service;
 
-use OCA\FlzRoom\AppInfo\Application;
-use OCA\FlzRoom\Model\Booking;
+use OCA\FlzRooms\AppInfo\Application;
+use OCA\FlzRooms\Model\Booking;
 use OCA\FlzDataProtection\PublicApi\V1\ScopeAuthorizationQueryEvent;
 use OCP\EventDispatcher\IEventDispatcher;
 use OCP\IUserSession;

@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace OCA\FlzRoom\Controller;
+namespace OCA\FlzRooms\Controller;
 
-use OCA\FlzRoom\AppInfo\Application;
-use OCA\FlzRoom\Exception\BookingConflictException;
-use OCA\FlzRoom\Service\BookingService;
-use OCA\FlzRoom\Service\RoomAccessService;
-use OCA\FlzRoom\Service\RoomService;
-use OCA\FlzRoom\Service\SecretariatBookingInterventionService;
+use OCA\FlzRooms\AppInfo\Application;
+use OCA\FlzRooms\Exception\BookingConflictException;
+use OCA\FlzRooms\Service\BookingService;
+use OCA\FlzRooms\Service\RoomAccessService;
+use OCA\FlzRooms\Service\RoomService;
+use OCA\FlzRooms\Service\SecretariatBookingInterventionService;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;

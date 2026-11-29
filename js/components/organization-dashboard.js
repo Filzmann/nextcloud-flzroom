@@ -6,7 +6,7 @@
 
     /**
      * Zweck: Ordnet und klappt die persönlichen Blöcke der FLZ-Administration zugänglich ein und aus.
-     * Zusammenspiel: organization-admin.js -> OrganizationDashboard -> persönlicher flzroom-Layout-Endpunkt.
+     * Zusammenspiel: organization-admin.js -> OrganizationDashboard -> persönlicher flzrooms-Layout-Endpunkt.
      * Vertrag: Verschoben werden nur direkte Dashboardkinder innerhalb desselben Scopes; fachliche Reihenfolgen bleiben unberührt.
      */
     class OrganizationDashboard {
@@ -83,7 +83,7 @@
             if (!widget) return;
             const collapsed = button.getAttribute('aria-expanded') === 'true';
             this.setCollapsed(widget, collapsed);
-            this.announce(`${this.widgetLabel(widget)} ${translate('flzroom', 'wurde')} ${collapsed ? 'eingeklappt' : 'ausgeklappt'}.`);
+            this.announce(`${this.widgetLabel(widget)} ${translate('flzrooms', 'wurde')} ${collapsed ? 'eingeklappt' : 'ausgeklappt'}.`);
             this.changed();
         }
 
@@ -105,7 +105,7 @@
             if (!target) return;
             scope.insertBefore(widget, offset < 0 ? target : target.nextSibling);
             this.updateControls(scope);
-            this.announce(`${this.widgetLabel(widget)} ${translate('flzroom', 'wurde an Position')} ${this.widgets(scope).indexOf(widget) + 1} verschoben.`);
+            this.announce(`${this.widgetLabel(widget)} ${translate('flzrooms', 'wurde an Position')} ${this.widgets(scope).indexOf(widget) + 1} verschoben.`);
             this.changed();
             button.focus();
         }
@@ -146,7 +146,7 @@
             const { widget, scope, handle } = this.drag;
             this.clearDrag();
             this.updateControls(scope);
-            this.announce(`${this.widgetLabel(widget)} ${translate('flzroom', 'wurde an Position')} ${this.widgets(scope).indexOf(widget) + 1} verschoben.`);
+            this.announce(`${this.widgetLabel(widget)} ${translate('flzrooms', 'wurde an Position')} ${this.widgets(scope).indexOf(widget) + 1} verschoben.`);
             this.changed();
             handle.focus();
         }
@@ -169,7 +169,7 @@
                 widget = widget.parentElement?.closest('[data-dashboard-widget]') || null;
             }
             if (!revealed) return;
-            this.announce(translate('flzroom', 'Der Block mit dem ungültigen Pflichtfeld wurde geöffnet.'));
+            this.announce(translate('flzrooms', 'Der Block mit dem ungültigen Pflichtfeld wurde geöffnet.'));
             this.changed();
         }
 
@@ -203,6 +203,6 @@
         }
     }
 
-    window.FlzRoom = window.FlzRoom || {};
-    window.FlzRoom.OrganizationDashboard = OrganizationDashboard;
+    window.FlzRooms = window.FlzRooms || {};
+    window.FlzRooms.OrganizationDashboard = OrganizationDashboard;
 })();

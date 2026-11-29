@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace OCA\FlzRoom\Controller;
+namespace OCA\FlzRooms\Controller;
 
-use OCA\FlzRoom\AppInfo\AppId;
-use OCA\FlzRoom\Service\RoomAccessService;
-use OCA\FlzRoom\Service\RoomAdminLayoutService;
-use OCA\FlzRoom\Service\RoomRetentionPolicyService;
+use OCA\FlzRooms\AppInfo\AppId;
+use OCA\FlzRooms\Service\RoomAccessService;
+use OCA\FlzRooms\Service\RoomAdminLayoutService;
+use OCA\FlzRooms\Service\RoomRetentionPolicyService;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\Attribute\NoCSRFRequired;

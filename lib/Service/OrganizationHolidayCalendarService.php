@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace OCA\FlzRoom\Service;
+namespace OCA\FlzRooms\Service;
 
 use OCA\FlzOrganization\PublicApi\V1\Contract;
 use OCA\FlzOrganization\PublicApi\V1\HolidayCalendarProvider;
@@ -83,7 +83,7 @@ class OrganizationHolidayCalendarService
         $this->logger->warning(
             'Raumplaner holiday snapshot unavailable',
             [
-                'app' => 'flzroom',
+                'app' => 'flzrooms',
                 'provider' => self::PROVIDER_APP_ID,
                 'exceptionClass' => $error::class,
             ],

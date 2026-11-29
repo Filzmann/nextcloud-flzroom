@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace OCA\FlzRoom\BackgroundJob;
+namespace OCA\FlzRooms\BackgroundJob;
 
 use DateInterval;
-use OCA\FlzRoom\Repository\BookingInterventionAuditRepository;
-use OCA\FlzRoom\Repository\InterventionNotificationQueueRepository;
-use OCA\FlzRoom\Service\InterventionNotificationDeliveryService;
-use OCA\FlzRoom\Service\RoomRetentionPolicyService;
+use OCA\FlzRooms\Repository\BookingInterventionAuditRepository;
+use OCA\FlzRooms\Repository\InterventionNotificationQueueRepository;
+use OCA\FlzRooms\Service\InterventionNotificationDeliveryService;
+use OCA\FlzRooms\Service\RoomRetentionPolicyService;
 use OCP\AppFramework\Utility\ITimeFactory;
 use OCP\BackgroundJob\TimedJob;
 

@@ -9,19 +9,19 @@ namespace OCP\AppFramework\Http {
     class JSONResponse { public function __construct(private array $data=[],private int $status=200){} public function getStatus():int{return $this->status;} }
 }
 namespace OCP\AppFramework\Http\Attribute { #[\Attribute(\Attribute::TARGET_METHOD)] final class NoAdminRequired {} #[\Attribute(\Attribute::TARGET_METHOD)] final class NoCSRFRequired {} }
-namespace OCA\FlzRoom\AppInfo { final class Application { public const APP_ID='flzroom'; } }
-namespace OCA\FlzRoom\Service {
+namespace OCA\FlzRooms\AppInfo { final class Application { public const APP_ID='flzrooms'; } }
+namespace OCA\FlzRooms\Service {
     final class TemporaryAdminAccessService { public function canManageGrants():bool{return false;} public function currentAdminNeedsGrant():bool{return false;} }
     final class RoomRetentionPolicyService { public function canConfigure():bool{return false;} }
     final class RoomAccessService { public bool $allowed=false; public bool $manageRooms=false; public function canView():bool{return $this->allowed;} public function canManageRooms():bool{return $this->manageRooms;} }
     final class RoomPermissionPolicyService { public bool $configurator=false; public function canConfigure():bool{return $this->configurator;} }
 }
 namespace {
-    use OCA\FlzRoom\Controller\PageController;
-    use OCA\FlzRoom\Service\RoomPermissionPolicyService;
-    use OCA\FlzRoom\Service\RoomAccessService;
-    use OCA\FlzRoom\Service\RoomRetentionPolicyService;
-    use OCA\FlzRoom\Service\TemporaryAdminAccessService;
+    use OCA\FlzRooms\Controller\PageController;
+    use OCA\FlzRooms\Service\RoomPermissionPolicyService;
+    use OCA\FlzRooms\Service\RoomAccessService;
+    use OCA\FlzRooms\Service\RoomRetentionPolicyService;
+    use OCA\FlzRooms\Service\TemporaryAdminAccessService;
     use OCP\AppFramework\Http;
 
     $access=new RoomAccessService();
@@ -41,5 +41,5 @@ namespace {
     $roomPage=$controller->index();
     if(!$roomPage instanceof OCP\AppFramework\Http\TemplateResponse||($roomPage->params['canViewRoomPlan']??false)!==true)throw new RuntimeException('Konfigurierte Organisationskräfte erreichen den Raumplan nicht.');
 
-    echo "Filzmann Raumplaner page access tests passed\n";
+    echo "Filzmann Rooms page access tests passed\n";
 }

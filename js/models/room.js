@@ -1,7 +1,7 @@
 (function() {
     'use strict';
 
-    const BaseModel = window.OCA.FlzRoom.Shared.models.Model;
+    const BaseModel = window.OCA.FlzRooms.Shared.models.Model;
 
     /** Zweck: Repräsentiert einen hydratisierten Raum aus Monats- und Adminantworten. */
     class Room extends BaseModel {
@@ -23,6 +23,6 @@
         }
     }
 
-    window.FlzRoom = window.FlzRoom || {};
-    window.FlzRoom.Room = Room;
+    window.FlzRooms = window.FlzRooms || {};
+    window.FlzRooms.Room = Room;
 }());

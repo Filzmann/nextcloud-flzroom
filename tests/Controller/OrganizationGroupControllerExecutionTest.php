@@ -7,8 +7,8 @@ namespace OCP\AppFramework { class Controller { public function __construct(stri
 namespace OCP\AppFramework\Http { final class JSONResponse { public function __construct(private array $data=[],private int $status=200){} public function getData():array{return $this->data;} public function getStatus():int{return $this->status;} } }
 namespace OCP\AppFramework\Http\Attribute { #[\Attribute(\Attribute::TARGET_METHOD)] final class NoAdminRequired {} #[\Attribute(\Attribute::TARGET_METHOD)] final class NoCSRFRequired {} }
 namespace Psr\Log { interface LoggerInterface { public function warning(string $message,array $context=[]):void; } }
-namespace OCA\FlzRoom\AppInfo { final class AppId { public const VALUE='flzroom'; } }
-namespace OCA\FlzRoom\Service {
+namespace OCA\FlzRooms\AppInfo { final class AppId { public const VALUE='flzrooms'; } }
+namespace OCA\FlzRooms\Service {
     final class RoomPermissionPolicyService {
         public bool $allowed=false;
         public array $assignments=['room.read'=>['pfk']];
@@ -25,8 +25,8 @@ namespace OCA\FlzRoom\Service {
     }
 }
 namespace {
-    use OCA\FlzRoom\Controller\PermissionSettingsController;
-    use OCA\FlzRoom\Service\RoomPermissionPolicyService;
+    use OCA\FlzRooms\Controller\PermissionSettingsController;
+    use OCA\FlzRooms\Service\RoomPermissionPolicyService;
     use OCP\AppFramework\Http;
 
     $request=new class implements OCP\IRequest{};
@@ -52,5 +52,5 @@ namespace {
     $unavailable=$controller->save([]);
     $assert($unavailable->getStatus()===Http::STATUS_SERVICE_UNAVAILABLE&&$service->writes===1,'Ein fehlender Organisationssnapshot wurde nicht ohne Seiteneffekt abgelehnt.');
 
-    echo "Filzmann Raumplaner permission settings controller tests passed\n";
+    echo "Filzmann Rooms permission settings controller tests passed\n";
 }

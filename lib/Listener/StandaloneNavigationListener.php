@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace OCA\FlzRoom\Listener;
+namespace OCA\FlzRooms\Listener;
 
 use OCP\App\IAppManager;
 use OCP\EventDispatcher\Event;
@@ -37,11 +37,11 @@ final class StandaloneNavigationListener implements IEventListener {
         $user = $this->userSession->getUser();
         if ($user === null || $this->appManager->isEnabledForUser(self::SUITE_APP_ID, $user)) return;
         $this->navigation->add(fn(): array => [
-            'id' => 'flzroom',
+            'id' => 'flzrooms',
             'type' => INavigationManager::TYPE_APPS,
-            'app' => 'flzroom',
-            'href' => $this->url->linkToRoute('flzroom.page.index'),
-            'icon' => $this->url->imagePath('flzroom', 'app.svg'),
+            'app' => 'flzrooms',
+            'href' => $this->url->linkToRoute('flzrooms.page.index'),
+            'icon' => $this->url->imagePath('flzrooms', 'app.svg'),
             'name' => $this->t('Räume'),
             'order' => 83,
         ]);

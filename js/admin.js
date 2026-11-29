@@ -3,33 +3,33 @@
     const translate = typeof t === 'function' ? t : (_app, text, params) => Object.entries(params || {}).reduce((s, [k, v]) => s.split('{' + k + '}').join(String(v)), text)
 
 
-    const shared = window.OCA.FlzRoom.Shared;
+    const shared = window.OCA.FlzRooms.Shared;
     const byId = shared.ui.byId;
-    const client = new shared.api.ApiClient({ appId: 'flzroom' });
-    const repository = new window.FlzRoom.RoomRepository(client);
+    const client = new shared.api.ApiClient({ appId: 'flzrooms' });
+    const repository = new window.FlzRooms.RoomRepository(client);
     const notice = new shared.ui.Notice('flz-room-admin-notice', { baseClass: 'flz-room-notice', typeClassPrefix: 'is-' });
-    const workflow = new window.FlzRoom.RoomWorkflow({ repository, notice, reload: load });
-    const settings = new window.FlzRoom.RoomSettings({
-        section: byId('flzroom-admin'),
+    const workflow = new window.FlzRooms.RoomWorkflow({ repository, notice, reload: load });
+    const settings = new window.FlzRooms.RoomSettings({
+        section: byId('flzrooms-admin'),
         body: byId('flz-room-admin-room-body'),
         form: byId('flz-room-admin-room-form'),
         onCreate: payload => workflow.create(payload),
         onUpdate: (id, payload) => workflow.update(id, payload),
         onRemove: room => workflow.remove(room),
     });
-    const firstStart = new window.FlzRoom.FirstStart({
+    const firstStart = new window.FlzRooms.FirstStart({
         card: byId('flz-room-first-start'),
         button: byId('flz-room-first-start-button'),
         focusTarget: byId('flz-room-admin-room-form')?.querySelector('input[name="name"]') ?? null,
     });
     let layoutSave = Promise.resolve();
-    const dashboard = new window.FlzRoom.OrganizationDashboard({
-        root: byId('flzroom-admin'),
+    const dashboard = new window.FlzRooms.OrganizationDashboard({
+        root: byId('flzrooms-admin'),
         onChange: layout => {
             layoutSave = layoutSave.then(() => client.request('/api/admin/layout', {
                 method: 'PUT',
                 body: JSON.stringify({ layout }),
-            })).catch(error => notice.error(error, translate('flzroom', 'Das persönliche Kartenlayout konnte nicht gespeichert werden.')));
+            })).catch(error => notice.error(error, translate('flzrooms', 'Das persönliche Kartenlayout konnte nicht gespeichert werden.')));
         },
     });
 
@@ -42,7 +42,7 @@
         demoButton.disabled = true;
         demoNotice.hidden = false;
         demoNotice.className = 'flz-room-notice';
-        demoNotice.textContent = translate('flzroom', 'Demo-Pack wird geprüft und installiert …');
+        demoNotice.textContent = translate('flzrooms', 'Demo-Pack wird geprüft und installiert …');
         try {
             const response = await client.request('/api/admin/demo-pack/install', { method: 'POST', body: '{}' });
             demoNotice.classList.add('is-success');
@@ -51,7 +51,7 @@
             await load();
         } catch (error) {
             demoNotice.classList.add('is-error');
-            demoNotice.textContent = error.message || translate('flzroom', 'Das Demo-Pack konnte nicht installiert werden.');
+            demoNotice.textContent = error.message || translate('flzrooms', 'Das Demo-Pack konnte nicht installiert werden.');
             demoButton.disabled = false;
         }
     });
@@ -62,7 +62,7 @@
             settings.render(state.rooms, true);
             firstStart.render(state.rooms);
         } catch (error) {
-            notice.error(error, translate('flzroom', 'Die Räume konnten nicht geladen werden.'));
+            notice.error(error, translate('flzrooms', 'Die Räume konnten nicht geladen werden.'));
             byId('flz-room-admin-room-form').querySelector('button[type="submit"]').disabled = true;
         }
     }
@@ -72,7 +72,7 @@
             const response = await client.request('/api/admin/settings');
             dashboard.set(response.dashboardLayout);
         } catch (error) {
-            notice.error(error, translate('flzroom', 'Die Admin-Einstellungen konnten nicht geladen werden.'));
+            notice.error(error, translate('flzrooms', 'Die Admin-Einstellungen konnten nicht geladen werden.'));
         }
     }
 

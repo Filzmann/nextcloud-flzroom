@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace OCA\FlzRoom\Notification;
+namespace OCA\FlzRooms\Notification;
 
 use DateTimeImmutable;
-use OCA\FlzRoom\AppInfo\AppId;
-use OCA\FlzRoom\Service\OrganizationCalendarContextService;
+use OCA\FlzRooms\AppInfo\AppId;
+use OCA\FlzRooms\Service\OrganizationCalendarContextService;
 use OCP\IURLGenerator;
 use OCP\Notification\INotification;
 use OCP\Notification\INotifier;
@@ -27,13 +27,13 @@ final class Notifier implements INotifier
     }
 
     public function getName(): string {
-        return 'Filzmann Raumplaner';
+        return 'Filzmann Rooms';
     }
 
     public function prepare(INotification $notification, string $languageCode): INotification
     {
         if ($notification->getApp() !== AppId::VALUE || $notification->getSubject() !== 'foreign_booking_intervention') {
-            throw new UnknownNotificationException('Unbekannte Filzmann-Raumplaner-Benachrichtigung.');
+            throw new UnknownNotificationException('Unbekannte Filzmann Rooms-Benachrichtigung.');
         }
         $parameters = $notification->getSubjectParameters();
         $old = $this->slot((string)$parameters['oldRoom'], (string)$parameters['oldStartsAt'], (string)$parameters['oldEndsAt']);
@@ -46,7 +46,7 @@ final class Notifier implements INotifier
         }
         return $notification
             ->setParsedSubject($message)
-            ->setLink($this->urls->linkToRouteAbsolute('flzroom.page.index'));
+            ->setLink($this->urls->linkToRouteAbsolute('flzrooms.page.index'));
     }
 
     private function slot(string $room, string $startsAt, string $endsAt): string {

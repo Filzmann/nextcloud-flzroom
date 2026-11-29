@@ -23,20 +23,20 @@
 
         row(room) {
             const row = document.createElement('tr');
-            const name = this.input(room.name, translate('flzroom', 'Raumname'));
-            const description = this.input(room.description, translate('flzroom', 'Beschreibung'));
-            const order = this.input(String(room.sortOrder), translate('flzroom', 'Reihenfolge'), 'number');
+            const name = this.input(room.name, translate('flzrooms', 'Raumname'));
+            const description = this.input(room.description, translate('flzrooms', 'Beschreibung'));
+            const order = this.input(String(room.sortOrder), translate('flzrooms', 'Reihenfolge'), 'number');
             for (const input of [name, description, order]) {
                 const cell = document.createElement('td');
                 cell.append(input);
                 row.append(cell);
             }
             const actions = document.createElement('td');
-            const save = this.button('✓', translate('flzroom', 'Raum speichern'));
+            const save = this.button('✓', translate('flzrooms', 'Raum speichern'));
             save.addEventListener('click', () => {
                 void this.onUpdate(room.id, this.payload(name.value, description.value, order.value));
             });
-            const remove = this.button('×', translate('flzroom', 'Raum samt Buchungen löschen'));
+            const remove = this.button('×', translate('flzrooms', 'Raum samt Buchungen löschen'));
             remove.addEventListener('click', () => { void this.onRemove(room); });
             actions.append(save, remove);
             row.append(actions);
@@ -81,6 +81,6 @@
         }
     }
 
-    window.FlzRoom = window.FlzRoom || {};
-    window.FlzRoom.RoomSettings = RoomSettings;
+    window.FlzRooms = window.FlzRooms || {};
+    window.FlzRooms.RoomSettings = RoomSettings;
 }());

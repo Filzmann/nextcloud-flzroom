@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace OCA\FlzRoom\Service;
+namespace OCA\FlzRooms\Service;
 
 use DateTimeZone;
 use OCA\FlzOrganization\PublicApi\V1\CalendarContextProvider;
@@ -99,7 +99,7 @@ class OrganizationCalendarContextService
         $this->logger->warning(
             'Raumplaner calendar context unavailable',
             [
-                'app' => 'flzroom',
+                'app' => 'flzrooms',
                 'provider' => self::PROVIDER_APP_ID,
                 'exceptionClass' => $error::class,
             ],

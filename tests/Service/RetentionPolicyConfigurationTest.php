@@ -21,7 +21,7 @@ namespace OCP\Lock {
 }
 
 namespace {
-    use OCA\FlzRoom\Service\RoomRetentionPolicyService;
+    use OCA\FlzRooms\Service\RoomRetentionPolicyService;
 
     $config = new class implements OCP\IAppConfig {
         public array $values = [];
@@ -162,5 +162,5 @@ namespace {
     catch (DomainException) {}
     if ($config->values !== $before) throw new RuntimeException('Beschädigte Policyhistorie wurde verändert.');
 
-    echo "Filzmann Raumplaner versioned retention policy test passed\n";
+    echo "Filzmann Rooms versioned retention policy test passed\n";
 }

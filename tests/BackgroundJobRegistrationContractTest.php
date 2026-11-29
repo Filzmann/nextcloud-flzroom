@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 $appRoot = dirname(__DIR__);
-$jobClass = 'OCA\\FlzRoom\\BackgroundJob\\InterventionNotificationJob';
+$jobClass = 'OCA\\FlzRooms\\BackgroundJob\\InterventionNotificationJob';
 
 $infoXml = file_get_contents($appRoot . '/appinfo/info.xml');
 if ($infoXml === false)
@@ -31,7 +31,7 @@ if (!in_array($jobClass, $declared, true))
 // Tippfehler nicht zu einem stillen Registrierungsfehler führt.
 foreach ($declared as $class)
 {
-    $relative = str_replace('\\', '/', preg_replace('/^OCA\\\\FlzRoom\\\\/', '', $class));
+    $relative = str_replace('\\', '/', preg_replace('/^OCA\\\\FlzRooms\\\\/', '', $class));
     if (!is_file($appRoot . '/lib/' . $relative . '.php'))
     {
         throw new RuntimeException("Deklarierte Job-Klasse {$class} hat keine Klassendatei unter lib/.");

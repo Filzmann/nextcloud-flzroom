@@ -1,5 +1,5 @@
 {
-    "name": "flzroom/flz-shared-runtime-bundle",
+    "name": "flzrooms/flz-shared-runtime-bundle",
     "description": "Generated app-local FLZ shared runtime bundle.",
     "type": "library",
     "license": "AGPL-3.0-or-later",
@@ -8,10 +8,10 @@
     },
     "autoload": {
         "psr-4": {
-            "OCA\\FlzRoom\\Vendor\\Filzmann\\Shared\\": "src/"
+            "OCA\\FlzRooms\\Vendor\\Filzmann\\Shared\\": "src/"
         }
     },
     "config": {
-        "autoloader-suffix": "FlzRoomFlzShared16c9528d0b813465"
+        "autoloader-suffix": "FlzRoomsFlzShared3288cf9d068a2697"
     }
 }

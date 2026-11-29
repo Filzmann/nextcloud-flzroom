@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace OCA\FlzRoom\Service;
+namespace OCA\FlzRooms\Service;
 
-use OCA\FlzRoom\Model\Room;
-use OCA\FlzRoom\Repository\RoomRepository;
+use OCA\FlzRooms\Model\Room;
+use OCA\FlzRooms\Repository\RoomRepository;
 
 /** Zweck: Validiert Raumstammdaten und delegiert ihre Persistenz. */
 final class RoomService {

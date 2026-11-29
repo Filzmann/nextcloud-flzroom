@@ -3,7 +3,7 @@
     const translate = typeof t === 'function' ? t : (_app, text, params) => Object.entries(params || {}).reduce((s, [k, v]) => s.split('{' + k + '}').join(String(v)), text)
 
 
-    window.FlzRoom = window.FlzRoom || {};
+    window.FlzRooms = window.FlzRooms || {};
 
     class PermissionSettings {
         constructor({ form, status, client, document: ownerDocument = document }) {
@@ -30,7 +30,7 @@
             const available = configuration.status === 'VALID';
             if (!available) {
                 if (this.submit) this.submit.disabled = true;
-                this.setStatus(configuration.message || translate('flzroom', 'Die Organigrammrollen sind derzeit nicht verfügbar.'), true);
+                this.setStatus(configuration.message || translate('flzrooms', 'Die Organigrammrollen sind derzeit nicht verfügbar.'), true);
                 return;
             }
 
@@ -42,7 +42,7 @@
                 const headRow = this.document.createElement('tr');
                 const firstHeading = this.document.createElement('th');
                 firstHeading.setAttribute('scope', 'col');
-                firstHeading.textContent = translate('flzroom', 'Berechtigung');
+                firstHeading.textContent = translate('flzrooms', 'Berechtigung');
                 headRow.append(firstHeading);
                 roles.forEach(role => {
                     const column = this.document.createElement('th');
@@ -85,7 +85,7 @@
                 this.body.append(row);
             });
             if (this.submit) this.submit.disabled = false;
-            this.setStatus(translate('flzroom', 'Die Berechtigungszuordnung ist geladen. Änderungen werden erst mit „Berechtigungen speichern“ wirksam.'));
+            this.setStatus(translate('flzrooms', 'Die Berechtigungszuordnung ist geladen. Änderungen werden erst mit „Berechtigungen speichern“ wirksam.'));
         }
 
         setStatus(message, isError = false) {
@@ -94,7 +94,7 @@
         }
 
         showError(error) {
-            this.setStatus(error?.message || translate('flzroom', 'Die Berechtigungszuordnung konnte nicht gespeichert werden.'), true);
+            this.setStatus(error?.message || translate('flzrooms', 'Die Berechtigungszuordnung konnte nicht gespeichert werden.'), true);
         }
 
         async load() {
@@ -112,14 +112,14 @@
                 }
             });
             if (this.submit) this.submit.disabled = true;
-            this.setStatus(translate('flzroom', 'Berechtigungen werden gespeichert …'));
+            this.setStatus(translate('flzrooms', 'Berechtigungen werden gespeichert …'));
             try {
                 const response = await this.client.request('/api/privacy/permission-settings', {
                     method: 'PUT',
                     body: JSON.stringify({ assignments }),
                 });
                 this.render({ ...this.configuration, ...response, status: 'VALID', message: null });
-                this.setStatus(translate('flzroom', 'Die Berechtigungszuordnung wurde gespeichert.'));
+                this.setStatus(translate('flzrooms', 'Die Berechtigungszuordnung wurde gespeichert.'));
             } catch (error) {
                 this.showError(error);
                 if (this.submit && this.configuration?.status === 'VALID') this.submit.disabled = false;
@@ -127,7 +127,7 @@
         }
     }
 
-    window.FlzRoom.PermissionSettings = PermissionSettings;
+    window.FlzRooms.PermissionSettings = PermissionSettings;
 
     const form = document.getElementById('flz-room-permission-settings-form');
     const status = document.getElementById('flz-room-permission-settings-status');
@@ -135,7 +135,7 @@
     const settings = new PermissionSettings({
         form,
         status,
-        client: new window.OCA.FlzRoom.Shared.api.ApiClient({ appId: 'flzroom' }),
+        client: new window.OCA.FlzRooms.Shared.api.ApiClient({ appId: 'flzrooms' }),
         document,
     });
     void settings.load().catch(error => settings.showError(error));

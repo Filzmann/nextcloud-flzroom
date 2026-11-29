@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace OCA\FlzRoom\Controller;
+namespace OCA\FlzRooms\Controller;
 
 use DomainException;
-use OCA\FlzRoom\AppInfo\AppId;
-use OCA\FlzRoom\Service\RoomPermissionPolicyService;
+use OCA\FlzRooms\AppInfo\AppId;
+use OCA\FlzRooms\Service\RoomPermissionPolicyService;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;

@@ -10,7 +10,7 @@ namespace OCP {
 namespace OCP\App {
     interface IAppManager { public function isEnabledForUser(string $appId, ?\OCP\IUser $user): bool; }
 }
-namespace OCA\FlzRoom\Service {
+namespace OCA\FlzRooms\Service {
     interface TemporaryAdminAccessChecker { public function hasActiveGrant(string $uid): bool; }
     class RoomPermissionPolicyService {
         public const ROOM_READ='room.read';
@@ -24,23 +24,23 @@ namespace OCA\FlzRoom\Service {
         public string $status='MISSING';
         public function catalog(): array { return ['status'=>$this->status,'message'=>null,'roles'=>[]]; }
     }
-    final class SecretariatForeignBookingInterventionGuard { public bool $allowed=false; public function allows(\OCA\FlzRoom\Model\Booking $booking):bool{return $this->allowed&&$booking->userUid()!=='anna';} }
+    final class SecretariatForeignBookingInterventionGuard { public bool $allowed=false; public function allows(\OCA\FlzRooms\Model\Booking $booking):bool{return $this->allowed&&$booking->userUid()!=='anna';} }
 }
 namespace {
-    function makeAccess(string $uid, bool $admin, bool $appEnabled, string $orgStatus, bool $grantActive=false, array $grants=[]): \OCA\FlzRoom\Service\RoomAccessService {
+    function makeAccess(string $uid, bool $admin, bool $appEnabled, string $orgStatus, bool $grantActive=false, array $grants=[]): \OCA\FlzRooms\Service\RoomAccessService {
         $user=new class($uid) implements OCP\IUser { public function __construct(private string $uid){} public function getUID(): string { return $this->uid; } };
         $session=new class($user) implements OCP\IUserSession { public function __construct(private ?OCP\IUser $user){} public function getUser(): ?OCP\IUser{return $this->user;} };
         $groups=new class($admin) implements OCP\IGroupManager { public function __construct(private bool $admin){} public function isAdmin(string $uid): bool{return $this->admin;} };
-        $apps=new class($appEnabled) implements OCP\App\IAppManager { public function __construct(private bool $enabled){} public function isEnabledForUser(string $appId, ?OCP\IUser $user): bool{return $appId==='flzroom' && $user!==null && $this->enabled;} };
-        $catalog=new OCA\FlzRoom\Service\OrganizationRoleCatalogService();
+        $apps=new class($appEnabled) implements OCP\App\IAppManager { public function __construct(private bool $enabled){} public function isEnabledForUser(string $appId, ?OCP\IUser $user): bool{return $appId==='flzrooms' && $user!==null && $this->enabled;} };
+        $catalog=new OCA\FlzRooms\Service\OrganizationRoleCatalogService();
         $catalog->status=$orgStatus;
-        $temporary=new class($grantActive) implements OCA\FlzRoom\Service\TemporaryAdminAccessChecker { public function __construct(private bool $active){} public function hasActiveGrant(string $uid): bool{return $this->active;} };
-        $permissions=new OCA\FlzRoom\Service\RoomPermissionPolicyService();
+        $temporary=new class($grantActive) implements OCA\FlzRooms\Service\TemporaryAdminAccessChecker { public function __construct(private bool $active){} public function hasActiveGrant(string $uid): bool{return $this->active;} };
+        $permissions=new OCA\FlzRooms\Service\RoomPermissionPolicyService();
         $permissions->grants=$grants;
-        return new OCA\FlzRoom\Service\RoomAccessService($session,$groups,$temporary,$permissions,new OCA\FlzRoom\Service\SecretariatForeignBookingInterventionGuard(),$apps,$catalog);
+        return new OCA\FlzRooms\Service\RoomAccessService($session,$groups,$temporary,$permissions,new OCA\FlzRooms\Service\SecretariatForeignBookingInterventionGuard(),$apps,$catalog);
     }
-    $own=OCA\FlzRoom\Model\Booking::get(['roomId'=>1,'userUid'=>'anna','purpose'=>'AT','title'=>'ASN Nordost','startsAt'=>'2026-07-13T08:00:00+00:00','endsAt'=>'2026-07-13T09:00:00+00:00']);
-    $foreign=OCA\FlzRoom\Model\Booking::get(['roomId'=>1,'userUid'=>'bea','purpose'=>'AT','title'=>'ASN West','startsAt'=>'2026-07-13T08:00:00+00:00','endsAt'=>'2026-07-13T09:00:00+00:00']);
+    $own=OCA\FlzRooms\Model\Booking::get(['roomId'=>1,'userUid'=>'anna','purpose'=>'AT','title'=>'ASN Nordost','startsAt'=>'2026-07-13T08:00:00+00:00','endsAt'=>'2026-07-13T09:00:00+00:00']);
+    $foreign=OCA\FlzRooms\Model\Booking::get(['roomId'=>1,'userUid'=>'bea','purpose'=>'AT','title'=>'ASN West','startsAt'=>'2026-07-13T08:00:00+00:00','endsAt'=>'2026-07-13T09:00:00+00:00']);
 
     // NEGATIV 1: App fuer die Gruppe deaktiviert, ohne Organization -> kein Nutzungsrecht
     $a=makeAccess('anna',false,false,'MISSING');
@@ -70,11 +70,11 @@ namespace {
     // REGRESSION: gueltiger Organization-Snapshot -> Fallback inaktiv, bestehende Rollenlogik unveraendert
     $a=makeAccess('anna',false,true,'VALID');
     if ($a->canView() || $a->canCreateOwnBooking() || $a->canManageBooking($own) || $a->canViewBookingTitle($own) || $a->canManageRooms()) throw new RuntimeException('Mit gueltigem Organization-Snapshot muss ohne Rollenzuordnung deny by default gelten.');
-    $a=makeAccess('anna',false,true,'VALID',false,[OCA\FlzRoom\Service\RoomPermissionPolicyService::ROOM_READ=>true,OCA\FlzRoom\Service\RoomPermissionPolicyService::BOOKING_MANAGE_OWN=>true]);
+    $a=makeAccess('anna',false,true,'VALID',false,[OCA\FlzRooms\Service\RoomPermissionPolicyService::ROOM_READ=>true,OCA\FlzRooms\Service\RoomPermissionPolicyService::BOOKING_MANAGE_OWN=>true]);
     if (!$a->canView() || !$a->canCreateOwnBooking() || !$a->canManageBooking($own) || $a->canManageBooking($foreign) || $a->canManageRooms()) throw new RuntimeException('Mit gueltigem Organization-Snapshot muss die bestehende Rollenlogik unveraendert gelten.');
     // Ungueltiger/anderweitig nicht-VALID Snapshot zaehlt als Standalone-Fall
     $a=makeAccess('anna',false,true,'INVALID');
     if (!$a->canView() || !$a->canCreateOwnBooking()) throw new RuntimeException('Nicht-VALID Snapshot muss den Standalone-Fallback anwenden.');
 
-    echo "Filzmann Raumplaner standalone fallback tests passed\n";
+    echo "Filzmann Rooms standalone fallback tests passed\n";
 }

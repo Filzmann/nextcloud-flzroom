@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use OCA\FlzRoom\Service\RoomAccessService;
-use OCA\FlzRoom\Service\RoomRetentionPolicyService;
+use OCA\FlzRooms\Service\RoomAccessService;
+use OCA\FlzRooms\Service\RoomRetentionPolicyService;
 
 return [
     'providerRegistrations' => [
@@ -17,13 +17,13 @@ return [
         ],
     ],
     'providerSetup' => static fn(): array => OCP\Server::get(RoomRetentionPolicyService::class)->policy(),
-    'uiPath' => '/index.php/apps/flzroom/',
+    'uiPath' => '/index.php/apps/flzrooms/',
     'preGrantUiStatuses' => [200],
     'postGrantUiStatuses' => [200],
-    'grantService' => OCA\FlzRoom\Service\TemporaryAdminAccessService::class,
-    'grantManagerGroups' => static fn(): array => [OCA\FlzRoom\Service\TemporaryAdminAccessService::GRANT_MANAGER_GROUP],
+    'grantService' => OCA\FlzRooms\Service\TemporaryAdminAccessService::class,
+    'grantManagerGroups' => static fn(): array => [OCA\FlzRooms\Service\TemporaryAdminAccessService::GRANT_MANAGER_GROUP],
     'permissionProbe' => static fn(string $uid): bool => OCP\Server::get(RoomAccessService::class)->canManageAllBookings(),
     'apiSmokes' => [
-        ['/index.php/apps/flzroom/api/month/2035-01', [200]],
+        ['/index.php/apps/flzrooms/api/month/2035-01', [200]],
     ],
 ];

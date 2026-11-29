@@ -6,9 +6,9 @@ namespace OCP {
     interface IUser { public function getDisplayName(): string; }
     interface IUserManager { public function get(string $uid): ?IUser; }
 }
-namespace OCA\FlzRoom\Repository {
+namespace OCA\FlzRooms\Repository {
     use DateTimeImmutable;
-    use OCA\FlzRoom\Model\Booking;
+    use OCA\FlzRooms\Model\Booking;
 
     class BookingRepository {
         /** @var list<Booking> */ public array $bookings = [];
@@ -22,9 +22,9 @@ namespace OCA\FlzRoom\Repository {
     }
 }
 
-namespace OCA\FlzRoom\Service {
-    use OCA\FlzRoom\Model\Booking;
-    use OCA\FlzRoom\Model\Room;
+namespace OCA\FlzRooms\Service {
+    use OCA\FlzRooms\Model\Booking;
+    use OCA\FlzRooms\Model\Room;
 
     class RoomService {
         public function all(): array { return [Room::get(['id' => 2, 'name' => 'Konferenz', 'description' => '', 'sortOrder' => 1])]; }
@@ -40,12 +40,12 @@ namespace OCA\FlzRoom\Service {
 }
 
 namespace {
-    use OCA\FlzRoom\Model\Booking;
-    use OCA\FlzRoom\Repository\BookingRepository;
-    use OCA\FlzRoom\Service\BookingService;
-    use OCA\FlzRoom\Service\HolidayService;
-    use OCA\FlzRoom\Service\RoomAccessService;
-    use OCA\FlzRoom\Service\RoomService;
+    use OCA\FlzRooms\Model\Booking;
+    use OCA\FlzRooms\Repository\BookingRepository;
+    use OCA\FlzRooms\Service\BookingService;
+    use OCA\FlzRooms\Service\HolidayService;
+    use OCA\FlzRooms\Service\RoomAccessService;
+    use OCA\FlzRooms\Service\RoomService;
     use OCP\IUser;
     use OCP\IUserManager;
 
@@ -53,11 +53,11 @@ namespace {
     $repository->bookings = [Booking::get(['id' => 5, 'roomId' => 2, 'userUid' => 'anna', 'purpose' => 'LG', 'title' => 'Leitung', 'startsAt' => '2026-07-13T06:00:00+00:00', 'endsAt' => '2026-07-13T07:00:00+00:00'])];
     $user = new class implements IUser { public function getDisplayName(): string { return 'Anna Beispiel'; } };
     $users = new class($user) implements IUserManager { public function __construct(private IUser $user) {} public function get(string $uid): ?IUser { return $uid === 'anna' ? $this->user : null; } };
-    $holidayCalendar = new class extends \OCA\FlzRoom\Service\OrganizationHolidayCalendarService {
+    $holidayCalendar = new class extends \OCA\FlzRooms\Service\OrganizationHolidayCalendarService {
         public function __construct() {}
         public function forYear(int $year): ?array { return ['publicHolidays' => [['name' => 'Feiertag', 'startDate' => '2026-05-01', 'endDate' => '2026-05-01']]]; }
     };
-    $service = new BookingService($repository, new RoomService(), $users, new HolidayService($holidayCalendar), new \OCA\FlzRoom\Service\OrganizationCalendarContextService());
+    $service = new BookingService($repository, new RoomService(), $users, new HolidayService($holidayCalendar), new \OCA\FlzRooms\Service\OrganizationCalendarContextService());
     $access = new RoomAccessService();
     $month = $service->month('2026-05', $access);
     if ($month['month'] !== '2026-05' || $month['bookings'][0]['userName'] !== 'Anna Beispiel' || !$month['bookings'][0]['canManage'] || !$month['capabilities']['canManageRooms']) {
@@ -79,5 +79,5 @@ namespace {
     $service->delete(5);
     if ($repository->deleted !== 5) throw new RuntimeException('Buchung wurde nicht gelöscht.');
 
-    echo "Filzmann Raumplaner month workflow tests passed\n";
+    echo "Filzmann Rooms month workflow tests passed\n";
 }

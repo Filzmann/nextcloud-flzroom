@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace OCA\FlzRoom\Migration;
+namespace OCA\FlzRooms\Migration;
 
 use Closure;
-use OCA\FlzRoom\BackgroundJob\InterventionNotificationJob;
+use OCA\FlzRooms\BackgroundJob\InterventionNotificationJob;
 use OCP\BackgroundJob\IJobList;
 use OCP\DB\ISchemaWrapper;
 use OCP\DB\Types;

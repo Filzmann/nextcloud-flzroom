@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace OCA\FlzRoom\Vendor\Filzmann\Shared\Controller;
+namespace OCA\FlzRooms\Vendor\Filzmann\Shared\Controller;
 
 use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\DataResponse;

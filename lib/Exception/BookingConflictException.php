@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace OCA\FlzRoom\Exception;
+namespace OCA\FlzRooms\Exception;
 
 final class BookingConflictException extends \RuntimeException {}
 

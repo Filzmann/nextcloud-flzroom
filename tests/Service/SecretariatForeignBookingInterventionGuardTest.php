@@ -16,11 +16,11 @@ namespace Psr\Log {
     interface LoggerInterface { public function warning(string $message, array $context = []): void; }
 }
 
-namespace OCA\FlzRoom\AppInfo {
-    final class Application { public const APP_ID = 'flzroom'; }
+namespace OCA\FlzRooms\AppInfo {
+    final class Application { public const APP_ID = 'flzrooms'; }
 }
 
-namespace OCA\FlzRoom\Service {
+namespace OCA\FlzRooms\Service {
     final class RoomPermissionPolicyService {
         public const BOOKING_INTERVENE_FOREIGN='booking.intervene-foreign';
         public bool $allowed = false;
@@ -29,9 +29,9 @@ namespace OCA\FlzRoom\Service {
 }
 
 namespace {
-    use OCA\FlzRoom\Model\Booking;
-    use OCA\FlzRoom\Service\RoomPermissionPolicyService;
-    use OCA\FlzRoom\Service\SecretariatForeignBookingInterventionGuard;
+    use OCA\FlzRooms\Model\Booking;
+    use OCA\FlzRooms\Service\RoomPermissionPolicyService;
+    use OCA\FlzRooms\Service\SecretariatForeignBookingInterventionGuard;
     use OCA\FlzDataProtection\PublicApi\V1\ScopeAuthorizationQueryEvent;
     use OCP\EventDispatcher\Event;
     use OCP\EventDispatcher\IEventDispatcher;
@@ -110,5 +110,5 @@ namespace {
     $session->uid = '';
     $assertSame(false, $guard->allows($foreign), 'Eine leere Session-UID wurde freigegeben.');
 
-    echo "Filzmann Raumplaner risk-scope consumer contract passed\n";
+    echo "Filzmann Rooms risk-scope consumer contract passed\n";
 }

@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace OCA\FlzRoom\Service;
+namespace OCA\FlzRooms\Service;
 
 use DateTimeImmutable;
 use DateTimeZone;
 use DomainException;
 use InvalidArgumentException;
-use OCA\FlzRoom\Exception\BookingConflictException;
-use OCA\FlzRoom\Model\Booking;
-use OCA\FlzRoom\Repository\BookingInterventionAuditRepository;
-use OCA\FlzRoom\Repository\InterventionNotificationQueueRepository;
+use OCA\FlzRooms\Exception\BookingConflictException;
+use OCA\FlzRooms\Model\Booking;
+use OCA\FlzRooms\Repository\BookingInterventionAuditRepository;
+use OCA\FlzRooms\Repository\InterventionNotificationQueueRepository;
 use OCP\IDBConnection;
 use Psr\Log\LoggerInterface;
 use Throwable;

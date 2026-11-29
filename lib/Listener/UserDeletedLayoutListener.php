@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace OCA\FlzRoom\Listener;
+namespace OCA\FlzRooms\Listener;
 
-use OCA\FlzRoom\Service\RoomAdminLayoutService;
+use OCA\FlzRooms\Service\RoomAdminLayoutService;
 use OCP\EventDispatcher\Event;
 use OCP\EventDispatcher\IEventListener;
 use OCP\User\Events\UserDeletedEvent;

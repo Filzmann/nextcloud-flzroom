@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace OCA\FlzRoom\Repair;
+namespace OCA\FlzRooms\Repair;
 
-use OCA\FlzRoom\Service\RoomAdminLayoutService;
+use OCA\FlzRooms\Service\RoomAdminLayoutService;
 use OCP\Migration\IOutput;
 use OCP\Migration\IRepairStep;
 
