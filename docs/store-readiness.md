@@ -28,7 +28,7 @@ Kernvorgaben daraus:
 | --- | --- | --- |
 | App-ID | `flzrooms` | `flzrooms` |
 | Sichtbarer Name | Filzmann Rooms | **Filzmann Rooms** |
-| PHP-Namespace | `OCA\FlzRooms` | `OCA\FlzRoomss` |
+| PHP-Namespace | `OCA\FlzRooms` | `OCA\FlzRooms` |
 | JS-Global | `OCA.FlzRooms` / `window.FlzRooms` | `OCA.FlzRooms` |
 | CSS/DOM-Präfix | `flz-room-*` | `flz-rooms-*` |
 | Routen | `/apps/flzrooms/...` | `/apps/flzrooms/...` |
