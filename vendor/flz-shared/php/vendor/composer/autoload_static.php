@@ -4,17 +4,17 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInitFlzRoomFlzShared16c9528d0b813465
+class ComposerStaticInitFlzRoomsFlzShared3288cf9d068a2697
 {
     public static $prefixLengthsPsr4 = array (
         'O' => 
         array (
-            'OCA\\FlzRoom\\Vendor\\Filzmann\\Shared\\' => 35,
+            'OCA\\FlzRooms\\Vendor\\Filzmann\\Shared\\' => 36,
         ),
     );
 
     public static $prefixDirsPsr4 = array (
-        'OCA\\FlzRoom\\Vendor\\Filzmann\\Shared\\' => 
+        'OCA\\FlzRooms\\Vendor\\Filzmann\\Shared\\' => 
         array (
             0 => __DIR__ . '/../..' . '/src',
         ),
@@ -22,18 +22,19 @@ class ComposerStaticInitFlzRoomFlzShared16c9528d0b813465
 
     public static $classMap = array (
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
-        'OCA\\FlzRoom\\Vendor\\Filzmann\\Shared\\Controller\\ApiResponder' => __DIR__ . '/../..' . '/src/Controller/ApiResponder.php',
-        'OCA\\FlzRoom\\Vendor\\Filzmann\\Shared\\Model\\ModelApiTrait' => __DIR__ . '/../..' . '/src/Model/ModelApiTrait.php',
-        'OCA\\FlzRoom\\Vendor\\Filzmann\\Shared\\Service\\AppLogger' => __DIR__ . '/../..' . '/src/Service/AppLogger.php',
-        'OCA\\FlzRoom\\Vendor\\Filzmann\\Shared\\Service\\DemoAccountProvisioningService' => __DIR__ . '/../..' . '/src/Service/DemoAccountProvisioningService.php',
+        'OCA\\FlzRooms\\Vendor\\Filzmann\\Shared\\Controller\\ApiResponder' => __DIR__ . '/../..' . '/src/Controller/ApiResponder.php',
+        'OCA\\FlzRooms\\Vendor\\Filzmann\\Shared\\Model\\ModelApiTrait' => __DIR__ . '/../..' . '/src/Model/ModelApiTrait.php',
+        'OCA\\FlzRooms\\Vendor\\Filzmann\\Shared\\Service\\AppLogger' => __DIR__ . '/../..' . '/src/Service/AppLogger.php',
+        'OCA\\FlzRooms\\Vendor\\Filzmann\\Shared\\Service\\DemoAccountProvisioningService' => __DIR__ . '/../..' . '/src/Service/DemoAccountProvisioningService.php',
+        'OCA\\FlzRooms\\Vendor\\Filzmann\\Shared\\Service\\GroupProvisioningService' => __DIR__ . '/../..' . '/src/Service/GroupProvisioningService.php',
     );
 
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInitFlzRoomFlzShared16c9528d0b813465::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInitFlzRoomFlzShared16c9528d0b813465::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInitFlzRoomFlzShared16c9528d0b813465::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInitFlzRoomsFlzShared3288cf9d068a2697::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInitFlzRoomsFlzShared3288cf9d068a2697::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInitFlzRoomsFlzShared3288cf9d068a2697::$classMap;
 
         }, null, ClassLoader::class);
     }

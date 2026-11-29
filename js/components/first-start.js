@@ -25,6 +25,6 @@
         }
     }
 
-    window.FlzRoom = window.FlzRoom || {};
-    window.FlzRoom.FirstStart = FirstStart;
+    window.FlzRooms = window.FlzRooms || {};
+    window.FlzRooms.FirstStart = FirstStart;
 }());

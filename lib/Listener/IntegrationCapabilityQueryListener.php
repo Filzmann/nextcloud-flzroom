@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace OCA\FlzRoom\Listener;
+namespace OCA\FlzRooms\Listener;
 
-use OCA\FlzRoom\AppInfo\Application;
+use OCA\FlzRooms\AppInfo\Application;
 use OCA\FlzOrganization\PublicApi\V1\IntegrationCapabilities;
 use OCA\FlzOrganization\PublicApi\V1\IntegrationCapabilityQueryEvent;
 use OCP\EventDispatcher\Event;

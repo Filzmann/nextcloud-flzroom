@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace OCA\FlzRoom\Privacy;
+namespace OCA\FlzRooms\Privacy;
 
 use OCA\FlzDataProtection\PublicApi\V2\RegisterRetentionExecutionProvidersEvent;
 use OCP\AppFramework\IAppContainer;

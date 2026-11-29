@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace OCA\FlzRoom\Permission;
+namespace OCA\FlzRooms\Permission;
 
-use OCA\FlzRoom\Service\RoomPermissionPolicyService;
-use OCA\FlzRoom\Service\TemporaryAdminAccessService;
+use OCA\FlzRooms\Service\RoomPermissionPolicyService;
+use OCA\FlzRooms\Service\TemporaryAdminAccessService;
 use OCA\FlzPermissionMatrix\PublicApi\V1\PermissionCondition;
 use OCA\FlzPermissionMatrix\PublicApi\V1\PermissionProvider;
 use OCA\FlzPermissionMatrix\PublicApi\V1\PermissionProviderDescriptor;
@@ -16,7 +16,7 @@ final class RoomPermissionProvider implements PermissionProvider {
     public function __construct(private ?RoomPermissionPolicyService $permissions = null) {}
 
     public function descriptor(): PermissionProviderDescriptor {
-        return new PermissionProviderDescriptor('flzroom', 'Filzmann Raumplaner', '1.0', ['permissions']);
+        return new PermissionProviderDescriptor('flzrooms', 'Filzmann Rooms', '1.0', ['permissions']);
     }
 
     public function collect(): PermissionProviderResult {
@@ -71,6 +71,6 @@ final class RoomPermissionProvider implements PermissionProvider {
     }
 
     private function rule(string $type, string $name, string $detail, string $permission, string $label, string $scope, PermissionCondition $condition): PermissionRule {
-        return new PermissionRule($type, $name, $detail, $permission, $label, 'allow', $scope, $condition, 'flzroom:RoomAccessService', 'high');
+        return new PermissionRule($type, $name, $detail, $permission, $label, 'allow', $scope, $condition, 'flzrooms:RoomAccessService', 'high');
     }
 }

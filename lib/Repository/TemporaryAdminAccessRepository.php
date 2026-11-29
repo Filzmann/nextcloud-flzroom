@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace OCA\FlzRoom\Repository;
+namespace OCA\FlzRooms\Repository;
 
 use DateTimeImmutable;
 use DateTimeInterface;

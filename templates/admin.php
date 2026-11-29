@@ -1,21 +1,21 @@
 <?php
-\OCP\Util::addScript('flzroom', 'shared/api-client');
-\OCP\Util::addScript('flzroom', 'shared/model');
-\OCP\Util::addScript('flzroom', 'shared/repository');
-\OCP\Util::addScript('flzroom', 'shared/ui');
-\OCP\Util::addScript('flzroom', 'components/organization-dashboard');
-\OCP\Util::addScript('flzroom', 'components/first-start');
-\OCP\Util::addScript('flzroom', 'models/room');
-\OCP\Util::addScript('flzroom', 'models/booking');
-\OCP\Util::addScript('flzroom', 'repositories/room-repository');
-\OCP\Util::addScript('flzroom', 'modules/room-workflow');
-\OCP\Util::addScript('flzroom', 'components/room-settings');
-\OCP\Util::addScript('flzroom', 'admin');
-\OCP\Util::addStyle('flzroom', 'organization-admin');
-\OCP\Util::addStyle('flzroom', 'style');
+\OCP\Util::addScript('flzrooms', 'shared/api-client');
+\OCP\Util::addScript('flzrooms', 'shared/model');
+\OCP\Util::addScript('flzrooms', 'shared/repository');
+\OCP\Util::addScript('flzrooms', 'shared/ui');
+\OCP\Util::addScript('flzrooms', 'components/organization-dashboard');
+\OCP\Util::addScript('flzrooms', 'components/first-start');
+\OCP\Util::addScript('flzrooms', 'models/room');
+\OCP\Util::addScript('flzrooms', 'models/booking');
+\OCP\Util::addScript('flzrooms', 'repositories/room-repository');
+\OCP\Util::addScript('flzrooms', 'modules/room-workflow');
+\OCP\Util::addScript('flzrooms', 'components/room-settings');
+\OCP\Util::addScript('flzrooms', 'admin');
+\OCP\Util::addStyle('flzrooms', 'organization-admin');
+\OCP\Util::addStyle('flzrooms', 'style');
 ?>
-<section id="flzroom-admin" class="section flz-room-admin" aria-labelledby="flz-room-admin-heading">
-    <h2 id="flz-room-admin-heading"><?php p($l->t('Filzmann Raumplaner')); ?></h2>
+<section id="flzrooms-admin" class="section flz-room-admin" aria-labelledby="flz-room-admin-heading">
+    <h2 id="flz-room-admin-heading"><?php p($l->t('Filzmann Rooms')); ?></h2>
     <p><?php p($l->t('Die Karten können persönlich ein- und ausgeklappt sowie per Tastatur oder Drag-and-drop verschoben werden. Fachwerte werden dadurch nicht verändert.')); ?></p>
     <div id="flz-room-admin-notice" class="flz-room-notice" role="status" aria-live="polite" aria-atomic="true" hidden></div>
     <p class="orgs-feedback" data-dashboard-feedback role="status" aria-live="polite"></p>

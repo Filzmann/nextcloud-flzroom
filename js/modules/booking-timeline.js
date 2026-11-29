@@ -30,10 +30,10 @@
         }
 
         minute(value) {
-            return window.FlzRoom.BookingWallTime.parts(value).minute;
+            return window.FlzRooms.BookingWallTime.parts(value).minute;
         }
     }
 
-    window.FlzRoom = window.FlzRoom || {};
-    window.FlzRoom.BookingTimeline = BookingTimeline;
+    window.FlzRooms = window.FlzRooms || {};
+    window.FlzRooms.BookingTimeline = BookingTimeline;
 }());

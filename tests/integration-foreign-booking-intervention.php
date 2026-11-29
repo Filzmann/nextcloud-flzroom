@@ -9,7 +9,7 @@ if (PHP_SAPI !== 'cli')
     exit(1);
 }
 $root = realpath($argv[1] ?? '');
-if ($root === false || !preg_match('~^/tmp/flzroom-job-lifecycle\.[A-Za-z0-9]+/server$~D', $root))
+if ($root === false || !preg_match('~^/tmp/flzrooms-job-lifecycle\.[A-Za-z0-9]+/server$~D', $root))
 {
     throw new RuntimeException('Run this test through the isolated lifecycle runner.');
 }
@@ -25,13 +25,13 @@ use OCA\FlzDataProtection\PublicApi\V1\ScopeAuthorizationQueryEvent;
 use OCA\FlzDataProtection\Service\RiskScopeAuthorizationService;
 use OCA\FlzOrganization\Organization\OrganizationDefinition;
 use OCA\FlzOrganization\Service\OrganizationAdminService;
-use OCA\FlzRoom\Controller\ApiController;
-use OCA\FlzRoom\Controller\InterventionAuditController;
-use OCA\FlzRoom\BackgroundJob\InterventionNotificationJob;
-use OCA\FlzRoom\Repository\BookingInterventionAuditRepository;
-use OCA\FlzRoom\Repository\InterventionNotificationQueueRepository;
-use OCA\FlzRoom\Service\BookingService;
-use OCA\FlzRoom\Service\InterventionNotificationDeliveryService;
+use OCA\FlzRooms\Controller\ApiController;
+use OCA\FlzRooms\Controller\InterventionAuditController;
+use OCA\FlzRooms\BackgroundJob\InterventionNotificationJob;
+use OCA\FlzRooms\Repository\BookingInterventionAuditRepository;
+use OCA\FlzRooms\Repository\InterventionNotificationQueueRepository;
+use OCA\FlzRooms\Service\BookingService;
+use OCA\FlzRooms\Service\InterventionNotificationDeliveryService;
 use OCP\Notification\IApp;
 use OCP\Notification\IManager;
 use OCP\Notification\INotification;
@@ -44,7 +44,7 @@ final class SyntheticInterventionNotificationObserver implements IApp
 
     public function notify(INotification $notification): void
     {
-        if ($notification->getApp() === 'flzroom')
+        if ($notification->getApp() === 'flzrooms')
         {
             self::$delivered[] = clone $notification;
         }
@@ -190,7 +190,7 @@ $payload = $notification->getSubjectParameters();
 $assert(array_keys($payload) === ['action', 'oldRoom', 'newRoom', 'oldStartsAt', 'oldEndsAt', 'newStartsAt', 'newEndsAt', 'reason'], 'Notification fields exceed the minimized contract.');
 $assert(!str_contains(json_encode($payload, JSON_THROW_ON_ERROR), $title) && !str_contains(json_encode($payload, JSON_THROW_ON_ERROR), $purpose), 'The notification leaked booking title or purpose.');
 $assert($notification->getUser() === $actors['owner']->getUID(), 'The notification has the wrong recipient.');
-$rendered = Server::get(OCA\FlzRoom\Notification\Notifier::class)->prepare(clone $notification, 'de');
+$rendered = Server::get(OCA\FlzRooms\Notification\Notifier::class)->prepare(clone $notification, 'de');
 $assert(str_contains($rendered->getParsedSubject(), $reason), 'The rendered notification omits the intervention reason.');
 $assert(!str_contains($rendered->getParsedSubject(), $title), 'The rendered notification leaks the booking title.');
 
@@ -243,8 +243,8 @@ $job->start($jobs);
 $assert(count(SyntheticInterventionNotificationObserver::$delivered) === 3, 'Repeated scheduler execution duplicated a notification.');
 
 // The current DPO revision deliberately applies to records created before the change.
-$retentionApi = Server::get(OCA\FlzRoom\Controller\RetentionAdminController::class);
-$retentionPolicy = Server::get(OCA\FlzRoom\Service\RoomRetentionPolicyService::class);
+$retentionApi = Server::get(OCA\FlzRooms\Controller\RetentionAdminController::class);
+$retentionPolicy = Server::get(OCA\FlzRooms\Service\RoomRetentionPolicyService::class);
 $beforePolicy = $retentionPolicy->policy();
 $session->setUser($actors['secretariat']);
 $assert($retentionApi->savePolicy('P1Y', 'P6M', $beforePolicy['revision'], 'P3Y', 'P365D')->getStatus() === 403, 'A non-DPO changed intervention retention.');

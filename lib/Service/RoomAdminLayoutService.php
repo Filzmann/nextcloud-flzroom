@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace OCA\FlzRoom\Service;
+namespace OCA\FlzRooms\Service;
 
 use InvalidArgumentException;
-use OCA\FlzRoom\AppInfo\AppId;
+use OCA\FlzRooms\AppInfo\AppId;
 use OCP\Config\IUserConfig;
 use Psr\Log\LoggerInterface;
 

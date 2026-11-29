@@ -19,5 +19,5 @@ final class PersonalDataRequest {
     public function language(): string { return $this->language; }
     public function purpose(): string { return $this->purpose; }
     public function pageLimit(): int { return $this->pageLimit; }
-    public function cursor(): ?string { return $this->providerCursors['flzroom'] ?? null; }
+    public function cursor(): ?string { return $this->providerCursors['flzrooms'] ?? null; }
 }

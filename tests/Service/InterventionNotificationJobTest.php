@@ -12,11 +12,11 @@ namespace OCP\BackgroundJob {
         public function execute():void{$this->run(null);}
     }
 }
-namespace OCA\FlzRoom\Repository {
+namespace OCA\FlzRooms\Repository {
     final class InterventionNotificationQueueRepository { public array $deleted=[]; public function due(\DateTimeImmutable $now,int $limit):array{return [['id'=>7],['id'=>8]];} public function deletePermanentlyFailedBefore(\DateTimeImmutable $cutoff):int{$this->deleted[]=$cutoff;return 1;} }
     final class BookingInterventionAuditRepository { public array $deleted=[]; public function deleteOlderThan(\DateTimeImmutable $cutoff):int{$this->deleted[]=$cutoff;return 1;} }
 }
-namespace OCA\FlzRoom\Service {
+namespace OCA\FlzRooms\Service {
     final class InterventionNotificationDeliveryService { public array $ids=[]; public function deliverById(int $id):void{$this->ids[]=$id;} }
     final class RoomRetentionPolicyService {
         public array $periods = ['interventionAuditDurationPeriod' => 'P1Y', 'failedNotificationDurationPeriod' => 'P30D'];
@@ -26,9 +26,9 @@ namespace OCA\FlzRoom\Service {
 namespace {
     $now=new DateTimeImmutable('2026-09-29T10:00:00+00:00');
     $time=new class($now) implements \OCP\AppFramework\Utility\ITimeFactory{public function __construct(private DateTimeImmutable $now){}public function now():DateTimeImmutable{return $this->now;}};
-    $queue=new \OCA\FlzRoom\Repository\InterventionNotificationQueueRepository();$audit=new \OCA\FlzRoom\Repository\BookingInterventionAuditRepository();$delivery=new \OCA\FlzRoom\Service\InterventionNotificationDeliveryService();
-    $policy = new \OCA\FlzRoom\Service\RoomRetentionPolicyService();
-    $job=new \OCA\FlzRoom\BackgroundJob\InterventionNotificationJob($time,$queue,$audit,$delivery,$policy);$job->execute();
+    $queue=new \OCA\FlzRooms\Repository\InterventionNotificationQueueRepository();$audit=new \OCA\FlzRooms\Repository\BookingInterventionAuditRepository();$delivery=new \OCA\FlzRooms\Service\InterventionNotificationDeliveryService();
+    $policy = new \OCA\FlzRooms\Service\RoomRetentionPolicyService();
+    $job=new \OCA\FlzRooms\BackgroundJob\InterventionNotificationJob($time,$queue,$audit,$delivery,$policy);$job->execute();
     if($job->interval!==60||$delivery->ids!==[7,8])throw new RuntimeException('Queuejob verarbeitet fällige Zustellungen nicht minütlich.');
     if(($audit->deleted[0]??null)!=$now->sub(new DateInterval('P1Y')))throw new RuntimeException('Audit wird nicht exakt nach zwölf Monaten bereinigt.');
     if(($queue->deleted[0]??null)!=$now->sub(new DateInterval('P30D')))throw new RuntimeException('Dauerhaft fehlgeschlagene Queue wird nicht nach dreißig Tagen bereinigt.');

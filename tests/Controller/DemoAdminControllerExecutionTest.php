@@ -32,11 +32,11 @@ namespace Psr\Log {
     }
 }
 
-namespace OCA\FlzRoom\AppInfo {
-    final class Application { public const APP_ID = 'flzroom'; }
+namespace OCA\FlzRooms\AppInfo {
+    final class Application { public const APP_ID = 'flzrooms'; }
 }
 
-namespace OCA\FlzRoom\Service {
+namespace OCA\FlzRooms\Service {
     final class RoomAccessService { public bool $allowed=false; public function canManageAllBookings():bool{return $this->allowed;} }
     final class RoomDemoPackService {
         public bool $fail = false;
@@ -48,9 +48,9 @@ namespace OCA\FlzRoom\Service {
 }
 
 namespace {
-    use OCA\FlzRoom\Controller\DemoAdminController;
-    use OCA\FlzRoom\Service\RoomDemoPackService;
-    use OCA\FlzRoom\Service\RoomAccessService;
+    use OCA\FlzRooms\Controller\DemoAdminController;
+    use OCA\FlzRooms\Service\RoomDemoPackService;
+    use OCA\FlzRooms\Service\RoomAccessService;
     use OCP\AppFramework\Http;
     use OCP\IGroupManager;
     use OCP\IRequest;
@@ -96,5 +96,5 @@ namespace {
     $assert($response->getData()['error'] === 'Demo nicht verfügbar.', 'Demo failures lose their actionable message.');
     $assert($logger->errors[0][0] === 'Raum-Demo-Pack konnte nicht installiert werden.', 'Demo failures are not logged.');
 
-    echo "Filzmann Raumplaner demo admin controller tests passed\n";
+    echo "Filzmann Rooms demo admin controller tests passed\n";
 }

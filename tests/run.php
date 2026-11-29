@@ -11,6 +11,6 @@ PhpTestRunner::run(
     lintDirectories: ['appinfo', 'lib', 'templates', 'tests'],
     testDirectories: ['tests'],
     testSuffixes: ['Test.php'],
-    successMessage: 'Filzmann Raumplaner PHP tests passed',
+    successMessage: 'Filzmann Rooms PHP tests passed',
     prependBootstrap: true,
 );

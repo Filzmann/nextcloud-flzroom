@@ -11,7 +11,7 @@
         return;
     }
 
-    const client = new window.OCA.FlzRoom.Shared.api.ApiClient({appId: 'flzroom'});
+    const client = new window.OCA.FlzRooms.Shared.api.ApiClient({appId: 'flzrooms'});
     const periodFields = [
         'durationPeriod',
         'adminHistoryDurationPeriod',
@@ -28,8 +28,8 @@
         form.elements.expectedRevision.value = String(policy.revision);
         status.setAttribute('role', 'status');
         status.textContent = policy.reviewDue
-            ? translate('flzroom', 'Die jährliche Prüfung ist fällig.')
-            : translate('flzroom', 'Policyversion {revision} ist aktuell.', {revision: policy.revision});
+            ? translate('flzrooms', 'Die jährliche Prüfung ist fällig.')
+            : translate('flzrooms', 'Policyversion {revision} ist aktuell.', {revision: policy.revision});
     };
 
     const showError = (error, fallback) =>
@@ -58,7 +58,7 @@
         }
         catch (error)
         {
-            showError(error, translate('flzroom', 'Die Policy konnte nicht gespeichert werden.'));
+            showError(error, translate('flzrooms', 'Die Policy konnte nicht gespeichert werden.'));
         }
     });
 
@@ -74,11 +74,11 @@
         }
         catch (error)
         {
-            showError(error, translate('flzroom', 'Die Prüfung konnte nicht protokolliert werden.'));
+            showError(error, translate('flzrooms', 'Die Prüfung konnte nicht protokolliert werden.'));
         }
     });
 
     void client.request('/api/privacy/retention-policy')
         .then(response => render(response.retentionPolicy))
-        .catch(error => showError(error, translate('flzroom', 'Die Policy konnte nicht geladen werden.')));
+        .catch(error => showError(error, translate('flzrooms', 'Die Policy konnte nicht geladen werden.')));
 }());

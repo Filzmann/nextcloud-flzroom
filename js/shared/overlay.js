@@ -1,8 +1,8 @@
 (function() {
     window.OCA = window.OCA || {};
-    window.OCA.FlzRoom = window.OCA.FlzRoom || {};
-    window.OCA.FlzRoom.Shared = window.OCA.FlzRoom.Shared || {};
-    const shared = window.OCA.FlzRoom.Shared;
+    window.OCA.FlzRooms = window.OCA.FlzRooms || {};
+    window.OCA.FlzRooms.Shared = window.OCA.FlzRooms.Shared || {};
+    const shared = window.OCA.FlzRooms.Shared;
 
     const OVERLAY_STYLE_ID = 'flz-shared-overlay-styles';
     const OVERLAY_CSS = [
@@ -136,7 +136,7 @@
             if (!value) {
                 return '—';
             }
-            return new Intl.DateTimeFormat(String((window.OC && typeof window.OC.getLocale === 'function' && window.OC.getLocale()) || 'de').replace('_', '-'), { dateStyle: 'short', timeStyle: 'short' }).format(new Date(value));
+            return new Intl.DateTimeFormat('de-DE', { dateStyle: 'short', timeStyle: 'short' }).format(new Date(value));
         }
 
         renderGrant(grant) {

@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-namespace OCA\FlzRoom\AppInfo;
+namespace OCA\FlzRooms\AppInfo;
 
-use OCA\FlzRoom\Listener\IntegrationCapabilityQueryListener;
-use OCA\FlzRoom\Listener\StandaloneNavigationListener;use OCA\FlzRoom\Listener\UserDeletedLayoutListener;
+use OCA\FlzRooms\Listener\IntegrationCapabilityQueryListener;
+use OCA\FlzRooms\Listener\StandaloneNavigationListener;use OCA\FlzRooms\Listener\UserDeletedLayoutListener;
 
-use OCA\FlzRoom\Notification\Notifier;
-use OCA\FlzRoom\Privacy\RoomPrivacyProviderListener;
-use OCA\FlzRoom\Privacy\RoomRetentionExecutionProviderListener;
-use OCA\FlzRoom\Privacy\RoomPersonalDataProviderListener;
-use OCA\FlzRoom\Privacy\RoomProcessingMetadataProviderListener;
-use OCA\FlzRoom\Permission\RoomPermissionProviderListener;
-use OCA\FlzRoom\Repository\TemporaryAdminAccessRepository;
-use OCA\FlzRoom\Repository\TemporaryAdminAccessRepositoryInterface;
-use OCA\FlzRoom\Service\TemporaryAdminAccessChecker;
-use OCA\FlzRoom\Service\TemporaryAdminAccessService;
+use OCA\FlzRooms\Notification\Notifier;
+use OCA\FlzRooms\Privacy\RoomPrivacyProviderListener;
+use OCA\FlzRooms\Privacy\RoomRetentionExecutionProviderListener;
+use OCA\FlzRooms\Privacy\RoomPersonalDataProviderListener;
+use OCA\FlzRooms\Privacy\RoomProcessingMetadataProviderListener;
+use OCA\FlzRooms\Permission\RoomPermissionProviderListener;
+use OCA\FlzRooms\Repository\TemporaryAdminAccessRepository;
+use OCA\FlzRooms\Repository\TemporaryAdminAccessRepositoryInterface;
+use OCA\FlzRooms\Service\TemporaryAdminAccessChecker;
+use OCA\FlzRooms\Service\TemporaryAdminAccessService;
 use OCA\FlzDataProtection\PublicApi\V1\RegisterPersonalDataProvidersEvent;
 use OCA\FlzDataProtection\PublicApi\V1\RegisterProcessingMetadataProvidersEvent;
 use OCA\FlzDataProtection\PublicApi\V1\RegisterRetentionProvidersEvent;

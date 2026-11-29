@@ -26,15 +26,15 @@ namespace OCP\Notification {
     class UnknownNotificationException extends \Exception {}
 }
 
-namespace OCA\FlzRoom\Service {
+namespace OCA\FlzRooms\Service {
     class OrganizationCalendarContextService {
         public function timezone(): \DateTimeZone { return new \DateTimeZone('Europe/Berlin'); }
     }
 }
 
 namespace {
-    use OCA\FlzRoom\Notification\Notifier;
-    use OCA\FlzRoom\Service\OrganizationCalendarContextService;
+    use OCA\FlzRooms\Notification\Notifier;
+    use OCA\FlzRooms\Service\OrganizationCalendarContextService;
     use OCP\Notification\INotification;
 
     $assert = static function (bool $condition, string $message): void {
@@ -44,7 +44,7 @@ namespace {
         public string $parsedSubject = '';
         public string $link = '';
         public string $action = 'update';
-        public function getApp(): string { return 'flzroom'; }
+        public function getApp(): string { return 'flzrooms'; }
         public function getSubject(): string { return 'foreign_booking_intervention'; }
         public function getSubjectParameters(): array {
             return [
@@ -65,18 +65,18 @@ namespace {
     {
         public function linkToRouteAbsolute(string $routeName, array $arguments = []): string
         {
-            if ($routeName !== 'flzroom.page.index')
+            if ($routeName !== 'flzrooms.page.index')
             {
                 throw new RuntimeException('Der Benachrichtigungslink verweist nicht auf den Raumplaner.');
             }
-            return 'https://nextcloud.example.test/index.php/apps/flzroom/';
+            return 'https://nextcloud.example.test/index.php/apps/flzrooms/';
         }
     };
     $notifier = new Notifier(new OrganizationCalendarContextService(), $urls);
 
     $notifier->prepare($notification, 'de');
     $assert(filter_var($notification->link, FILTER_VALIDATE_URL) !== false, 'Der Benachrichtigungslink muss eine vollständige, von Nextcloud akzeptierte URL sein.');
-    $assert($notification->link === 'https://nextcloud.example.test/index.php/apps/flzroom/', 'Der Benachrichtigungslink berücksichtigt die native Nextcloud-Basisadresse nicht.');
+    $assert($notification->link === 'https://nextcloud.example.test/index.php/apps/flzrooms/', 'Der Benachrichtigungslink berücksichtigt die native Nextcloud-Basisadresse nicht.');
     $assert(str_contains($notification->parsedSubject, 'durch eine berechtigte Stelle'), 'Änderungsbenachrichtigung bezeichnet den rollenübergreifenden Fremdeingriff nicht neutral.');
     $assert(!str_contains($notification->parsedSubject, 'Sekretariat'), 'Änderungsbenachrichtigung behauptet fälschlich einen Sekretariatseingriff.');
 
@@ -93,8 +93,8 @@ namespace {
             public function setParsedSubject(string $subject): self { return $this; }
             public function setLink(string $link): self { return $this; }
         },
-        'unbekanntes flzroom-Subject' => new class implements INotification {
-            public function getApp(): string { return 'flzroom'; }
+        'unbekanntes flzrooms-Subject' => new class implements INotification {
+            public function getApp(): string { return 'flzrooms'; }
             public function getSubject(): string { return 'unbekanntes_thema'; }
             public function getSubjectParameters(): array { return []; }
             public function setParsedSubject(string $subject): self { return $this; }

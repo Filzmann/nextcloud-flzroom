@@ -9,7 +9,7 @@ require_once $appRoot . '/vendor/flz-shared/php/vendor/autoload.php';
 
 spl_autoload_register(static function (string $class) use ($appRoot, $workspaceRoot): void {
     $mappings = [
-        'OCA\\FlzRoom\\' => $appRoot . '/lib/',
+        'OCA\\FlzRooms\\' => $appRoot . '/lib/',
         // Contract tests exercise the real optional provider through this test-only boundary.
         'OCA\\FlzOrganization\\' => $workspaceRoot . '/flz_organization/lib/',
         'OCA\\FlzDataProtection\\' => $appRoot . '/tests/stubs/FlzDataProtection/',

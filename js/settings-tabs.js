@@ -1,7 +1,7 @@
 (function() {
     'use strict';
 
-    window.FlzRoom = window.FlzRoom || {};
+    window.FlzRooms = window.FlzRooms || {};
 
     class SettingsTabs {
         constructor(root = document) {
@@ -56,6 +56,6 @@
         }
     }
 
-    window.FlzRoom.SettingsTabs = SettingsTabs;
+    window.FlzRooms.SettingsTabs = SettingsTabs;
     new SettingsTabs(document);
 }());

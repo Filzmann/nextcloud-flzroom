@@ -50,9 +50,9 @@ namespace Psr\Log {
 }
 
 namespace {
-    use OCA\FlzRoom\Listener\UserDeletedLayoutListener;
-    use OCA\FlzRoom\Repair\UninstallLayoutCleanup;
-    use OCA\FlzRoom\Service\RoomAdminLayoutService;
+    use OCA\FlzRooms\Listener\UserDeletedLayoutListener;
+    use OCA\FlzRooms\Repair\UninstallLayoutCleanup;
+    use OCA\FlzRooms\Service\RoomAdminLayoutService;
     use OCP\Config\IUserConfig;
     use OCP\EventDispatcher\Event;
     use OCP\Migration\IOutput;
@@ -86,7 +86,7 @@ namespace {
 
     $listener = new UserDeletedLayoutListener($service);
     $listener->handle(new Event());
-    if (!isset($config->values['admin']['flzroom']['admin_dashboard_layout'])) {
+    if (!isset($config->values['admin']['flzrooms']['admin_dashboard_layout'])) {
         throw new RuntimeException('Fremde Events dürfen das Layout nicht löschen.');
     }
     $listener->handle(new UserDeletedEvent(new class implements \OCP\IUser {
@@ -94,10 +94,10 @@ namespace {
             return 'admin';
         }
     }));
-    if (isset($config->values['admin']['flzroom']['admin_dashboard_layout'])) {
+    if (isset($config->values['admin']['flzrooms']['admin_dashboard_layout'])) {
         throw new RuntimeException('Kontolöschung löscht das Layout des Kontoinhabers nicht.');
     }
-    if (!isset($config->values['other']['flzroom']['admin_dashboard_layout'])) {
+    if (!isset($config->values['other']['flzrooms']['admin_dashboard_layout'])) {
         throw new RuntimeException('Kontolöschung darf fremde Layouts nicht löschen.');
     }
 
@@ -109,9 +109,9 @@ namespace {
     };
     $step = new UninstallLayoutCleanup($service);
     $step->run($output);
-    if (($config->values['other']['flzroom'] ?? null) !== null || $output->infos === []) {
+    if (($config->values['other']['flzrooms'] ?? null) !== null || $output->infos === []) {
         throw new RuntimeException('Uninstall-Repair-Step löscht nicht alle App-Layouts.');
     }
 
-    echo "Filzmann Raumplaner layout lifecycle test passed\n";
+    echo "Filzmann Rooms layout lifecycle test passed\n";
 }

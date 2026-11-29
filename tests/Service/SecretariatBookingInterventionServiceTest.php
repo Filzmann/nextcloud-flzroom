@@ -16,9 +16,9 @@ namespace Psr\Log {
     }
 }
 
-namespace OCA\FlzRoom\Service {
-    use OCA\FlzRoom\Model\Booking;
-    use OCA\FlzRoom\Model\Room;
+namespace OCA\FlzRooms\Service {
+    use OCA\FlzRooms\Model\Booking;
+    use OCA\FlzRooms\Model\Room;
 
     final class BookingService {
         public ?Booking $booking = null;
@@ -63,7 +63,7 @@ namespace OCA\FlzRoom\Service {
     }
 }
 
-namespace OCA\FlzRoom\Repository {
+namespace OCA\FlzRooms\Repository {
     final class BookingInterventionAuditRepository {
         public array $entries = [];
         public bool $throw = false;
@@ -86,14 +86,14 @@ namespace OCA\FlzRoom\Repository {
 }
 
 namespace {
-    use OCA\FlzRoom\Model\Booking;
-    use OCA\FlzRoom\Repository\BookingInterventionAuditRepository;
-    use OCA\FlzRoom\Repository\InterventionNotificationQueueRepository;
-    use OCA\FlzRoom\Service\BookingService;
-    use OCA\FlzRoom\Service\InterventionNotificationDeliveryService;
-    use OCA\FlzRoom\Service\RoomService;
-    use OCA\FlzRoom\Service\SecretariatBookingInterventionService;
-    use OCA\FlzRoom\Service\SecretariatForeignBookingInterventionGuard;
+    use OCA\FlzRooms\Model\Booking;
+    use OCA\FlzRooms\Repository\BookingInterventionAuditRepository;
+    use OCA\FlzRooms\Repository\InterventionNotificationQueueRepository;
+    use OCA\FlzRooms\Service\BookingService;
+    use OCA\FlzRooms\Service\InterventionNotificationDeliveryService;
+    use OCA\FlzRooms\Service\RoomService;
+    use OCA\FlzRooms\Service\SecretariatBookingInterventionService;
+    use OCA\FlzRooms\Service\SecretariatForeignBookingInterventionGuard;
     use OCP\IDBConnection;
 
     $assert = static function (bool $condition, string $message): void {

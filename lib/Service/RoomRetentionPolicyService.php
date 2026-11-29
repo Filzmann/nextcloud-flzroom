@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace OCA\FlzRoom\Service;
+namespace OCA\FlzRooms\Service;
 
 use DateInterval;
 use DateTimeImmutable;
 use DomainException;
 use InvalidArgumentException;
-use OCA\FlzRoom\AppInfo\AppId;
+use OCA\FlzRooms\AppInfo\AppId;
 use OCP\AppFramework\Utility\ITimeFactory;
 use OCP\IAppConfig;
 use OCP\IGroupManager;

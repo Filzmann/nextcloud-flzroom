@@ -27,12 +27,12 @@ set_exception_handler(static function (\Throwable $error): never
 
 $appManager = \OCP\Server::get(\OCP\App\IAppManager::class);
 $jobList = \OCP\Server::get(\OCP\BackgroundJob\IJobList::class);
-$jobClass = \OCA\FlzRoom\BackgroundJob\InterventionNotificationJob::class;
+$jobClass = \OCA\FlzRooms\BackgroundJob\InterventionNotificationJob::class;
 if (!$jobList->has($jobClass, null))
 {
     throw new RuntimeException('The installed app has no intervention background job.');
 }
-$appInfo = $appManager->getAppInfo('flzroom');
+$appInfo = $appManager->getAppInfo('flzrooms');
 if (!in_array($jobClass, $appInfo['background-jobs'] ?? [], true))
 {
     throw new RuntimeException('Nextcloud does not discover the intervention job in app metadata.');

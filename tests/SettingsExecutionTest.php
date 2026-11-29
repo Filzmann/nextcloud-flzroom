@@ -26,13 +26,13 @@ namespace OCP\AppFramework\Http {
     }
 }
 
-namespace OCA\FlzRoom\AppInfo {
-    final class Application { public const APP_ID = 'flzroom'; }
+namespace OCA\FlzRooms\AppInfo {
+    final class Application { public const APP_ID = 'flzrooms'; }
 }
 
 namespace {
-    use OCA\FlzRoom\Settings\Admin;
-    use OCA\FlzRoom\Settings\AdminSection;
+    use OCA\FlzRooms\Settings\Admin;
+    use OCA\FlzRooms\Settings\AdminSection;
     use OCP\IURLGenerator;
 
     $assert = static function (bool $condition, string $message): void {
@@ -41,18 +41,18 @@ namespace {
 
     $admin = new Admin();
     $form = $admin->getForm();
-    $assert($form->appName === 'flzroom' && $form->templateName === 'admin', 'The admin form points to the wrong template.');
-    $assert($admin->getSection() === 'flzroom', 'The admin form points to the wrong section.');
+    $assert($form->appName === 'flzrooms' && $form->templateName === 'admin', 'The admin form points to the wrong template.');
+    $assert($admin->getSection() === 'flzrooms', 'The admin form points to the wrong section.');
     $assert($admin->getPriority() === 30, 'The admin form priority changed unexpectedly.');
 
     $url = new class implements IURLGenerator {
         public function imagePath($app, $file): string { return "{$app}/img/{$file}"; }
     };
     $section = new AdminSection($url);
-    $assert($section->getIcon() === 'flzroom/img/app.svg', 'The admin section points to the wrong icon.');
-    $assert($section->getID() === 'flzroom', 'The admin section exposes the wrong id.');
-    $assert($section->getName() === 'Filzmann Raumplaner', 'The admin section exposes the wrong name.');
+    $assert($section->getIcon() === 'flzrooms/img/app.svg', 'The admin section points to the wrong icon.');
+    $assert($section->getID() === 'flzrooms', 'The admin section exposes the wrong id.');
+    $assert($section->getName() === 'Filzmann Rooms', 'The admin section exposes the wrong name.');
     $assert($section->getPriority() === 65, 'The admin section priority changed unexpectedly.');
 
-    echo "Filzmann Raumplaner settings execution tests passed\n";
+    echo "Filzmann Rooms settings execution tests passed\n";
 }

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace OCA\FlzRoom\Service;
+namespace OCA\FlzRooms\Service;
 
 use InvalidArgumentException;
 use OCA\FlzOrganization\PublicApi\V1\Contract;
@@ -129,7 +129,7 @@ class OrganizationRoleCatalogService
         $this->logger->warning(
             'Raumplaner organization snapshot unavailable',
             [
-                'app' => 'flzroom',
+                'app' => 'flzrooms',
                 'provider' => self::PROVIDER_APP_ID,
                 'exceptionClass' => $error::class,
             ],

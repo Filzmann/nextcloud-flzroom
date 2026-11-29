@@ -39,7 +39,7 @@ foreach ($jsIterator as $jsFile) {
     $file = $jsFile->getPathname();
     if (basename($file) === 'l10n.js') continue;
     $source = (string)file_get_contents($file);
-    $collect($source, $file, '/translate\(\'' . 'flzroom' . '\',\s*\'([^\']+)\'/');
+    $collect($source, $file, '/translate\(\'' . 'flzrooms' . '\',\s*\'([^\']+)\'/');
     $collect($source, $file, '/\bl10n\.t\(\'([^\']+)\'/');
 }
 $info = (string)file_get_contents("{$root}/appinfo/info.xml");

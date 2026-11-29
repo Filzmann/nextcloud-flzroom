@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace OCA\FlzRoom\Model;
+namespace OCA\FlzRooms\Model;
 
 final class Room {
     private function __construct(

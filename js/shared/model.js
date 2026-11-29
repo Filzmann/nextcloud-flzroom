@@ -1,8 +1,8 @@
 (function() {
     window.OCA = window.OCA || {};
-    window.OCA.FlzRoom = window.OCA.FlzRoom || {};
-    window.OCA.FlzRoom.Shared = window.OCA.FlzRoom.Shared || {};
-    const shared = window.OCA.FlzRoom.Shared;
+    window.OCA.FlzRooms = window.OCA.FlzRooms || {};
+    window.OCA.FlzRooms.Shared = window.OCA.FlzRooms.Shared || {};
+    const shared = window.OCA.FlzRooms.Shared;
 
     class Model {
         static get(data) {

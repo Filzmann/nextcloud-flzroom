@@ -18,7 +18,7 @@
             this.head = head;
             this.body = body;
             this.state = null;
-            this.timeline = new window.FlzRoom.BookingTimeline();
+            this.timeline = new window.FlzRooms.BookingTimeline();
         }
 
         render(state) {
@@ -31,7 +31,7 @@
             const row = document.createElement('tr');
             const day = document.createElement('th');
             day.scope = 'col';
-            day.textContent = translate('flzroom', 'Tag');
+            day.textContent = translate('flzrooms', 'Tag');
             row.append(day);
             for (const room of this.state.rooms) {
                 const heading = document.createElement('th');
@@ -48,7 +48,7 @@
             if (this.state.rooms.length === 0) {
                 const row = document.createElement('tr');
                 const cell = document.createElement('td');
-                cell.textContent = translate('flzroom', 'Noch keine Räume angelegt.');
+                cell.textContent = translate('flzrooms', 'Noch keine Räume angelegt.');
                 row.append(cell);
                 this.body.replaceChildren(row);
                 return;
@@ -114,7 +114,7 @@
             lane.setAttribute('aria-label', room.name);
             const add = this.iconButton('+', `Buchung für ${room.name} anlegen`);
             add.classList.add('flz-room-add');
-            add.addEventListener('click', () => this.dispatch('flzroom:add-booking', { room, date: dateKey }));
+            add.addEventListener('click', () => this.dispatch('flzrooms:add-booking', { room, date: dateKey }));
             lane.append(add);
             return lane;
         }
@@ -141,8 +141,8 @@
                 const actions = document.createElement('div');
                 actions.className = 'flz-room-booking-actions';
                 actions.append(
-                    this.actionButton('✎', translate('flzroom', 'Buchung bearbeiten'), 'flzroom:edit-booking', booking),
-                    this.actionButton('×', translate('flzroom', 'Buchung löschen'), 'flzroom:delete-booking', booking),
+                    this.actionButton('✎', translate('flzrooms', 'Buchung bearbeiten'), 'flzrooms:edit-booking', booking),
+                    this.actionButton('×', translate('flzrooms', 'Buchung löschen'), 'flzrooms:delete-booking', booking),
                 );
                 card.append(actions);
             }
@@ -186,14 +186,14 @@
         }
 
         dateKey(value) {
-            return window.FlzRoom.BookingWallTime.parts(value).date;
+            return window.FlzRooms.BookingWallTime.parts(value).date;
         }
 
         time(value) {
-            return window.FlzRoom.BookingWallTime.parts(value).time;
+            return window.FlzRooms.BookingWallTime.parts(value).time;
         }
     }
 
-    window.FlzRoom = window.FlzRoom || {};
-    window.FlzRoom.MonthCalendar = MonthCalendar;
+    window.FlzRooms = window.FlzRooms || {};
+    window.FlzRooms.MonthCalendar = MonthCalendar;
 }());

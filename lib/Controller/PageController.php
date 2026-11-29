@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace OCA\FlzRoom\Controller;
+namespace OCA\FlzRooms\Controller;
 
-use OCA\FlzRoom\AppInfo\Application;
-use OCA\FlzRoom\Service\RoomAccessService;
-use OCA\FlzRoom\Service\RoomPermissionPolicyService;
-use OCA\FlzRoom\Service\TemporaryAdminAccessService;
-use OCA\FlzRoom\Service\RoomRetentionPolicyService;
+use OCA\FlzRooms\AppInfo\Application;
+use OCA\FlzRooms\Service\RoomAccessService;
+use OCA\FlzRooms\Service\RoomPermissionPolicyService;
+use OCA\FlzRooms\Service\TemporaryAdminAccessService;
+use OCA\FlzRooms\Service\RoomRetentionPolicyService;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;

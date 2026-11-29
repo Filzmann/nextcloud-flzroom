@@ -8,20 +8,20 @@ intervention_mode="${2:-}"
 [[ -z "$intervention_mode" || "$intervention_mode" == --with-foreign-intervention ]]
 [[ -f "$server_root/occ" && -f "$server_root/lib/base.php" ]]
 php -r 'exit(extension_loaded("pdo_sqlite") ? 0 : 1);'
-fixture_root="$(mktemp -d /tmp/flzroom-job-lifecycle.XXXXXX)"
+fixture_root="$(mktemp -d /tmp/flzrooms-job-lifecycle.XXXXXX)"
 cleanup()
 {
     rm -rf -- "$fixture_root"
 }
 trap cleanup EXIT
-mkdir -p "$fixture_root/server/config" "$fixture_root/server/custom_apps/flzroom"
+mkdir -p "$fixture_root/server/config" "$fixture_root/server/custom_apps/flzrooms"
 tar -C "$server_root" --exclude='./config' --exclude='./data' \
     --exclude='./custom_apps' --exclude='./.git' -cf - . \
     | tar -C "$fixture_root/server" -xf -
 tar -C "$app_root" --exclude='./.git' --exclude='./node_modules' -cf - . \
-    | tar -C "$fixture_root/server/custom_apps/flzroom" -xf -
+    | tar -C "$fixture_root/server/custom_apps/flzrooms" -xf -
 clone_root="$fixture_root/server"
-clone_app="$clone_root/custom_apps/flzroom"
+clone_app="$clone_root/custom_apps/flzrooms"
 cp "$clone_app/appinfo/info.xml" "$fixture_root/target-info.xml"
 if [[ "$intervention_mode" == --with-foreign-intervention ]]
 then
@@ -57,7 +57,7 @@ then
         php "$clone_root/occ" app:enable "$provider" >> "$fixture_root/enable.log" 2>&1
     done
 fi
-php "$clone_root/occ" app:enable flzroom > "$fixture_root/enable.log" 2>&1
+php "$clone_root/occ" app:enable flzrooms > "$fixture_root/enable.log" 2>&1
 php "$clone_app/tests/integration-background-job-registration.php" "$clone_root"
 
 cat > "$fixture_root/lifecycle.php" <<'PHP'
@@ -67,14 +67,14 @@ define('OC_CONSOLE', true);
 require $argv[1] . '/lib/base.php';
 $mode = $argv[2];
 $jobs = \OCP\Server::get(\OCP\BackgroundJob\IJobList::class);
-$jobClass = \OCA\FlzRoom\BackgroundJob\InterventionNotificationJob::class;
+$jobClass = \OCA\FlzRooms\BackgroundJob\InterventionNotificationJob::class;
 $db = \OCP\Server::get(\OCP\IDBConnection::class);
 $countMigrations = static function () use ($db): int
 {
     $query = $db->getQueryBuilder();
     return (int)$query->selectAlias($query->func()->count('*'), 'count')
         ->from('migrations')
-        ->where($query->expr()->eq('app', $query->createNamedParameter('flzroom')))
+        ->where($query->expr()->eq('app', $query->createNamedParameter('flzrooms')))
         ->executeQuery()->fetchOne();
 };
 if ($countMigrations() !== 4)
@@ -96,7 +96,7 @@ if ($mode !== 'upgrade')
 {
     throw new RuntimeException('Unknown lifecycle test phase.');
 }
-if (!\OCP\Server::get(\OCP\App\IAppManager::class)->upgradeApp('flzroom'))
+if (!\OCP\Server::get(\OCP\App\IAppManager::class)->upgradeApp('flzrooms'))
 {
     throw new RuntimeException('Native app upgrade failed.');
 }

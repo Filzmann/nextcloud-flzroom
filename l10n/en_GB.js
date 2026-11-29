@@ -1,5 +1,5 @@
 OC.L10N.register(
-    "flzroom",
+    "flzrooms",
     {
   "Um alle Buchungen verwalten zu können, ist zusätzlich eine temporäre Admin-Freigabe von höchstens 24 Stunden erforderlich, die ebenfalls im Tab „Einstellungen“ erteilt wird.":"To manage all bookings, an additional temporary admin grant of no more than 24 hours is required, which is also issued in the \"Settings\" tab.",
   "Lesen und eigene Buchungen verwalten sind standardmäßig allen Organigrammrollen erlaubt. Die Rechtezuordnung verwaltet die Datenschutzbeauftragte im Tab „Einstellungen“.":"By default, all organization chart roles may read and manage their own bookings. The permission assignment is managed by the data protection officer in the \"Settings\" tab.",
@@ -77,8 +77,8 @@ OC.L10N.register(
     "Die gespeicherte Retention-Policyhistorie ist beschädigt." : "The stored retention policy history is corrupted.",
     "Die jährliche Prüfung ist fällig." : "The annual review is due.",
     "Diese Raumbuchung löschen?" : "Delete this room booking?",
-    "Filzmann Raumplaner" : "Filzmann Room Planner",
-    "Filzmann Raumplaner unterstützt kein Cursor-Paging." : "Filzmann Raumplaner does not support cursor paging.",
+    "Filzmann Rooms" : "Filzmann Rooms",
+    "Filzmann Rooms unterstützt kein Cursor-Paging." : "Filzmann Rooms does not support cursor paging.",
     "Für diesen Datensatz besteht bereits ein Hold." : "A hold already exists for this record.",
     "Grundcode ist ungültig." : "Reason code is invalid.",
     "Ungültiger Raum-Retention-Cursor." : "Invalid room retention cursor.",
@@ -120,7 +120,7 @@ OC.L10N.register(
     "Räume werden geladen." : "Rooms are loading.",
     "Tag" : "Day",
     "Titel ist erforderlich." : "Title is required.",
-    "Unbekannte Filzmann-Raumplaner-Benachrichtigung." : "Unknown Filzmann Room Planner notification.",
+    "Unbekannte Filzmann Rooms-Benachrichtigung." : "Unknown Filzmann Rooms notification.",
     "Unbekannter Hold-Scope." : "Unknown hold scope.",
     "Ungültiger Buchungszeitpunkt." : "Invalid booking time.",
     "Verwaltet Räume und eigene beziehungsweise administrative Buchungen in einer kompakten Monatsmatrix." : "Manages rooms and own or administrative bookings in a compact monthly matrix.",

@@ -1,4 +1,4 @@
-# Filzmann Raumplaner
+# Filzmann Rooms
 
 Monatliche, zeitlich ausgerichtete Raumbelegung mit kollisionsfreien Buchungen, Buchungstiteln und standardisierten Zwecken.
 
@@ -6,29 +6,29 @@ Monatliche, zeitlich ausgerichtete Raumbelegung mit kollisionsfreien Buchungen, 
 
 - Nextcloud 33 bis 35
 - PHP 8.3 oder neuer innerhalb des von Nextcloud 33 bis 35 unterstützten Bereichs
-- Laufzeitbasis: keine. Filzmann Raumplaner ist alleinstehend lauffähig; `localbase` wird nicht benötigt
+- Laufzeitbasis: keine. Filzmann Rooms ist alleinstehend lauffähig; `localbase` wird nicht benötigt
 - Optionale Integrationen über öffentliche, versionierte V1-Verträge (fehlender Provider ist ein gültiger Standalone-Zustand, deny by default):
   `flz_organization` (Organisations-Snapshot, Kalenderkontext, Feiertage, Capability-Events),
   `flz_data_protection` (Datenschutz-Registry), `flz_permission_matrix` (Berechtigungs-Registry),
   `orgsuite` (gemeinsamer FLZ-/BR-Suite-Einstieg ab zwei Fachprodukten)
 - Zustandslose Browser- und PHP-Primitives: app-lokal gebündeltes und isoliertes `flz_shared`-Artefakt (`js/shared/`, `vendor/flz-shared/`)
-- App-ID und Installationsordner: `flzroom`
+- App-ID und Installationsordner: `flzrooms`
 
 ## Installation
 
-Filzmann Raumplaner funktioniert einzeln und ohne weitere Filzmann-Apps;
+Filzmann Rooms funktioniert einzeln und ohne weitere Filzmann-Apps;
 Buchungen bleiben ohne Kalender oder Assistenzplanung manuell nutzbar.
 
 Für den offiziellen Nextcloud App Store wird ein Store-Kandidat ohne
 Entwicklungsdateien und ohne weitere App-Wurzel gebaut:
 
-    bash scripts/build-app-store-candidate.sh --app flzroom --label <label>
+    bash scripts/build-app-store-candidate.sh --app flzrooms --label <label>
 
-im Parent-Workspace (erzeugt `dist/flzroom-store-<label>.tar.gz` plus SHA-256
+im Parent-Workspace (erzeugt `dist/flzrooms-store-<label>.tar.gz` plus SHA-256
 und Evidence). Signierung und Veröffentlichung bleiben getrennte, menschlich
 freizugebende Delivery-Ereignisse.
 
-Räume werden nach der Aktivierung im eigenen Nextcloud-Adminabschnitt `Filzmann Raumplaner` eingerichtet. `flzroom:demo:seed` ist ausschließlich für synthetische Testdaten bestimmt.
+Räume werden nach der Aktivierung im eigenen Nextcloud-Adminabschnitt `Filzmann Rooms` eingerichtet. `flzrooms:demo:seed` ist ausschließlich für synthetische Testdaten bestimmt.
 
 Der Raumplan verwendet getrennte app-lokale Einzelrechte und semantische
 Organigrammrollen aus dem öffentlichen V1-Snapshot von `flz_organization`.
@@ -103,7 +103,7 @@ fachlichen Kalenderkontext der Filzmann Nextcloud Plugins.
 
 ## Datenschutz
 
-Filzmann Raumplaner registriert bei aktivem, kompatiblem Datenschutz-Center seinen
+Filzmann Rooms registriert bei aktivem, kompatiblem Datenschutz-Center seinen
 subjectgebundenen `PersonalDataProvider` und zusätzlich einen versionierten
 `ProcessingMetadataProvider` sowie den ausschließlich lesenden
 V1-`RetentionProvider`. Die globale Retention-Vorschau ist paginiert,
@@ -147,6 +147,9 @@ Installations-, Betriebs- und Abnahmeunterlagen stehen im öffentlichen [Filzman
 - [Architektur](docs/architecture.md)
 - [Lokalisierungsinventar](docs/l10n-inventory.md)
 - [Manuelle Abnahme](docs/manual-acceptance.md)
+- [Store-Readiness und Umbenennungsmatrix](docs/store-readiness.md)
+- [Standalone-Manifest](docs/standalone-manifest.md)
+- [Release Evidence – Qualitätsnachweise](docs/release-evidence.md)
 - [Roadmap](ROADMAP.md)
 - [Changelog](CHANGELOG.md)
 - [Arbeitsregeln](AGENTS.md)

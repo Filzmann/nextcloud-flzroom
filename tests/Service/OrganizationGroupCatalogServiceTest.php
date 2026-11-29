@@ -61,7 +61,7 @@ namespace OCA\FlzOrganization\PublicApi\V1 {
 
 namespace {
     use OCA\FlzOrganization\PublicApi\V1\OrganizationSnapshot;
-    use OCA\FlzRoom\Service\OrganizationRoleCatalogService;
+    use OCA\FlzRooms\Service\OrganizationRoleCatalogService;
     use OCP\App\IAppManager;
     use OCP\IGroupManager;
     use Psr\Log\LoggerInterface;
@@ -152,5 +152,5 @@ namespace {
     $assert($failed['status'] === 'UNAVAILABLE' && $failed['roles'] === [], 'Ein Verzeichnisfehler muss den gesamten Rollenkatalog sperren.');
     $assert(count($logger->warnings) === 1, 'Ein Verzeichnis- oder Providerfehler bleibt nicht diagnostizierbar.');
 
-    echo "Filzmann Raumplaner organization group catalog tests passed\n";
+    echo "Filzmann Rooms organization group catalog tests passed\n";
 }

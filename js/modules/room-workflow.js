@@ -17,16 +17,16 @@
         create(payload) {
             return this.perform(
                 () => this.repository.createRoom(payload),
-                translate('flzroom', 'Raum angelegt.'),
-                translate('flzroom', 'Der Raum konnte nicht angelegt werden.'),
+                translate('flzrooms', 'Raum angelegt.'),
+                translate('flzrooms', 'Der Raum konnte nicht angelegt werden.'),
             );
         }
 
         update(id, payload) {
             return this.perform(
                 () => this.repository.updateRoom(id, payload),
-                translate('flzroom', 'Raum gespeichert.'),
-                translate('flzroom', 'Der Raum konnte nicht gespeichert werden.'),
+                translate('flzrooms', 'Raum gespeichert.'),
+                translate('flzrooms', 'Der Raum konnte nicht gespeichert werden.'),
             );
         }
 
@@ -34,8 +34,8 @@
             if (!window.confirm(`Raum „${room.name}“ und alle zugehörigen Buchungen löschen?`)) return false;
             return this.perform(
                 () => this.repository.deleteRoom(room.id),
-                translate('flzroom', 'Raum gelöscht.'),
-                translate('flzroom', 'Der Raum konnte nicht gelöscht werden.'),
+                translate('flzrooms', 'Raum gelöscht.'),
+                translate('flzrooms', 'Der Raum konnte nicht gelöscht werden.'),
             );
         }
 
@@ -52,6 +52,6 @@
         }
     }
 
-    window.FlzRoom = window.FlzRoom || {};
-    window.FlzRoom.RoomWorkflow = RoomWorkflow;
+    window.FlzRooms = window.FlzRooms || {};
+    window.FlzRooms.RoomWorkflow = RoomWorkflow;
 }());

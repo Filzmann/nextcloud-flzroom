@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace OCA\FlzRoom\Privacy;
+namespace OCA\FlzRooms\Privacy;
 
 use OCA\FlzDataProtection\PublicApi\V1\RegisterRetentionProvidersEvent;
 use OCP\EventDispatcher\Event;

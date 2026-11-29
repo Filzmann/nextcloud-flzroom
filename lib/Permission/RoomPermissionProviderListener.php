@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-namespace OCA\FlzRoom\Permission;
+namespace OCA\FlzRooms\Permission;
 use OCA\FlzPermissionMatrix\PublicApi\V1\RegisterPermissionProvidersEvent;
 use OCP\EventDispatcher\Event;
 use OCP\EventDispatcher\IEventListener;

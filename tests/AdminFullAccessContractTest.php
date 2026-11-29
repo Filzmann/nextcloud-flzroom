@@ -49,7 +49,7 @@ if (!str_contains($script, $overlayId) || !str_contains($script, 'AdminAccessOve
 foreach (['Overlay','AdminAccessOverlay','Escape','aria-expanded','data-open-admin-access','flz-shared-overlay','flz-shared-warn-trigger','Widerrufen','hidden'] as $contract) {
     if (!str_contains($bundleOverlay, $contract)) throw new RuntimeException("Geteiltes Overlay-Bundle fehlt: {$contract}");
 }
-foreach (["addScript('flzroom','shared/overlay')", 'class="flz-shared-overlay"', 'class="flz-shared-warn-trigger"'] as $contract) {
+foreach (["addScript('flzrooms','shared/overlay')", 'class="flz-shared-overlay"', 'class="flz-shared-warn-trigger"'] as $contract) {
     if (!str_contains($template, $contract)) throw new RuntimeException("Overlay-Vertrag fehlt in der Vorlage: {$contract}");
 }
 foreach (['status','activate','revoke'] as $method) {
@@ -58,4 +58,4 @@ foreach (['status','activate','revoke'] as $method) {
 if (!preg_match('/#\[NoAdminRequired\]\s+#\[NoCSRFRequired\]\s+public function status\(\)/',$accessController)) throw new RuntimeException('Read-only Statusvertrag fehlt.');
 if (preg_match('/#\[NoCSRFRequired\]\s+public function (activate|revoke)\(/',$accessController)) throw new RuntimeException('Schreibende Freigabe umgeht CSRF.');
 
-echo "Filzmann Raumplaner admin full access UI contract tests passed\n";
+echo "Filzmann Rooms admin full access UI contract tests passed\n";

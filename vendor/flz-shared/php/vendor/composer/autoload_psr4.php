@@ -6,5 +6,5 @@ $vendorDir = dirname(__DIR__);
 $baseDir = dirname($vendorDir);
 
 return array(
-    'OCA\\FlzRoom\\Vendor\\Filzmann\\Shared\\' => array($baseDir . '/src'),
+    'OCA\\FlzRooms\\Vendor\\Filzmann\\Shared\\' => array($baseDir . '/src'),
 );

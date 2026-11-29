@@ -40,11 +40,11 @@ namespace Psr\Log {
     }
 }
 
-namespace OCA\FlzRoom\AppInfo {
-    final class Application { public const APP_ID = 'flzroom'; }
+namespace OCA\FlzRooms\AppInfo {
+    final class Application { public const APP_ID = 'flzrooms'; }
 }
 
-namespace OCA\FlzRoom\Service {
+namespace OCA\FlzRooms\Service {
     final class RoomAccessService {
         public bool $view = true;
         public bool $manageBooking = true;
@@ -109,7 +109,7 @@ namespace OCA\FlzRoom\Service {
         }
 
         private function throwConfigured(): void {
-            if ($this->mode === 'conflict') throw new \OCA\FlzRoom\Exception\BookingConflictException('Bereits belegt.');
+            if ($this->mode === 'conflict') throw new \OCA\FlzRooms\Exception\BookingConflictException('Bereits belegt.');
             if ($this->mode === 'not-found') throw new \OutOfBoundsException('Raum nicht gefunden.');
             if ($this->mode === 'generic') throw new \InvalidArgumentException('intern');
         }
@@ -142,11 +142,11 @@ namespace OCA\FlzRoom\Service {
 }
 
 namespace {
-    use OCA\FlzRoom\Controller\ApiController;
-    use OCA\FlzRoom\Service\BookingService;
-    use OCA\FlzRoom\Service\RoomAccessService;
-    use OCA\FlzRoom\Service\RoomService;
-    use OCA\FlzRoom\Service\SecretariatBookingInterventionService;
+    use OCA\FlzRooms\Controller\ApiController;
+    use OCA\FlzRooms\Service\BookingService;
+    use OCA\FlzRooms\Service\RoomAccessService;
+    use OCA\FlzRooms\Service\RoomService;
+    use OCA\FlzRooms\Service\SecretariatBookingInterventionService;
     use OCP\AppFramework\Http;
 
     $request = new class implements OCP\IRequest {};
@@ -243,5 +243,5 @@ namespace {
         $assert($status($controller->deleteRoom(2)) === $expected, "Fehlerstatus beim Raumlöschen ist falsch: {$mode}");
     }
 
-    echo "Filzmann Raumplaner controller execution tests passed\n";
+    echo "Filzmann Rooms controller execution tests passed\n";
 }

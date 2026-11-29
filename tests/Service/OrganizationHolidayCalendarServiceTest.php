@@ -102,7 +102,7 @@ namespace OCA\FlzOrganization\PublicApi\V1 {
 }
 
 namespace {
-    use OCA\FlzRoom\Service\OrganizationHolidayCalendarService;
+    use OCA\FlzRooms\Service\OrganizationHolidayCalendarService;
     use OCP\App\IAppManager;
     use OCP\Server;
     use Psr\Log\LoggerInterface;
@@ -184,7 +184,7 @@ namespace {
         'Der öffentliche Feiertagssnapshot wird nicht unverändert projiziert.',
     );
     $assert($logger->warnings === [], 'Ein gültiger Snapshot erzeugt eine Warnung.');
-    $month = (new \OCA\FlzRoom\Service\HolidayService($service))->forMonth(2027, 3);
+    $month = (new \OCA\FlzRooms\Service\HolidayService($service))->forMonth(2027, 3);
     $assert(
         $month === ['2027-03-08' => 'Regionaler Feiertag'],
         'Der öffentliche V1-Snapshot erreicht die Monatsansicht nicht mit Datum und Bezeichnung.',
@@ -199,7 +199,7 @@ namespace {
         'LocalBase darf den fehlenden Standalone-Provider nicht ersetzen.',
     );
     $assert(
-        (new \OCA\FlzRoom\Service\HolidayService($localBaseOnly))->forMonth(2027, 3) === [],
+        (new \OCA\FlzRooms\Service\HolidayService($localBaseOnly))->forMonth(2027, 3) === [],
         'Die Monatsansicht darf ohne Standalone-Provider keine Feiertage behaupten.',
     );
 
@@ -230,7 +230,7 @@ namespace {
     $assert($providerFailure->forYear(2027) === null, 'Ein Providerfehler muss fail-closed bleiben.');
     $assert(
         ($providerLogger->warnings[0][1] ?? null) === [
-            'app' => 'flzroom',
+            'app' => 'flzrooms',
             'provider' => 'flz_organization',
             'exceptionClass' => RuntimeException::class,
         ],
@@ -254,5 +254,5 @@ namespace {
     {
     }
 
-    echo "Filzmann Raumplaner organization holiday tests passed\n";
+    echo "Filzmann Rooms organization holiday tests passed\n";
 }

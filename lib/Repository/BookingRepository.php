@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace OCA\FlzRoom\Repository;
+namespace OCA\FlzRooms\Repository;
 
 use DateTimeImmutable;
 use DateTimeZone;
-use OCA\FlzRoom\Model\Booking;
+use OCA\FlzRooms\Model\Booking;
 use OCP\DB\QueryBuilder\IQueryBuilder;
 use OCP\IDBConnection;
 

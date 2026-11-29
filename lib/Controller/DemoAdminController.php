@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace OCA\FlzRoom\Controller;
+namespace OCA\FlzRooms\Controller;
 
-use OCA\FlzRoom\AppInfo\Application;
-use OCA\FlzRoom\Service\RoomDemoPackService;
-use OCA\FlzRoom\Service\RoomAccessService;
+use OCA\FlzRooms\AppInfo\Application;
+use OCA\FlzRooms\Service\RoomDemoPackService;
+use OCA\FlzRooms\Service\RoomAccessService;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\JSONResponse;

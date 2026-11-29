@@ -24,4 +24,4 @@ foreach (['flz_room_booking_audit', 'flz_room_notify_queue'] as $table) {
 }
 if (!str_contains($intervention, 'InterventionNotificationJob::class')) throw new RuntimeException('Wiederholbarer Queue-/Retention-Job wird nicht registriert.');
 
-echo "Filzmann Raumplaner migration contract test passed\n";
+echo "Filzmann Rooms migration contract test passed\n";

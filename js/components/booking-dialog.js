@@ -35,7 +35,7 @@
             this.form.elements.startTime.value = '08:00';
             this.form.elements.endTime.value = '09:00';
             this.configureReason(false);
-            this.open(translate('flzroom', 'Raumbuchung anlegen'));
+            this.open(translate('flzrooms', 'Raumbuchung anlegen'));
         }
 
         edit(booking) {
@@ -49,7 +49,7 @@
             this.form.elements.purpose.value = booking.purpose;
             this.form.elements.title.value = booking.title;
             this.configureReason(booking.requiresInterventionReason);
-            this.open(translate('flzroom', 'Raumbuchung bearbeiten'));
+            this.open(translate('flzrooms', 'Raumbuchung bearbeiten'));
         }
 
         open(title) {
@@ -95,7 +95,7 @@
         }
 
         localParts(value) {
-            return window.FlzRoom.BookingWallTime.parts(value);
+            return window.FlzRooms.BookingWallTime.parts(value);
         }
 
         configureReason(required) {
@@ -107,6 +107,6 @@
         }
     }
 
-    window.FlzRoom = window.FlzRoom || {};
-    window.FlzRoom.BookingDialog = BookingDialog;
+    window.FlzRooms = window.FlzRooms || {};
+    window.FlzRooms.BookingDialog = BookingDialog;
 }());

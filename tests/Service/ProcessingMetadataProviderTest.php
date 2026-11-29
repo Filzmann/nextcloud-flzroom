@@ -8,17 +8,17 @@ namespace OCP\EventDispatcher {
 }
 
 namespace {
-    use OCA\FlzRoom\Privacy\RoomProcessingMetadataProvider;
-    use OCA\FlzRoom\Privacy\RoomProcessingMetadataProviderListener;
+    use OCA\FlzRooms\Privacy\RoomProcessingMetadataProvider;
+    use OCA\FlzRooms\Privacy\RoomProcessingMetadataProviderListener;
     use OCA\FlzDataProtection\PublicApi\V1\RegisterProcessingMetadataProvidersEvent;
     use OCP\EventDispatcher\Event;
 
     $provider = new RoomProcessingMetadataProvider();
     $catalog = $provider->catalog();
-    if ($provider->descriptor()->appId() !== 'flzroom' || $catalog->appId() !== 'flzroom') {
+    if ($provider->descriptor()->appId() !== 'flzrooms' || $catalog->appId() !== 'flzrooms') {
         throw new RuntimeException('Processing-Metadata-Provider und Katalog verwenden nicht die kanonische App-ID.');
     }
-    if ($catalog->processingIds() !== ['room_booking_management', 'secretariat_foreign_booking_intervention', 'temporary_admin_full_access', 'personal_admin_layout']) {
+    if ($catalog->processingIds() !== ['flzrooms.room_booking_management', 'flzrooms.secretariat_foreign_booking_intervention', 'flzrooms.temporary_admin_full_access', 'flzrooms.personal_admin_layout']) {
         throw new RuntimeException('Der app-lokale Processing-Katalog ist unvollständig.');
     }
     if (array_key_exists('personal_runtime_data', $catalog->toArray())) {
@@ -39,9 +39,9 @@ namespace {
         throw new RuntimeException('Ein fremdes Event registriert den Processing-Metadata-Provider.');
     }
     $listener->handle($registration);
-    if (($registration->providers()['flzroom'] ?? null) !== $provider) {
+    if (($registration->providers()['flzrooms'] ?? null) !== $provider) {
         throw new RuntimeException('Der Processing-Metadata-Provider wird nicht lazy registriert.');
     }
 
-    echo "Filzmann Raumplaner processing metadata provider test passed\n";
+    echo "Filzmann Rooms processing metadata provider test passed\n";
 }

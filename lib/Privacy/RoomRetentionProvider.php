@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace OCA\FlzRoom\Privacy;
+namespace OCA\FlzRooms\Privacy;
 
 use DateInterval;
 use DateTimeImmutable;
 use InvalidArgumentException;
-use OCA\FlzRoom\AppInfo\AppId;
-use OCA\FlzRoom\Model\Booking;
-use OCA\FlzRoom\Repository\BookingRepository;
-use OCA\FlzRoom\Repository\BookingInterventionAuditRepository;
-use OCA\FlzRoom\Repository\InterventionNotificationQueueRepository;
-use OCA\FlzRoom\Repository\TemporaryAdminAccessRepository;
-use OCA\FlzRoom\Service\RoomRetentionPolicyService;
+use OCA\FlzRooms\AppInfo\AppId;
+use OCA\FlzRooms\Model\Booking;
+use OCA\FlzRooms\Repository\BookingRepository;
+use OCA\FlzRooms\Repository\BookingInterventionAuditRepository;
+use OCA\FlzRooms\Repository\InterventionNotificationQueueRepository;
+use OCA\FlzRooms\Repository\TemporaryAdminAccessRepository;
+use OCA\FlzRooms\Service\RoomRetentionPolicyService;
 use OCA\FlzDataProtection\PublicApi\V1\RetentionCandidate;
 use OCA\FlzDataProtection\PublicApi\V1\RetentionPolicy;
 use OCA\FlzDataProtection\PublicApi\V1\RetentionPreviewPage;
@@ -36,7 +36,7 @@ final class RoomRetentionProvider implements RetentionProvider {
     ) {}
 
     public function descriptor(): RetentionProviderDescriptor {
-        return new RetentionProviderDescriptor(AppId::VALUE, 'Filzmann Raumplaner', '1.0', 200);
+        return new RetentionProviderDescriptor(AppId::VALUE, 'Filzmann Rooms', '1.0', 200);
     }
 
     public function policies(): array {

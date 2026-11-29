@@ -1,4 +1,4 @@
-# Manuelles Abnahmeformular – Filzmann Raumplaner
+# Manuelles Abnahmeformular – Filzmann Rooms
 
 Dieses Formular enthält ausschließlich wiederholbare manuelle Prüfungen. Es ist
 keine Produktivfreigabe. Ausschließlich synthetische Räume, Buchungen und
@@ -62,7 +62,7 @@ Ergebniskennzeichnung: `[ ] erfolgreich` / `[ ] nicht erfolgreich` /
 ## F. Früherer lokaler DDEV-Teilstand
 
 Stand der dokumentierten Prüfung: 17. November 2026. Geprüfte Runtime:
-Nextcloud 34.0.2 mit `flzroom` 0.13.0-rc.2. Die Migrationen 000001 bis
+Nextcloud 34.0.2 mit `flzrooms` 0.13.0-rc.2. Die Migrationen 000001 bis
 000004 waren in dieser lokalen Instanz eingetragen. Dies ist ein Teilnachweis
 und keine vollständige Runtime- oder Releasefreigabe.
 
@@ -86,12 +86,12 @@ einer Datenschutzbeauftragten. Der reproduzierbare Einstieg aus dem
 `nextcloud-dev`-Root lautet:
 
 ```sh
-ddev exec -d /var/www/html/html bash custom_apps/flzroom/tests/integration-background-job-lifecycle.sh /var/www/html/html --with-foreign-intervention
+ddev exec -d /var/www/html/html bash custom_apps/flzrooms/tests/integration-background-job-lifecycle.sh /var/www/html/html --with-foreign-intervention
 ```
 
 | ID | Was wurde geprüft? | Belegtes Ergebnis | Status und Grenze |
 |---|---|---|---|
-| G1 | Fresh Install und Migrationen | Frische Nextcloud-Installation, alle vier flzroom-Migrationen, nativer Job, Dependency Injection und 60-Sekunden-Intervall. | Grün im isolierten SQLite-Klon; kein Job außerhalb der Testinstanz ausgeführt. |
+| G1 | Fresh Install und Migrationen | Frische Nextcloud-Installation, alle vier flzrooms-Migrationen, nativer Job, Dependency Injection und 60-Sekunden-Intervall. | Grün im isolierten SQLite-Klon; kein Job außerhalb der Testinstanz ausgeführt. |
 | G2 | Upgrade-Regression | Vorheriger Stand ohne Jobdeklaration reproduzierte den fehlenden Job (Red); die aktuelle `info.xml`-Deklaration registrierte ihn (Green). Wiederholtes Upgrade ließ genau eine Registrierung bestehen. | Reproduzierbarer nachträglicher Regressionstest; kein zeitlicher TDD-Nachweis für die ursprüngliche Änderung. |
 | G3 | Fremdeingriff und Negativfälle | Fehlender Scope und unberechtigte Rolle wurden verweigert; kurze Begründung ergab 400 ohne Nebenwirkungen. Berechtigtes Update und Delete erzeugten Audit. | Grün mit synthetischen Rollen, Testkonten und Buchungen. |
 | G4 | Datenschutzansicht und Benachrichtigung | Audit war nur für die synthetische Datenschutzrolle sichtbar. Die native Nextcloud-Benachrichtigung wurde einschließlich Rendering geprüft; ihr Link wird über `IURLGenerator` absolut erzeugt. | Grün; weder E-Mail noch Push an reale Konten. |

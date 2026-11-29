@@ -17,9 +17,9 @@ if (is_file($lockPath)) {
     $lock = json_decode((string)file_get_contents($lockPath), true, flags: JSON_THROW_ON_ERROR);
     if (($lock['schema'] ?? null) !== 1
         || ($lock['component'] ?? null) !== 'browser'
-        || ($lock['app_id'] ?? null) !== 'flzroom'
-        || ($lock['app_namespace'] ?? null) !== 'FlzRoom'
-        || ($lock['browser_global'] ?? null) !== 'window.OCA.FlzRoom.Shared'
+        || ($lock['app_id'] ?? null) !== 'flzrooms'
+        || ($lock['app_namespace'] ?? null) !== 'FlzRooms'
+        || ($lock['browser_global'] ?? null) !== 'window.OCA.FlzRooms.Shared'
         || ($lock['packages']['browser']['name'] ?? null) !== '@filzmann/shared-browser'
         || ($lock['packages']['browser']['version'] ?? null) !== '0.1.0'
         || !preg_match('/^[a-f0-9]{64}$/', (string)($lock['packages']['browser']['sha256'] ?? ''))
@@ -42,21 +42,21 @@ $adminTemplate = (string)file_get_contents($root . '/templates/admin.php');
 $adminSource = (string)file_get_contents($root . '/js/admin.js');
 foreach (['api-client', 'model', 'repository', 'ui'] as $asset) {
     foreach (['templates/index.php' => $indexTemplate, 'templates/admin.php' => $adminTemplate] as $path => $template) {
-        if (!str_contains($template, "addScript('flzroom', 'shared/{$asset}')")
-            && !str_contains($template, "addScript('flzroom','shared/{$asset}')")) {
+        if (!str_contains($template, "addScript('flzrooms', 'shared/{$asset}')")
+            && !str_contains($template, "addScript('flzrooms','shared/{$asset}')")) {
             $violations[] = "{$path}: shared/{$asset} wird nicht app-lokal geladen";
         }
     }
 }
-if (!str_contains($indexTemplate, "addScript('flzroom','shared/overlay')")
-    && !str_contains($indexTemplate, "addScript('flzroom', 'shared/overlay')")) {
+if (!str_contains($indexTemplate, "addScript('flzrooms','shared/overlay')")
+    && !str_contains($indexTemplate, "addScript('flzrooms', 'shared/overlay')")) {
     $violations[] = 'templates/index.php: shared/overlay wird nicht app-lokal geladen';
 }
-if (strpos($indexTemplate, 'shared/overlay') > strpos($indexTemplate, "addScript('flzroom','admin-access')")) {
+if (strpos($indexTemplate, 'shared/overlay') > strpos($indexTemplate, "addScript('flzrooms','admin-access')")) {
     $violations[] = 'templates/index.php: shared/overlay wird nicht vor admin-access geladen';
 }
-if (!str_contains($adminTemplate, "addScript('flzroom', 'components/organization-dashboard')")
-    || !str_contains($adminSource, 'window.FlzRoom.OrganizationDashboard')
+if (!str_contains($adminTemplate, "addScript('flzrooms', 'components/organization-dashboard')")
+    || !str_contains($adminSource, 'window.FlzRooms.OrganizationDashboard')
     || !is_file($root . '/js/components/organization-dashboard.js')) {
     $violations[] = 'Die app-lokale Dashboard-Komponente wird nicht app-lokal geladen';
 }
@@ -102,8 +102,8 @@ foreach ($sourceRoots as $sourceRoot) {
 }
 
 $loadOrder = [
-    'templates/index.php' => [$indexTemplate, "addScript('flzroom','models/room')"],
-    'templates/admin.php' => [$adminTemplate, "addScript('flzroom', 'models/room')"],
+    'templates/index.php' => [$indexTemplate, "addScript('flzrooms','models/room')"],
+    'templates/admin.php' => [$adminTemplate, "addScript('flzrooms', 'models/room')"],
 ];
 foreach ($loadOrder as $path => [$template, $firstConsumer]) {
     $sharedPosition = strpos($template, 'shared/ui');
@@ -115,7 +115,7 @@ foreach ($loadOrder as $path => [$template, $firstConsumer]) {
 
 if ($violations !== []) {
     throw new RuntimeException(
-        "Filzmann Raumplaner besitzt keinen isolierten Kategorie-A-Browservertrag:\n- "
+        "Filzmann Rooms besitzt keinen isolierten Kategorie-A-Browservertrag:\n- "
         . implode("\n- ", array_unique($violations)),
     );
 }

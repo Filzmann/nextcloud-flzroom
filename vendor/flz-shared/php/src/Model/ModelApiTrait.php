@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace OCA\FlzRoom\Vendor\Filzmann\Shared\Model;
+namespace OCA\FlzRooms\Vendor\Filzmann\Shared\Model;
 
 trait ModelApiTrait {
     public static function get(mixed $data) {

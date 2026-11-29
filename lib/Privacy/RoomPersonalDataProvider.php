@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace OCA\FlzRoom\Privacy;
+namespace OCA\FlzRooms\Privacy;
 
-use OCA\FlzRoom\AppInfo\AppId;
-use OCA\FlzRoom\Model\Booking;
-use OCA\FlzRoom\Repository\BookingRepository;
-use OCA\FlzRoom\Repository\BookingInterventionAuditRepository;
-use OCA\FlzRoom\Repository\InterventionNotificationQueueRepository;
-use OCA\FlzRoom\Repository\RoomRepository;
-use OCA\FlzRoom\Repository\TemporaryAdminAccessRepository;
-use OCA\FlzRoom\Service\OrganizationCalendarContextService;
-use OCA\FlzRoom\Service\RoomRetentionPolicyService;
-use OCA\FlzRoom\Service\RoomAdminLayoutService;
+use OCA\FlzRooms\AppInfo\AppId;
+use OCA\FlzRooms\Model\Booking;
+use OCA\FlzRooms\Repository\BookingRepository;
+use OCA\FlzRooms\Repository\BookingInterventionAuditRepository;
+use OCA\FlzRooms\Repository\InterventionNotificationQueueRepository;
+use OCA\FlzRooms\Repository\RoomRepository;
+use OCA\FlzRooms\Repository\TemporaryAdminAccessRepository;
+use OCA\FlzRooms\Service\OrganizationCalendarContextService;
+use OCA\FlzRooms\Service\RoomRetentionPolicyService;
+use OCA\FlzRooms\Service\RoomAdminLayoutService;
 use OCA\FlzDataProtection\PublicApi\V1\PersonalDataEntry;
 use OCA\FlzDataProtection\PublicApi\V1\PersonalDataPage;
 use OCA\FlzDataProtection\PublicApi\V1\PersonalDataProvider;
@@ -35,7 +35,7 @@ final class RoomPersonalDataProvider implements PersonalDataProvider {
     public function descriptor(): ProviderDescriptor {
         return new ProviderDescriptor(
             AppId::VALUE,
-            'Filzmann Raumplaner',
+            'Filzmann Rooms',
             '1.0',
             ['nextcloud-user'],
             ['personal-data'],
@@ -48,7 +48,7 @@ final class RoomPersonalDataProvider implements PersonalDataProvider {
             return new PersonalDataPage('not_applicable');
         }
         if ($request->cursor() !== null) {
-            throw new InvalidArgumentException('Filzmann Raumplaner unterstützt kein Cursor-Paging.');
+            throw new InvalidArgumentException('Filzmann Rooms unterstützt kein Cursor-Paging.');
         }
 
         $policy = $this->retentionPolicy->policy();
@@ -90,7 +90,7 @@ final class RoomPersonalDataProvider implements PersonalDataProvider {
                     'Nextcloud-Administrator*innen mit Verwaltungsrechten',
                 ],
                 retention: self::retentionFor($booking, $policy, $timezone),
-                thirdCountryTransfer: 'Durch Filzmann Raumplaner sind keine Drittlandübermittlungen vorgesehen.',
+                thirdCountryTransfer: 'Durch Filzmann Rooms sind keine Drittlandübermittlungen vorgesehen.',
                 automatedDecision: 'Die automatische Kollisionsprüfung verhindert Doppelbelegungen; sie trifft keine Entscheidung mit rechtlicher oder vergleichbar erheblicher Wirkung.',
                 thirdPartyContentNotice: 'Der Freitext des Buchungstitels wird nicht ausgegeben, weil er Angaben zu anderen Personen enthalten kann.',
                 attributes: [
@@ -116,10 +116,10 @@ final class RoomPersonalDataProvider implements PersonalDataProvider {
                 reference: 'admin-access:' . (string)$grant['id'],
                 summary: sprintf('%s bis %s', self::germanDateTime($grant['startsAt']->setTimezone($timezone)), self::germanDateTime($actualEnd->setTimezone($timezone))),
                 purpose: 'Nachweis einer zeitlich begrenzten administrativen Fachfreigabe',
-                source: 'App-lokale Freigabesteuerung im Filzmann Raumplaner',
+                source: 'App-lokale Freigabesteuerung im Filzmann Rooms',
                 recipientCategories: ['Betroffene Person und ausdrücklich berechtigte Datenschutz-Prüfrolle'],
                 retention: 'Keine feste Löschfrist festgelegt; die sicherheitsrelevante Freigabehistorie bleibt bis zu einer gesonderten Aufbewahrungsentscheidung erhalten.',
-                thirdCountryTransfer: 'Durch Filzmann Raumplaner sind keine Drittlandübermittlungen vorgesehen.',
+                thirdCountryTransfer: 'Durch Filzmann Rooms sind keine Drittlandübermittlungen vorgesehen.',
                 automatedDecision: 'Der Server beendet den Vollzugriff spätestens nach 24 Stunden automatisch; es findet keine Entscheidung mit rechtlicher oder vergleichbar erheblicher Wirkung statt.',
                 thirdPartyContentNotice: 'Kennungen anderer beteiligter Administrator*innen werden in dieser subjectgebundenen Auskunft nicht ausgegeben.',
                 attributes: [
@@ -139,12 +139,12 @@ final class RoomPersonalDataProvider implements PersonalDataProvider {
                 categoryId: 'admin-layout',
                 categoryLabel: 'Persönliche Adminanordnung',
                 reference: 'admin-layout',
-                summary: 'Persönliche Anordnung der Administrationskarten im Filzmann Raumplaner',
+                summary: 'Persönliche Anordnung der Administrationskarten im Filzmann Rooms',
                 purpose: 'Wiederherstellung der persönlichen Anordnung des app-eigenen Adminbereichs',
-                source: 'Eigene Eingabe im Filzmann-Raumplaner-Adminbereich',
+                source: 'Eigene Eingabe im Filzmann Rooms-Adminbereich',
                 recipientCategories: ['Betroffene Person'],
                 retention: 'Keine feste Löschfrist und kein app-eigener Resetpfad festgelegt.',
-                thirdCountryTransfer: 'Durch Filzmann Raumplaner sind keine Drittlandübermittlungen vorgesehen.',
+                thirdCountryTransfer: 'Durch Filzmann Rooms sind keine Drittlandübermittlungen vorgesehen.',
                 automatedDecision: 'Die Präferenz steuert nur die Darstellung und keine fachliche Entscheidung.',
                 thirdPartyContentNotice: 'Die Layoutpräferenz enthält keine vorgesehenen Drittpersonenangaben.',
                 attributes: [
@@ -160,10 +160,10 @@ final class RoomPersonalDataProvider implements PersonalDataProvider {
                 reference: 'retention-policy:' . (string)$entry['revision'],
                 summary: $entry['event'] === 'configured' ? 'Aufbewahrungsregel konfiguriert' : 'Aufbewahrungsregel geprüft',
                 purpose: 'Nachweis der Konfiguration und regelmäßigen Prüfung der Aufbewahrungsregel',
-                source: 'Eigene Eingabe in der Datenschutzkonfiguration des Filzmann Raumplaners',
+                source: 'Eigene Eingabe in der Datenschutzkonfiguration des Filzmann Rooms',
                 recipientCategories: ['Betroffene Person und ausdrücklich berechtigte Datenschutz-Prüfrolle'],
                 retention: 'Keine feste Löschfrist für die Policyhistorie festgelegt.',
-                thirdCountryTransfer: 'Durch Filzmann Raumplaner sind keine Drittlandübermittlungen vorgesehen.',
+                thirdCountryTransfer: 'Durch Filzmann Rooms sind keine Drittlandübermittlungen vorgesehen.',
                 automatedDecision: 'Versionierte Aufbewahrungsfristen steuern app-eigene Vorschau und Löschung; eine rechtlich erhebliche Entscheidung über Personen wird nicht getroffen.',
                 thirdPartyContentNotice: 'Die Policyhistorie enthält in dieser Auskunft keine Kennungen anderer Personen.',
                 attributes: [
@@ -186,7 +186,7 @@ final class RoomPersonalDataProvider implements PersonalDataProvider {
                 source: 'Eigene Eingabe als berechtigte Organigrammrolle',
                 recipientCategories: ['Betroffene handelnde Person', 'Mitglieder der Nextcloud-Gruppe Datenschutzbeauftragte im autorisierten Prüfpfad'],
                 retention: $policy['interventionAuditDurationPeriod'] . ' ab dem Eingriff gemäß aktueller Regel; anschließend vollständige Löschung. Änderungen gelten auch für diesen Datensatz.',
-                thirdCountryTransfer: 'Durch Filzmann Raumplaner sind keine Drittlandübermittlungen vorgesehen.',
+                thirdCountryTransfer: 'Durch Filzmann Rooms sind keine Drittlandübermittlungen vorgesehen.',
                 automatedDecision: 'Es findet keine automatisierte Entscheidung statt.',
                 thirdPartyContentNotice: 'Buchungstitel, Zweck, Eigentümerkennung und weitere Buchungsinhalte werden im Audit nicht gespeichert.',
                 attributes: [
@@ -208,7 +208,7 @@ final class RoomPersonalDataProvider implements PersonalDataProvider {
                 source: 'Automatisch nach einem autorisierten organisatorischen Fremdeingriff erzeugt',
                 recipientCategories: ['Betroffene buchende Person'],
                 retention: $entry['state'] === 'failed' ? $policy['failedNotificationDurationPeriod'] . ' ab dauerhaft fehlgeschlagener Zustellung gemäß aktueller Regel; anschließend vollständige Löschung. Änderungen gelten auch für diesen Datensatz.' : 'Bei erfolgreicher Zustellung sofort löschen.',
-                thirdCountryTransfer: 'Durch Filzmann Raumplaner sind keine Drittlandübermittlungen vorgesehen.',
+                thirdCountryTransfer: 'Durch Filzmann Rooms sind keine Drittlandübermittlungen vorgesehen.',
                 automatedDecision: 'Die Zustellung wird nach 5 Minuten, 1 Stunde und 24 Stunden wiederholt; es findet keine automatisierte Entscheidung über eine Person statt.',
                 thirdPartyContentNotice: 'Buchungstitel, Zweck, handelnde UID und Angaben zu anderen Buchungen werden nicht gespeichert.',
                 attributes: [

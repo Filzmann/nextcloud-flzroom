@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace OCA\FlzRoom\Service;
+namespace OCA\FlzRooms\Service;
 
 use DomainException;
 use InvalidArgumentException;
-use OCA\FlzRoom\AppInfo\AppId;
+use OCA\FlzRooms\AppInfo\AppId;
 use OCP\IAppConfig;
 use OCP\IGroupManager;
 use OCP\IUserManager;

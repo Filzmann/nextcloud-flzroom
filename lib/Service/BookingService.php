@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace OCA\FlzRoom\Service;
+namespace OCA\FlzRooms\Service;
 
 use DateTimeImmutable;
 use DateTimeZone;
-use OCA\FlzRoom\Exception\BookingConflictException;
-use OCA\FlzRoom\Model\Booking;
-use OCA\FlzRoom\Model\Room;
-use OCA\FlzRoom\Repository\BookingRepository;
+use OCA\FlzRooms\Exception\BookingConflictException;
+use OCA\FlzRooms\Model\Booking;
+use OCA\FlzRooms\Model\Room;
+use OCA\FlzRooms\Repository\BookingRepository;
 use OCP\IUserManager;
 
 /**

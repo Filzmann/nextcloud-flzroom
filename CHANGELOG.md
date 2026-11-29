@@ -8,10 +8,46 @@
 
 ## Unreleased
 
+- ROOM-STORE-06 Release Evidence (29.11.2026): `docs/release-evidence.md` mit
+  datensparsamem Nachweisindex abgeleitet aus bestehenden Tests und Harness-Regeln;
+  alle Behauptungen mit konkreten Test-Commands/Dateien verknüpft: serverseitige
+  Berechtigungen, Least Privilege, Privacy/Security by Design, Standalone-Betrieb,
+  versionsbezogene Tests; Verweise zu https://simonbeyer.de/filzmann/ und
+  https://simonbeyer.de/filzmann/qualitaet-sicherheit-nachweise/.
+
+- ROOM-STORE-05 Zweisprachige Store-Dokumentation (29.11.2026): `info.xml` mit
+  zweisprachiger Store-Beschreibung (`<description lang="de">` und `<description lang="en">`),
+  validiert gegen Nextcloud-appstore-XSD (xmllint); README, Dokumentationsindex
+  und About-/Info-Bereich konsistent auf Filzmann Rooms ausgerichtet.
+  Dezenter Verweis auf https://simonbeyer.de/filzmann/ bleibt erhalten.
+
+- ROOM-STORE-04 Rebranding (Freigabe Simon 29.11.2026, kontrollierter
+  Breaking-Change-Lauf): App-ID `flzroom` -> `flzrooms`, Name „Filzmann
+  Rooms“, PHP-Namespace `OCA\FlzRoom` -> `OCA\FlzRooms`, JS-Global
+  `OCA.FlzRoom` -> `OCA.FlzRooms`, Routen `/apps/flzroom/` ->
+  `/apps/flzrooms/`, l10n-Domain `flzroom` -> `flzrooms`, AppConfig-/Config-Keys
+  `flzroom_*` -> `flzrooms_*`, occ-Kommando `flzroom:demo:seed` ->
+  `flzrooms:demo:seed`, AdminSection/Admin-Name „Filzmann Rooms“.
+  Kategorie-A-Vendor-Bundle (`vendor/flz-shared`, `js/shared`) mit
+  `flz_shared/scripts/build-app-bundle.php` für `flzrooms`/`FlzRooms` neu
+  erzeugt (neuer Autoloader-Suffix `FlzRoomsFlzShared3288cf9d068a2697`).
+  Öffentliche Vertrags-IDs umbenannt (Freigabe Simon): Risk-Scope
+  `flzrooms.secretariat_foreign_booking_intervention` (alt
+  `flzroom.secretariat_foreign_booking_intervention`), Providerlabel
+  `flzrooms:RoomAccessService` (alt `flzroom:RoomAccessService`),
+  privacy-`processing_id`s `flzrooms.room_booking_management`,
+  `flzrooms.secretariat_foreign_booking_intervention`,
+  `flzrooms.temporary_admin_full_access`, `flzrooms.personal_admin_layout`.
+  Fresh-Install/Reinstall ist der Weg; keine Datenmigration, DB-Tabellen
+  `flz_room_*` bleiben als interne Identifier. Nicht umbenannt (Vertrag /
+  eigener Schritt): CSS-/DOM-Präfix `flz-room-*`, Route-Name-Konsum in
+  orgsuite, Repo-Name, DDEV-Mount. Tests: `php tests/run.php` Exit 0,
+  `node tests/run-js.mjs` Exit 0.
+
 - Standalone-Permissions-Fallback ohne `flz_organization` (Freigabe Simon
   29.11.2026, ROOM-STORE-03 Abschnitt 5): Ohne gueltigem
   Organization-Snapshot entscheidet die native Nextcloud-App-Aktivierung
-  pro Gruppe (`IAppManager::isEnabledForUser('flzroom', $sessionUser)`)
+  pro Gruppe (`IAppManager::isEnabledForUser('flzrooms', $sessionUser)`)
   serverseitig in `RoomAccessService` ueber die Nutzungsrechte Raumplan
   lesen, eigene Buchungen verwalten und freie Buchungstitel lesen.
   Raumverwaltung ohne Organization bleibt nativen Nextcloud-Admins
@@ -73,11 +109,11 @@
   `js/main.js`, `js/retention-policy.js` und `js/room-management-settings.js`
   mit positiven und negativen Assertions (gerendertes DOM, Request-Payloads,
   Fehler- und Leerzustände); das Parent-Gate `scripts/check-js-runtime-coverage`
-  für flzroom ist damit grün.
+  für flzrooms ist damit grün.
 - Die Kategorie-A- und Einstellungstests ordnen ausgeführte JavaScript-Dateien
   über ihre absoluten Quellpfade zuverlässig der Coverage zu.
 - Gemeinsame Browser-Primitives als reproduzierbares, app-lokal isoliertes
-  Kategorie-A-Bundle unter `window.OCA.FlzRoom.Shared` eingebunden. Modelle,
+  Kategorie-A-Bundle unter `window.OCA.FlzRooms.Shared` eingebunden. Modelle,
   Repository und API-/UI-Basis laden keine privaten LocalBase-Kategorie-A-
   Assets oder Dateien aus einem benachbarten Quellrepository mehr; der
   getrennte Kategorie-B-Dashboardvertrag bleibt unverändert.
