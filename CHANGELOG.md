@@ -44,6 +44,17 @@
   orgsuite, Repo-Name, DDEV-Mount. Tests: `php tests/run.php` Exit 0,
   `node tests/run-js.mjs` Exit 0.
 
+- Suite-Navigationsfallback nach OrgSuite-Capability (GEMEINSAMER VERTRAG, 29.11.2026):
+  Filzmann Rooms registriert eigenen Hauptnavigationseintrag, wenn OrgSuite
+  nicht aktiv ODER `OCA\OrgSuite\Capability\SuiteMenuCapability` explizit
+  `menu_enabled === false` meldet. Die Capability liefert
+  `['orgsuite' => ['menu_enabled' => bool]]`. Abwärtskompatibel: Fehlende
+  Capability-Klasse (alte OrgSuite-Version) erzeugt keinen eigenen Eintrag bei
+  aktivierter OrgSuite. TDD-Nachweis: `tests/StandaloneNavigationListenerTest.php`
+  (4 Zustände: orgsuite disabled -> own entry, orgsuite enabled + menu_enabled=true ->
+  NO own entry, orgsuite enabled + menu_enabled=false -> own entry, orgsuite
+  enabled + capability absent -> NO own entry).
+
 - Standalone-Permissions-Fallback ohne `flz_organization` (Freigabe Simon
   29.11.2026, ROOM-STORE-03 Abschnitt 5): Ohne gueltigem
   Organization-Snapshot entscheidet die native Nextcloud-App-Aktivierung
