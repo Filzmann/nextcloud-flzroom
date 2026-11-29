@@ -81,7 +81,7 @@ Dokumentation und gegebenenfalls im About-/Info-Bereich erwähnt. Der normale
 Buchungs-, Administrations- und Einstellungsablauf bleibt frei von
 produktübergreifender Werbung.
 
-## ROOM-STORE-04 – Consumer-Folgeaufgaben (separate Freigaben, NICHT in diesem Lauf umgesetzt)
+## ROOM-STORE-04 – Consumer-Folgeaufgaben (separate Freigaben, in diesem Lauf offen)
 
 - `orgsuite/resources/flz-product-catalog.json`: Produkt-`id` `flzroom` und `route` `flzroom.page.index` auf `flzrooms` / `flzrooms.page.index` umstellen (orgsuite-Tests: `FlzProductCatalogContractTest`, `NavigationContractTest`, `SuiteTargetCatalogTest`).
 - Parent `scripts/read-flz-product-catalog.php` und `scripts/verify-flz-full-suite-delivery.sh` sowie `flz-full-suite` (README, docs/ARCHITECTURE.md, INSTALLATION.md, OPERATIONS.md, HARDCODING-INVENTORY.json): App-ID-/Pfad-Bezüge.
