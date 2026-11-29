@@ -71,6 +71,6 @@ final class RoomPermissionProvider implements PermissionProvider {
     }
 
     private function rule(string $type, string $name, string $detail, string $permission, string $label, string $scope, PermissionCondition $condition): PermissionRule {
-        return new PermissionRule($type, $name, $detail, $permission, $label, 'allow', $scope, $condition, 'flzroom:RoomAccessService', 'high');
+        return new PermissionRule($type, $name, $detail, $permission, $label, 'allow', $scope, $condition, 'flzrooms:RoomAccessService', 'high');
     }
 }

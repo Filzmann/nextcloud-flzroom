@@ -80,7 +80,7 @@ Der Fremdeingriff besitzt zusätzlich einen serverseitigen
 `SecretariatForeignBookingInterventionGuard`. Er kombiniert die aktuelle
 Session, eine tatsächlich fremde Zielbuchung, das app-lokale
 Fremdeingriffsrecht und den öffentlichen V1-Risikoscope
-`flzroom.secretariat_foreign_booking_intervention` des optionalen
+`flzrooms.secretariat_foreign_booking_intervention` des optionalen
 Datenschutz-Centers. Fehlender oder deaktivierter Provider, ausbleibende
 Antwort, Deny, Vertragsinkompatibilität und Providerfehler bleiben
 fail-closed. Das Datenschutz-Center liefert dabei weder Kunden-, Policy-,

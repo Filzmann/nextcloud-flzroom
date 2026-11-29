@@ -18,13 +18,18 @@
   Kategorie-A-Vendor-Bundle (`vendor/flz-shared`, `js/shared`) mit
   `flz_shared/scripts/build-app-bundle.php` für `flzrooms`/`FlzRooms` neu
   erzeugt (neuer Autoloader-Suffix `FlzRoomsFlzShared3288cf9d068a2697`).
+  Öffentliche Vertrags-IDs umbenannt (Freigabe Simon): Risk-Scope
+  `flzrooms.secretariat_foreign_booking_intervention` (alt
+  `flzroom.secretariat_foreign_booking_intervention`), Providerlabel
+  `flzrooms:RoomAccessService` (alt `flzroom:RoomAccessService`),
+  privacy-`processing_id`s `flzrooms.room_booking_management`,
+  `flzrooms.secretariat_foreign_booking_intervention`,
+  `flzrooms.temporary_admin_full_access`, `flzrooms.personal_admin_layout`.
   Fresh-Install/Reinstall ist der Weg; keine Datenmigration, DB-Tabellen
   `flz_room_*` bleiben als interne Identifier. Nicht umbenannt (Vertrag /
-  eigener Schritt): privacy-`processing_id`s, Risk-Scope
-  `flzroom.secretariat_foreign_booking_intervention`, Providerlabel
-  `flzroom:RoomAccessService`, Route-Name-Konsum in orgsuite, Repo-Name,
-  DDEV-Mount. Tests: `php tests/run.php` Exit 0, `node tests/run-js.mjs`
-  Exit 0.
+  eigener Schritt): CSS-/DOM-Präfix `flz-room-*`, Route-Name-Konsum in
+  orgsuite, Repo-Name, DDEV-Mount. Tests: `php tests/run.php` Exit 0,
+  `node tests/run-js.mjs` Exit 0.
 
 - Standalone-Permissions-Fallback ohne `flz_organization` (Freigabe Simon
   29.11.2026, ROOM-STORE-03 Abschnitt 5): Ohne gueltigem

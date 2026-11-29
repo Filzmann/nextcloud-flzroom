@@ -49,10 +49,12 @@ Die Matrix wurde im Repo `flzroom` (Branch `feat/rebrand-flzrooms`)
 vollständig umgesetzt: App-ID `flzrooms`, Name „Filzmann Rooms“, Namespace
 `FlzRooms`, JS-Global `OCA.FlzRooms`, Routen `/apps/flzrooms/...`,
 l10n-Domain `flzrooms`, Config-Keys `flzrooms_*`, occ `flzrooms:*`,
-Kategorie-A-Bundle neu gebaut. **Ausnahmen (bewusst nicht umbenannt):**
+Kategorie-A-Bundle neu gebaut. Ebenfalls umbenannt (öffentliche Verträge,
+Freigabe Simon): Risk-Scope `flzrooms.secretariat_foreign_booking_intervention`,
+Providerlabel `flzrooms:RoomAccessService`, privacy-`processing_id`s mit
+Präfix `flzrooms.`. **Ausnahmen (bewusst nicht umbenannt):**
 DB-Tabellen `flz_room_*` (interne Identifier, keine Produktidentität),
-privacy-`processing_id`s und der Risk-Scope
-`flzroom.secretariat_foreign_booking_intervention` (öffentliche Verträge),
-Providerlabel `flzroom:RoomAccessService`, CSS-/DOM-Präfix `flz-room-*`,
-Repo-/Archivname `nextcloud-flzroom` (eigener Schritt), DDEV-Mount.
+CSS-/DOM-Präfix `flz-room-*`,
+Repo-/Archivname `nextcloud-flzroom` (eigener Schritt), Verzeichnisname,
+DDEV-Mount.
 Consumer-Folgeaufgaben siehe ROADMAP.md.

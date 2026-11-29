@@ -3,7 +3,7 @@
   "app_id": "flzrooms",
   "processings": [
     {
-      "processing_id": "room_booking_management",
+      "processing_id": "flzrooms.room_booking_management",
       "name": "Verwaltung und Anzeige von Raumbuchungen",
       "controller": {
         "component": "Filzmann Rooms",
@@ -137,7 +137,7 @@
       ]
     },
     {
-      "processing_id": "secretariat_foreign_booking_intervention",
+      "processing_id": "flzrooms.secretariat_foreign_booking_intervention",
       "name": "Organisatorischer Fremdeingriff in eine Raumbuchung",
       "controller": {
         "component": "Filzmann Rooms",
@@ -196,7 +196,7 @@
       "systems": ["Nextcloud", "Filzmann Rooms", "App-eigene Tabellen flz_room_booking_audit und flz_room_notify_queue", "Native Nextcloud-AppConfig retention_policy_history_v1"]
     },
     {
-      "processing_id": "temporary_admin_full_access",
+      "processing_id": "flzrooms.temporary_admin_full_access",
       "name": "Zeitlich begrenzte fachliche Adminfreigabe",
       "controller": {
         "component": "Filzmann Rooms",
@@ -343,7 +343,7 @@
       ]
     },
     {
-      "processing_id": "personal_admin_layout",
+      "processing_id": "flzrooms.personal_admin_layout",
       "name": "Persönliche Anordnung der Administrationskarten",
       "controller": {
         "component": "Filzmann Rooms",
