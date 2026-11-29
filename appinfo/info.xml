@@ -11,9 +11,9 @@
     <author>Filzmann Software</author>
     <namespace>FlzRooms</namespace>
     <category>organization</category>
-    <website>https://github.com/Filzmann/nextcloud-flzroom</website>
-    <bugs>https://github.com/Filzmann/nextcloud-flzroom/issues</bugs>
-    <repository type="git">https://github.com/Filzmann/nextcloud-flzroom</repository>
+    <website>https://github.com/Filzmann/nextcloud-flzrooms</website>
+    <bugs>https://github.com/Filzmann/nextcloud-flzrooms/issues</bugs>
+    <repository type="git">https://github.com/Filzmann/nextcloud-flzrooms</repository>
     <dependencies>
         <php min-version="8.3"/>
         <nextcloud min-version="33" max-version="35"/>
