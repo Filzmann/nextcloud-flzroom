@@ -103,6 +103,7 @@ Die priorisierte Produktplanung und offene Entscheidungen stehen in `ROADMAP.md`
 ## Gemeinsame Suite-Navigation
 
 - Ohne aktive OrgSuite registriert Filzmann Rooms einen eigenen Nextcloud-Hauptnavigationseintrag. Ab zwei FLZ-Produkten ersetzt `orgsuite` diesen durch den gemeinsamen Einstieg `FLZ`.
+- OrgSuite stellt die Capability `OCA\OrgSuite\Capability\SuiteMenuCapability` bereit, die `['orgsuite' => ['menu_enabled' => bool]]` zurückgibt. Filzmann Rooms registriert seinen eigenen Hauptnavigationseintrag, wenn OrgSuite für die angemeldete Person nicht aktiviert ist ODER die Capability explizit `menu_enabled === false` meldet. Fehlt die Capability-Klasse (alte OrgSuite-Version), gilt die Abwärtskompatibilität: kein eigener Eintrag bei aktivierter OrgSuite.
 - Das Template stellt den optionalen Menühost mit `data-suite="flz"` und `data-current-app="flzrooms"` bereit, lädt aber keine OrgSuite-Assets direkt.
 - Ohne Kalender oder Assistenzplanung bleiben Raumbuchungen vollständig manuell nutzbar; optionale Direktbuchungen dürfen nicht als harte Abhängigkeit modelliert werden.
 - Menuesichtbarkeit ist keine Berechtigung.
