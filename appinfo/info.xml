@@ -4,7 +4,7 @@
     <id>flzroom</id>
     <name>Filzmann Raumplaner</name>
     <summary>Monatliche Raumbelegung und kollisionsfreie Raumbuchungen.</summary>
-    <description>Verwaltet Räume und eigene beziehungsweise administrative Buchungen in einer kompakten Monatsmatrix.</description>
+    <description>Verwaltet Räume und eigene beziehungsweise administrative Buchungen in einer kompakten Monatsmatrix. Eine offene App von Filzmann Software – mehr unter https://simonbeyer.de/filzmann/</description>
     <version>0.13.1-rc.1</version>
     <licence>agpl</licence>
     <author>Filzmann Software</author>
@@ -17,19 +17,19 @@
         <php min-version="8.3"/>
         <nextcloud min-version="33" max-version="35"/>
     </dependencies>
-    <commands>
-        <command>OCA\FlzRoom\Command\SeedDemoCommand</command>
-    </commands>
     <background-jobs>
         <job>OCA\FlzRoom\BackgroundJob\InterventionNotificationJob</job>
     </background-jobs>
-    <settings>
-        <admin>OCA\FlzRoom\Settings\Admin</admin>
-        <admin-section>OCA\FlzRoom\Settings\AdminSection</admin-section>
-    </settings>
     <repair-steps>
         <uninstall>
             <step>OCA\FlzRoom\Repair\UninstallLayoutCleanup</step>
         </uninstall>
     </repair-steps>
+    <commands>
+        <command>OCA\FlzRoom\Command\SeedDemoCommand</command>
+    </commands>
+    <settings>
+        <admin>OCA\FlzRoom\Settings\Admin</admin>
+        <admin-section>OCA\FlzRoom\Settings\AdminSection</admin-section>
+    </settings>
 </info>
