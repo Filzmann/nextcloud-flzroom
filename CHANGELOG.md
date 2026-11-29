@@ -8,6 +8,19 @@
 
 ## Unreleased
 
+- ROOM-STORE-06 Release Evidence (29.11.2026): `docs/release-evidence.md` mit
+  datensparsamem Nachweisindex abgeleitet aus bestehenden Tests und Harness-Regeln;
+  alle Behauptungen mit konkreten Test-Commands/Dateien verknüpft: serverseitige
+  Berechtigungen, Least Privilege, Privacy/Security by Design, Standalone-Betrieb,
+  versionsbezogene Tests; Verweise zu https://simonbeyer.de/filzmann/ und
+  https://simonbeyer.de/filzmann/qualitaet-sicherheit-nachweise/.
+
+- ROOM-STORE-05 Zweisprachige Store-Dokumentation (29.11.2026): `info.xml` mit
+  zweisprachiger Store-Beschreibung (`<description lang="de">` und `<description lang="en">`),
+  validiert gegen Nextcloud-appstore-XSD (xmllint); README, Dokumentationsindex
+  und About-/Info-Bereich konsistent auf Filzmann Rooms ausgerichtet.
+  Dezenter Verweis auf https://simonbeyer.de/filzmann/ bleibt erhalten.
+
 - ROOM-STORE-04 Rebranding (Freigabe Simon 29.11.2026, kontrollierter
   Breaking-Change-Lauf): App-ID `flzroom` -> `flzrooms`, Name „Filzmann
   Rooms“, PHP-Namespace `OCA\FlzRoom` -> `OCA\FlzRooms`, JS-Global

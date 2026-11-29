@@ -4,7 +4,8 @@
     <id>flzrooms</id>
     <name>Filzmann Rooms</name>
     <summary>Monatliche Raumbelegung und kollisionsfreie Raumbuchungen.</summary>
-    <description>Verwaltet Räume und eigene beziehungsweise administrative Buchungen in einer kompakten Monatsmatrix. Eine offene App von Filzmann Software – mehr unter https://simonbeyer.de/filzmann/</description>
+    <description lang="de">Verwaltet Räume und eigene sowie administrative Buchungen in einer kompakten Monatsmatrix. Bietet serverseitige Berechtigungen, Least Privilege und Privacy/Security by Design. Vollständig eigenständig lauffähig ohne weitere Filzmann-Apps. Offene App von Filzmann Software – mehr unter https://simonbeyer.de/filzmann/</description>
+    <description lang="en">Manages rooms and own as well as administrative bookings in a compact monthly matrix. Provides server-side permissions, least privilege and privacy/security by design. Fully standalone operational without other Filzmann apps. Open app by Filzmann Software – learn more at https://simonbeyer.de/filzmann/</description>
     <version>0.13.1-rc.1</version>
     <licence>agpl</licence>
     <author>Filzmann Software</author>
