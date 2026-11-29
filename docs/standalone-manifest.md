@@ -131,9 +131,18 @@ Keine fehlenden Punkte; keine Blocker/To-dos aus ADR 0001.
    Berechtigung lesen/schreiben, Rechtematrix) sind mit `flz_organization`
    und der Datenschutzbeauftragten verfügbar. Rollen-Snapshot, Feiertage und
    fachliche Zeitzone ohne `flz_organization` bleiben unverändert
-   deny by default / UTC / keine Feiertage. Umsetzung nur nach freigegebenem
-   Umsetzungsplan; eine app-eigene führende Quelle wäre weiterhin eine neue
-   Architekturentscheidung und ist nicht entschieden.
+   deny by default / UTC / keine Feiertage. **Umgesetzt 29.11.2026:**
+   Variante A — zentral in `RoomAccessService`: Ohne gueltigem
+   Organization-Snapshot gewaehrt `IAppManager::isEnabledForUser('flzroom',
+   $sessionUser)` serverseitig die Nutzungsrechte `ROOM_READ`,
+   `BOOKING_MANAGE_OWN` und `BOOKING_TITLE_READ`; `canManageRooms()` bleibt
+   ohne gueltigen Snapshot auf native Nextcloud-Admins (`isAdmin`)
+   beschraenkt; Fremdeingriff, Rechtematrix, Retention und Admin-Vollzugriff
+   ohne Organization bleiben deny / fail-closed. Mit gueltigem Snapshot ist
+   die bestehende Rollenlogik unveraendert. Nachweis:
+   `tests/Service/RoomAccessStandaloneFallbackTest.php`. Eine app-eigene
+   führende Quelle wäre weiterhin eine neue Architekturentscheidung und ist
+   nicht entschieden.
 2. Beschreibender LocalBase-Verweis in `resources/privacy-processing.json:127`
    bei ROOM-STORE-04 textlich auf `flz_organization` V1 umstellen.
 3. Test-only LocalBase-Test-Harness-Übergang (`tests/bootstrap.php`,
