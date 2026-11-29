@@ -5,12 +5,12 @@ declare(strict_types=1);
 namespace OCA\FlzRoom\Notification;
 
 use DateTimeImmutable;
-use InvalidArgumentException;
 use OCA\FlzRoom\AppInfo\AppId;
 use OCA\FlzRoom\Service\OrganizationCalendarContextService;
 use OCP\IURLGenerator;
 use OCP\Notification\INotification;
 use OCP\Notification\INotifier;
+use OCP\Notification\UnknownNotificationException;
 
 /** Renders only the minimized room/time/reason snapshot stored in the native notification. */
 final class Notifier implements INotifier
@@ -33,7 +33,7 @@ final class Notifier implements INotifier
     public function prepare(INotification $notification, string $languageCode): INotification
     {
         if ($notification->getApp() !== AppId::VALUE || $notification->getSubject() !== 'foreign_booking_intervention') {
-            throw new InvalidArgumentException('Unbekannte Filzmann-Raumplaner-Benachrichtigung.');
+            throw new UnknownNotificationException('Unbekannte Filzmann-Raumplaner-Benachrichtigung.');
         }
         $parameters = $notification->getSubjectParameters();
         $old = $this->slot((string)$parameters['oldRoom'], (string)$parameters['oldStartsAt'], (string)$parameters['oldEndsAt']);

@@ -23,6 +23,7 @@ namespace OCP\Notification {
         public function getName(): string;
         public function prepare(INotification $notification, string $languageCode): INotification;
     }
+    class UnknownNotificationException extends \Exception {}
 }
 
 namespace OCA\FlzRoom\Service {
@@ -83,6 +84,33 @@ namespace {
     $notifier->prepare($notification, 'de');
     $assert(str_contains($notification->parsedSubject, 'durch eine berechtigte Stelle'), 'Löschbenachrichtigung bezeichnet den rollenübergreifenden Fremdeingriff nicht neutral.');
     $assert(!str_contains($notification->parsedSubject, 'Sekretariat'), 'Löschbenachrichtigung behauptet fälschlich einen Sekretariatseingriff.');
+
+    $foreignCases = [
+        'fremde App' => new class implements INotification {
+            public function getApp(): string { return 'settings'; }
+            public function getSubject(): string { return 'foreign_booking_intervention'; }
+            public function getSubjectParameters(): array { return []; }
+            public function setParsedSubject(string $subject): self { return $this; }
+            public function setLink(string $link): self { return $this; }
+        },
+        'unbekanntes flzroom-Subject' => new class implements INotification {
+            public function getApp(): string { return 'flzroom'; }
+            public function getSubject(): string { return 'unbekanntes_thema'; }
+            public function getSubjectParameters(): array { return []; }
+            public function setParsedSubject(string $subject): self { return $this; }
+            public function setLink(string $link): self { return $this; }
+        },
+    ];
+    foreach ($foreignCases as $label => $foreign) {
+        try {
+            $notifier->prepare($foreign, 'de');
+            throw new RuntimeException('prepare() akzeptiert ' . $label . ' ohne UnknownNotificationException.');
+        } catch (\OCP\Notification\UnknownNotificationException $e) {
+            // korrekt abgelehnt: NC 35 ruft prepare() fuer alle registrierten Notifier auf
+        } catch (\InvalidArgumentException $e) {
+            throw new RuntimeException('prepare() lehnt ' . $label . ' per deprecated InvalidArgumentException ab; NC 35 verlangt UnknownNotificationException.');
+        }
+    }
 
     echo "Intervention notifier tests passed\n";
 }
