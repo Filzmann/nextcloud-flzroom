@@ -79,7 +79,7 @@ Exit-Codes:
 
 **Vorfall (dokumentiert, behoben):** `occ app:remove flzrooms` löschte das
 gemountete Host-Verzeichnis `flzroom/` mitsamt `.git`. Wiederherstellung durch
-Clone von `github.com/Filzmann/nextcloud-flzroom` (Remote-HEAD identisch
+Clone von `github.com/Filzmann/nextcloud-flzrooms` (Remote-HEAD identisch
 `23d0450`), Branch `feat/rc-gate-flzrooms` neu angelegt, `php tests/run.php`
 Exit 0. Danach `ddev restart` und frisches `app:enable`. Lektion: auf
 Dev-Instanzen mit Bind-Mount `app:remove` nicht erneut verwenden; Fresh

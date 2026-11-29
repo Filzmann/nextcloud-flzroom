@@ -87,7 +87,7 @@ produktübergreifender Werbung.
 - Parent `scripts/read-flz-product-catalog.php` und `scripts/verify-flz-full-suite-delivery.sh` sowie `flz-full-suite` (README, docs/ARCHITECTURE.md, INSTALLATION.md, OPERATIONS.md, HARDCODING-INVENTORY.json): App-ID-/Pfad-Bezüge.
 - `nextcloud-dev`: DDEV-Mount `custom_apps/flzroom` (`.ddev/docker-compose.flzroom.yaml`, mount-files) auf `flzrooms` — eigene Freigabe.
 - `flz_data_protection`: öffentlicher Vertrags-Identifier `flzrooms.secretariat_foreign_booking_intervention` (Risk-Scope, `ScopeAuthorizationQueryEvent`; Alt-ID `flzroom.secretariat_foreign_booking_intervention`) — umbenötigt eigene Vertragsfreigabe; ESCALATION_REQUIRED gemeldet.
-- Git-Remote/Repo `nextcloud-flzroom` → `nextcloud-flzrooms`: eigener Schritt (ROOM-STORE-02), nicht umgesetzt.
+- Git-Remote/Repo `nextcloud-flzrooms`: Umbenennung abgeschlossen (ROOM-STORE-02).
 
 ## Offene Datenschutz- und Runtime-Nachweise
 

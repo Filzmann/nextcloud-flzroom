@@ -35,7 +35,7 @@ Kernvorgaben daraus:
 | l10n-Domain | `flzrooms` | `flzrooms` |
 | AppConfig-/Config-Keys | `flzrooms_*` | `flzrooms_*` |
 | occ-Kommandos | `flzrooms:*` | `flzrooms:*` |
-| Repositorium/Archiv | `nextcloud-flzroom` | `nextcloud-flzrooms` (Umbenennung als eigener Schritt) |
+| Repositorium/Archiv | `nextcloud-flzrooms` | `nextcloud-flzrooms` (Umbenennung als eigener Schritt) |
 
 Inventar: 87 produktive Dateien (ohne tests) tragen heute `flzrooms`/`FlzRooms`/
 `Flzroom`-Bezüge; CSS/JS zusätzlich `flz-room`-Präfixe. Erhaltungsbedarf:
@@ -55,7 +55,7 @@ Providerlabel `flzrooms:RoomAccessService`, privacy-`processing_id`s mit
 Präfix `flzrooms.`. **Ausnahmen (bewusst nicht umbenannt):**
 DB-Tabellen `flz_room_*` (interne Identifier, keine Produktidentität),
 CSS-/DOM-Präfix `flz-room-*`,
-Repo-/Archivname `nextcloud-flzroom` (eigener Schritt), Verzeichnisname,
+Repo-/Archivname `nextcloud-flzrooms` (eigener Schritt), Verzeichnisname,
 DDEV-Mount.
 Consumer-Folgeaufgaben siehe ROADMAP.md.
 
