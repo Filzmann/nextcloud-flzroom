@@ -130,6 +130,13 @@
   "Zum Raumformular springen": "Jump to the room form",
   "Zweck ist erforderlich.": "Purpose is required.",
   "wurde": "was",
-  "wurde an Position": "was moved to position"
+  "wurde an Position": "was moved to position",
+  "Filzmann Software": "Filzmann Software",
+  "Filzmann Software eine Position zurück verschieben": "Move Filzmann Software one position up",
+  "Filzmann Software eine Position weiter verschieben": "Move Filzmann Software one position down",
+  "Filzmann Software ein- oder ausklappen": "Collapse or expand Filzmann Software",
+  "Filzmann Software per Drag-and-drop verschieben": "Move Filzmann Software by drag and drop",
+  "Mehr erfahren": "Learn more",
+  "Offene Nextcloud-Apps, Dienstleistungen und Unterstützung über unsere Website.": "Open Nextcloud apps, services and support via our website."
 }
 }

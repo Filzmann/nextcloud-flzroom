@@ -48,5 +48,12 @@
                 <button id="flz-room-demo-install" type="button" class="primary" disabled><?php p($l->t('Raum-Demo-Pack installieren')); ?></button>
             </div>
         </section>
+        <section class="orgs-panel orgs-dashboard-widget" data-dashboard-widget data-widget-id="vendor" aria-labelledby="flz-room-vendor-info-heading">
+            <header class="orgs-dashboard-header"><h3 id="flz-room-vendor-info-heading" data-dashboard-title><?php p($l->t('Filzmann Software')); ?></h3><div class="orgs-dashboard-actions"><button type="button" data-dashboard-move="-1" aria-label="<?php p($l->t('Filzmann Software eine Position zurück verschieben')); ?>">↑</button><button type="button" data-dashboard-handle draggable="true" aria-label="<?php p($l->t('Filzmann Software per Drag-and-drop verschieben')); ?>">⠿</button><button type="button" data-dashboard-move="1" aria-label="<?php p($l->t('Filzmann Software eine Position weiter verschieben')); ?>">↓</button><button type="button" data-dashboard-toggle aria-expanded="false" aria-controls="flz-room-vendor-info-content" aria-label="<?php p($l->t('Filzmann Software ein- oder ausklappen')); ?>"><span aria-hidden="true">▸</span></button></div></header>
+            <div id="flz-room-vendor-info-content" data-dashboard-content hidden>
+                <p><?php p($l->t('Offene Nextcloud-Apps, Dienstleistungen und Unterstützung über unsere Website.')); ?></p>
+                <p><a href="https://simonbeyer.de/filzmann/" target="_blank" rel="noopener"><?php p($l->t('Mehr erfahren')); ?></a></p>
+            </div>
+        </section>
     </div>
 </section>
