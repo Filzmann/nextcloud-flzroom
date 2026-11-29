@@ -58,3 +58,13 @@ CSS-/DOM-Präfix `flz-room-*`,
 Repo-/Archivname `nextcloud-flzroom` (eigener Schritt), Verzeichnisname,
 DDEV-Mount.
 Consumer-Folgeaufgaben siehe ROADMAP.md.
+
+## DDEV-Verifikation des Mount-/App-ID-Wechsels (29.11.2026)
+
+Nach `ddev restart` mit umgestelltem Mount (`docker inspect`: Host `…/flzroom`
+→ Container `/var/www/html/html/custom_apps/flzrooms`):
+
+- `occ app:list` zeigt `flzrooms: 0.13.1-rc.1` (disabled); alte ID `flzroom` nicht mehr gelistet.
+- `occ app:enable flzrooms` frisch erfolgreich (Migrationen liefen fehlerfrei), `occ status`: NC 35.0.3, `needsDbUpgrade: false`.
+- App-Route `https://nextcloud-dev.ddev.site/apps/flzrooms/` → HTTP 401 (Route registriert, Auth greift).
+- Statische Assets über HTTPS mit korrektem Content-Type: `/custom_apps/flzrooms/css/style.css` → 200 `text/css`; `/custom_apps/flzrooms/js/main.js` und `js/admin.js` → 200 `text/javascript`.
