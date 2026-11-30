@@ -97,3 +97,12 @@ curl -s https://apps.nextcloud.com/api/v1/apps.json | jq '.[] | select(.id == "f
 # Store-Seite prüfen
 curl -I https://apps.nextcloud.com/apps/flzrooms
 ```
+
+## 7. Stabile Version 0.13.1 (2026-11-30)
+- Version in appinfo/info.xml auf 0.13.1 erhöht (Nachfolger der rc-Version), CHANGELOG ergänzt, PR gemerged (Commit 7a59b41e5c28f82d1a75692cfe49f33433d7a17c).
+- Signiertes Stable-Paket: GitHub-Release v0.13.1 in Filzmann/nextcloud-flzrooms:
+  https://github.com/Filzmann/nextcloud-flzrooms/releases/download/v0.13.1/flzrooms-store-flzrooms-stable-1-signed.tar.gz (HTTP 200 verifiziert)
+- SHA-256: 7e49f343a8de595db96901a47d209ecc95d355a4810b63589f66d536e77dc33e
+- Release-Signatur (base64 sha512): /tmp/sig-flzrooms-stable.txt
+- Signierung korrekt über das entpackte App-Verzeichnis (unpräfixierte Hash-Keys); `occ integrity:check-app flzrooms --path=<entpackt>` Exit 0.
+- Store-Formular: neues Release 0.13.1, NC 33–35, URL + Signatur wie oben. Stable (kein „-" im Versionsstring) → auf Stable-Channel-Instanzen sichtbar.
