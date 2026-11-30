@@ -37,16 +37,19 @@ final class SecretariatForeignBookingInterventionGuard {
                 return null;
             }
 
+            $scope = ScopeAuthorizationQueryEvent::FLZROOM_SECRETARIAT_FOREIGN_BOOKING_INTERVENTION;
+            $contractVersion = ScopeAuthorizationQueryEvent::CONTRACT_VERSION;
+
             $event = new ScopeAuthorizationQueryEvent(
                 Application::APP_ID,
-                ScopeAuthorizationQueryEvent::FLZROOM_SECRETARIAT_FOREIGN_BOOKING_INTERVENTION,
-                ScopeAuthorizationQueryEvent::CONTRACT_VERSION,
+                $scope,
+                $contractVersion,
             );
             $this->events->dispatchTyped($event);
             return $event->isAuthorized() ? $uid : null;
         } catch (Throwable $error) {
             $this->logger->warning('Risikoscope für einen Sekretariatseingriff konnte nicht geprüft werden.', [
-                'scope' => ScopeAuthorizationQueryEvent::FLZROOM_SECRETARIAT_FOREIGN_BOOKING_INTERVENTION,
+                'scope' => 'flzroom-secretariat-foreign-booking-intervention',
                 'exception' => $error,
             ]);
             return null;

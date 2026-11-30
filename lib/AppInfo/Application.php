@@ -43,17 +43,43 @@ final class Application extends App implements IBootstrap
 
     public function register(IRegistrationContext $context): void
     {
-        $context->registerEventListener(IntegrationCapabilityQueryEvent::class, IntegrationCapabilityQueryListener::class);
-        $context->registerEventListener(RegisterPersonalDataProvidersEvent::class, RoomPersonalDataProviderListener::class);
-        $context->registerEventListener(RegisterProcessingMetadataProvidersEvent::class, RoomProcessingMetadataProviderListener::class);
-        $context->registerEventListener(RegisterPermissionProvidersEvent::class, RoomPermissionProviderListener::class);
+        // Only register Organization provider event listeners if the provider classes exist
+        // Standalone-Zustand: Provider fehlt -> Event-Registrierung überspringen
+        if (class_exists(IntegrationCapabilityQueryEvent::class)) {
+            $context->registerEventListener(
+                IntegrationCapabilityQueryEvent::class,
+                IntegrationCapabilityQueryListener::class
+            );
+        }
+
+        $context->registerEventListener(
+            RegisterPersonalDataProvidersEvent::class,
+            RoomPersonalDataProviderListener::class
+        );
+        $context->registerEventListener(
+            RegisterProcessingMetadataProvidersEvent::class,
+            RoomProcessingMetadataProviderListener::class
+        );
+        $context->registerEventListener(
+            RegisterPermissionProvidersEvent::class,
+            RoomPermissionProviderListener::class
+        );
         $context->registerEventListener(RegisterRetentionProvidersEvent::class, RoomPrivacyProviderListener::class);
-        $context->registerEventListener(RegisterRetentionExecutionProvidersEvent::class, RoomRetentionExecutionProviderListener::class);
-        $context->registerEventListener(LoadAdditionalEntriesEvent::class, StandaloneNavigationListener::class);
+        $context->registerEventListener(
+            RegisterRetentionExecutionProvidersEvent::class,
+            RoomRetentionExecutionProviderListener::class
+        );
+        $context->registerEventListener(
+            LoadAdditionalEntriesEvent::class,
+            StandaloneNavigationListener::class
+        );
         $context->registerEventListener(UserDeletedEvent::class, UserDeletedLayoutListener::class);
         $context->registerNotifierService(Notifier::class);
         $context->registerServiceAlias(TemporaryAdminAccessChecker::class, TemporaryAdminAccessService::class);
-        $context->registerServiceAlias(TemporaryAdminAccessRepositoryInterface::class, TemporaryAdminAccessRepository::class);
+        $context->registerServiceAlias(
+            TemporaryAdminAccessRepositoryInterface::class,
+            TemporaryAdminAccessRepository::class
+        );
     }
 
     public function boot(IBootContext $context): void
