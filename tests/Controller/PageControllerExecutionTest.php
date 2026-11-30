@@ -58,28 +58,28 @@ namespace {
     $gatedController=new PageController(new class implements OCP\IRequest{},$adminAccess,new RoomRetentionPolicyService(),$access,$permissions);
 
     // Positiv: flz_data_protection available=true + dpo_configured=true, Grant fehlt -> Overlay anzeigen
-    \OCP\Server::setService(\OCP\Capabilities\ICapabilitiesManager::class,new class implements \OCP\Capabilities\ICapabilitiesManager {
+    \OCP\Server::setService('\\OC\\CapabilitiesManager',new class implements \OCP\Capabilities\ICapabilitiesManager {
         public function getCapabilities(): array { return ['flz_data_protection'=>['available'=>true,'dpo_configured'=>true]]; }
     });
     $gatedPage=$gatedController->index();
     if(!$gatedPage instanceof OCP\AppFramework\Http\TemplateResponse||($gatedPage->params['showMissingAdminGrant']??false)!==true)throw new RuntimeException('Positiv: Overlay muss bei bestätigter Datenschutz-Capability und fehlendem Grant angezeigt werden.');
 
     // Negativ 1: dpo_configured=false, Grant fehlt -> kein Overlay
-    \OCP\Server::setService(\OCP\Capabilities\ICapabilitiesManager::class,new class implements \OCP\Capabilities\ICapabilitiesManager {
+    \OCP\Server::setService('\\OC\\CapabilitiesManager',new class implements \OCP\Capabilities\ICapabilitiesManager {
         public function getCapabilities(): array { return ['flz_data_protection'=>['available'=>true,'dpo_configured'=>false]]; }
     });
     $ungatedPage=$gatedController->index();
     if(!$ungatedPage instanceof OCP\AppFramework\Http\TemplateResponse||($ungatedPage->params['showMissingAdminGrant']??true)!==false)throw new RuntimeException('Negativ: Ohne bestätigte Datenschutzrolle darf das Overlay trotz fehlendem Grant nicht erscheinen.');
 
     // Negativ 2: Capability fehlt vollständig, Grant fehlt -> kein Overlay
-    \OCP\Server::setService(\OCP\Capabilities\ICapabilitiesManager::class,new class implements \OCP\Capabilities\ICapabilitiesManager {
+    \OCP\Server::setService('\\OC\\CapabilitiesManager',new class implements \OCP\Capabilities\ICapabilitiesManager {
         public function getCapabilities(): array { return []; }
     });
     $noCapPage=$gatedController->index();
     if(!$noCapPage instanceof OCP\AppFramework\Http\TemplateResponse||($noCapPage->params['showMissingAdminGrant']??true)!==false)throw new RuntimeException('Negativ: Fehlende flz_data_protection-Capability darf das Overlay trotz fehlendem Grant nicht erscheinen.');
 
     // Negativ 3: Capability-Zugriff schlägt fehl (kein Service), Grant fehlt -> kein Overlay
-    \OCP\Server::setService(\OCP\Capabilities\ICapabilitiesManager::class,null);
+    \OCP\Server::setService('\\OC\\CapabilitiesManager',null);
     $throwPage=$gatedController->index();
     if(!$throwPage instanceof OCP\AppFramework\Http\TemplateResponse||($throwPage->params['showMissingAdminGrant']??true)!==false)throw new RuntimeException('Negativ: Fehler beim Capability-Zugriff darf das Overlay trotz fehlendem Grant nicht erscheinen.');
 
