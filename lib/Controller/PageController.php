@@ -30,7 +30,15 @@ final class PageController extends Controller {
     public function index(): TemplateResponse|JSONResponse {
         $canViewRoomPlan = $this->access->canView();
         $canManageAdminAccess = $this->adminAccess->canManageGrants();
-        $showMissingAdminGrant = $this->adminAccess->currentAdminNeedsGrant();
+        // Das Warn-Overlay darf nur gerendert werden, wenn die Privacy-App
+        // flz_data_protection mit bestätigter Datenschutzrolle verfügbar ist.
+        $dpActive = false;
+        try {
+            $caps = \OCP\Server::get(\OCP\Capabilities\ICapabilitiesManager::class)->getCapabilities();
+            $dp = $caps['flz_data_protection'] ?? null;
+            $dpActive = is_array($dp) && ($dp['available'] ?? false) === true && ($dp['dpo_configured'] ?? false) === true;
+        } catch (\Throwable $e) { $dpActive = false; }
+        $showMissingAdminGrant = $dpActive && $this->adminAccess->currentAdminNeedsGrant();
         $canConfigureRetention = $this->retentionPolicy->canConfigure();
         $canConfigurePermissions = $this->permissions->canConfigure();
         $canManageRooms = $this->access->canManageRooms();
