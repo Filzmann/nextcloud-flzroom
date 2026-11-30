@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.13.1 (2026-11-30)
+
+- Stabile Version für den offiziellen Nextcloud App Store (Nachfolger von 0.13.1-rc.1).
+- Store-Paket signiert (Zertifikat nextcloud/app-certificate-requests, appinfo/signature.json mit unpräfixierten Hash-Pfaden), reproduzierbarer Build.
+
 ## 0.13.0 (2026-11-28)
 
 - Release für den offiziellen Nextcloud App Store: stabile Version 0.13.0
