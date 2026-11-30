@@ -6,15 +6,23 @@ Stand: 30. November 2026
 - Zertifikats-PR nextcloud/app-certificate-requests #1507 MERGED am 2026-11-30, Checks grün (validate-csr-cn, validate-folders, DCO).
 - Zertifikat `~/.nextcloud/certificates/flzrooms.crt`, CN=flzrooms, gültig bis 2037-03-07, chmod 600. Signing-Key für flzrooms ist `~/.nextcloud/certificates/flzroom.key` (Legacy-Name, Modulus-Match verifiziert). Niemals Keys in Repo/Doku.
 
-## 2. Signiertes Store-Paket
-- Paket: `/tmp/storesign/dist/flzrooms-store-flzrooms-store-1-signed.tar.gz` (Repo-Stand Commit 86732bb, Version 0.13.1-rc.1 aus `appinfo/info.xml`)
-- SHA-256: `f05ac921881a084189b8472f1d4c35683b3c6d3ee1009c42794db86a4f5787be`
-- Signierung: reproduzierbarer Build (`scripts/build-app-store-candidate.sh` + `create-reproducible-tar-gz.sh`, `SOURCE_DATE_EPOCH`=Commit-Zeit), dann in DDEV (nextcloud-dev) `ddev exec -d /var/www/html/html php occ integrity:sign-app --path=... --privateKey=... --certificate=...` (NC 35 hat kein `appstore:sign`), `signature.json` zurück ins Paket, repack. Keine Schlüssel im Repo/Workflow.
+## 2. Signiertes Store-Paket (aktuell: store-2 — siehe Abschnitt 3a)
+- **Aktuelles Paket:** `/tmp/storesign/dist/flzrooms-store-flzrooms-store-2-signed.tar.gz` (Repo-Stand Commit 86732bb, Version 0.13.1-rc.1 aus `appinfo/info.xml`)
+- **SHA-256 (store-2):** `d1e74d43f61bbee52f226e43d8093faf361eb7cfe6adc7fad846dcc55aaa3f93`
+- **Verworfen (store-1):** `/tmp/storesign/dist/flzrooms-store-flzrooms-store-1-signed.tar.gz`, SHA-256 `f05ac921881a084189b8472f1d4c35683b3c6d3ee1009c42794db86a4f5787be` — defekte `appinfo/signature.json`, siehe Abschnitt 3a.
+- Signierung: reproduzierbarer Build (`scripts/build-app-store-candidate.sh` + `create-reproducible-tar-gz.sh`, `SOURCE_DATE_EPOCH`=Commit-Zeit 1795987211), dann in DDEV (nextcloud-dev) `ddev exec -d /var/www/html/html php occ integrity:sign-app --path=<entpacktes App-Verzeichnis> --privateKey=... --certificate=...` — **wichtig: das entpackte App-Verzeichnis signieren, nicht das tar.gz** (sonst landen die Hash-Pfade mit `flzrooms/`-Präfix in der signature.json, siehe 3a). NC 35 hat kein `appstore:sign`. `signature.json` liegt im Verzeichnis, danach repack. Keine Schlüssel im Repo/Workflow.
 
 ## 3. GitHub-Release (Download-Quelle für den Store)
-- Release-Tag `store-1` in Filzmann/nextcloud-flzrooms: https://github.com/Filzmann/nextcloud-flzrooms/releases/download/store-1/flzrooms-store-flzrooms-store-1-signed.tar.gz
+- **Aktueller Release-Tag `store-2`** in Filzmann/nextcloud-flzrooms: https://github.com/Filzmann/nextcloud-flzrooms/releases/download/store-2/flzrooms-store-flzrooms-store-2-signed.tar.gz
 - Download-URL per curl verifiziert: HTTP 200 am 2026-11-30.
-- Release-Signatur (base64 sha512, `openssl dgst -sha512 -sign <key> <tar.gz> | openssl base64 -A`): lag in `/tmp/sig-flzrooms.txt`, öffentlich einsehbar im Store-API-Feld `releases[].signature`.
+- Release-Signatur store-2 (base64 sha512, `openssl dgst -sha512 -sign ~/.nextcloud/certificates/flzroom.key <tar.gz> | openssl base64 -A`): `/tmp/sig-flzrooms-store-2.txt` (Wert beim Store-Release hinterlegt; öffentlich einsehbar im Store-API-Feld `releases[].signature`).
+- Älterer Tag `store-1` (defektes Paket, nicht mehr referenziert): https://github.com/Filzmann/nextcloud-flzrooms/releases/download/store-1/flzrooms-store-flzrooms-store-1-signed.tar.gz
+
+### 3a. Korrektur am 2026-11-30: signature.json-Pfadpräfix (store-1 → store-2)
+- **Befund:** Beim Store-Install-Test in DDEV (`occ app:install flzrooms --allow-unstable` nach Umbiegen der apps_paths auf einen Test-Pfad) schlug `occ integrity:check-app flzrooms` mit FILE_MISSING für alle 131 Dateien fehl. Ursache: `occ integrity:sign-app --path=<tar.gz>` signierte die tar-internen Pfade **mit** `flzrooms/`-Präfix; nach dem Entpacken stimmen die Hash-Keys nicht mehr zu den relativen Pfaden.
+- **Fix:** App-Verzeichnis entpacken, `appinfo/signature.json` entfernen, `occ integrity:sign-app --path=<verzeichnis>` ausführen (Hash-Keys ohne Präfix, 131 Dateien), reproduzierbar repacken (store-2). Verifiziert: `occ integrity:check-app flzrooms` Exit 0 nach frischem Entpacken.
+- flzcalendar und flzurlaub waren nicht betroffen (deren signature.json-Keys sind unpräfixiert; `integrity:check-app` Exit 0 nach Store-Install).
+- **Store-seitig nachzuziehen:** Release im Developer-Dashboard auf die store-2-URL + neue Release-Signatur aktualisieren.
 
 ## 4. Store-Registrierung und -Freigabe
 - App registriert über https://apps.nextcloud.com/developer/apps/new (App-ID `flzrooms`, Zertifikat + ID-Signatur `echo -n "flzrooms" | openssl dgst -sha512 -sign <key> | openssl base64 -A`).
