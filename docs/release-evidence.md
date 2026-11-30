@@ -144,5 +144,5 @@ Dieser datensparsame Nachweisindex leitet sich aus den **bestehenden Tests, Harn
 
 - **Store-Kandidat-Bau:** `bash scripts/build-app-store-candidate.sh --app flzrooms --label <label>`
   (erzeugt `dist/flzrooms-store-<label>.tar.gz` + SHA-256 + Evidence)
-- **Signierung:** Erst nach separater Freigabe (ROOM-STORE-08)
-- **Veröffentlichung:** Erst nach separater Freigabe (ROOM-STORE-08)
+- **Signierung:** Dokumentiert in `docs/store-delivery-evidence.md` (ROOM-STORE-08)
+- **Veröffentlichung:** Dokumentiert in `docs/store-delivery-evidence.md` (ROOM-STORE-08)
