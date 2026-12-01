@@ -18,6 +18,10 @@ Monatliche, zeitlich ausgerichtete Raumbelegung mit kollisionsfreien Buchungen, 
 
 Filzmann Rooms funktioniert einzeln und ohne weitere Filzmann-Apps;
 Buchungen bleiben ohne Kalender oder Assistenzplanung manuell nutzbar.
+Die Installation direkt aus dem Nextcloud App Store ist ohne Begleit-Apps
+vollständig funktionsfähig; fehlende oder zu alte optionale Provider
+(z. B. `flz_organization`) erzeugen keine Fehler, sondern fail-closed
+Standalone-Verhalten.
 
 Für den offiziellen Nextcloud App Store wird ein Store-Kandidat ohne
 Entwicklungsdateien und ohne weitere App-Wurzel gebaut:
