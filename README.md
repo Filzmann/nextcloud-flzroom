@@ -151,6 +151,7 @@ Installations-, Betriebs- und Abnahmeunterlagen stehen im öffentlichen [Filzman
 - [Architektur](docs/architecture.md)
 - [Lokalisierungsinventar](docs/l10n-inventory.md)
 - [Manuelle Abnahme](docs/manual-acceptance.md)
+- [Handbuch](docs/manual/HANDBUCH.md)
 - [Store-Readiness und Umbenennungsmatrix](docs/store-readiness.md)
 - [Standalone-Manifest](docs/standalone-manifest.md)
 - [Release Evidence – Qualitätsnachweise](docs/release-evidence.md)
