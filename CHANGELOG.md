@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Standalone-Navigation: Registriert den eigenen Hauptnavigationseintrag zusätzlich, wenn
+  die OrgSuite-Capability `menu_apps['flz']` meldet und `flzrooms` darin fehlt (Fallback gegen
+  stilles Verschwinden aus dem Suite-Menü, z. B. nach App-ID-Umbenennungen). Vertrag:
+  `orgsuite/docs/architecture.md`. Tests: `tests/StandaloneNavigationListenerTest.php` (Faelle a-g).
+
 ## 0.13.2 (2026-12-01)
 
 - Provider-Missing-Guards: Fehlende oder zu alte optionale Provider-Apps
