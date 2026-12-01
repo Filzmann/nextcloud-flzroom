@@ -106,3 +106,14 @@ curl -I https://apps.nextcloud.com/apps/flzrooms
 - Release-Signatur (base64 sha512): /tmp/sig-flzrooms-stable.txt
 - Signierung korrekt über das entpackte App-Verzeichnis (unpräfixierte Hash-Keys); `occ integrity:check-app flzrooms --path=<entpackt>` Exit 0.
 - Store-Formular: neues Release 0.13.1, NC 33–35, URL + Signatur wie oben. Stable (kein „-" im Versionsstring) → auf Stable-Channel-Instanzen sichtbar.
+
+## 8. Patch-Release 0.13.2 (2026-12-01) — Provider-Missing-Guards
+- Version in appinfo/info.xml auf 0.13.2 erhöht, CHANGELOG ergänzt, PR #39 gemerged.
+- Guards: fehlende/alte optionale Provider-Apps (`flz_organization`, `flz_data_protection`, `flz_permission_matrix`, `orgsuite`) erzeugen kein HTTP 500 mehr, sondern fail-closed Standalone-Verhalten (PR #37). Store-Install allein fehlerfrei (DDEV-Nachweis: alle Seiten/APIs HTTP 200 ohne Provider-Apps).
+- Signiertes Patch-Paket: GitHub-Release v0.13.2 in Filzmann/nextcloud-flzrooms:
+  https://github.com/Filzmann/nextcloud-flzrooms/releases/download/v0.13.2/flzrooms-store-flzrooms-stable-2-signed.tar.gz (HTTP 200 verifiziert)
+- SHA-256: 6e92f42949c751ab50f88377ad7969dd0068f9a84e3ba07fc538b6c93688a7b7
+- Release-Signatur (base64 sha512, gegen flzrooms.crt verifiziert): /tmp/storesign2/dist/flzrooms-store-flzrooms-stable-2-signed.tar.gz.sig
+- signature.json: 132 Hash-Keys, 0 mit `flzrooms/`-Präfix (integrity:sign-app auf entpacktem Verzeichnis).
+- Store-Upload via API (JSON, POST /api/v1/apps/releases): HTTP 200 am 2026-12-01; Store-Seite apps/flzrooms listet 0.13.1 + 0.13.2 mit der v0.13.2-Download-URL. apps.json-CDN puffert (max-age 14400s) — teamcloud-seitig Fetcher-Cache löschen.
+- Production-Regel: ab Store-Release gilt die App als Production ohne breaking changes (ADR 0005 im Parent).
