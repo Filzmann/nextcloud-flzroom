@@ -18,7 +18,7 @@ namespace {
     if ($provider->descriptor()->appId() !== 'flzrooms' || $catalog->appId() !== 'flzrooms') {
         throw new RuntimeException('Processing-Metadata-Provider und Katalog verwenden nicht die kanonische App-ID.');
     }
-    if ($catalog->processingIds() !== ['flzrooms.room_booking_management', 'flzrooms.secretariat_foreign_booking_intervention', 'flzrooms.temporary_admin_full_access', 'flzrooms.personal_admin_layout']) {
+    if ($catalog->processingIds() !== ['room_booking_management', 'secretariat_foreign_booking_intervention', 'temporary_admin_full_access', 'personal_admin_layout']) {
         throw new RuntimeException('Der app-lokale Processing-Katalog ist unvollständig.');
     }
     if (array_key_exists('personal_runtime_data', $catalog->toArray())) {

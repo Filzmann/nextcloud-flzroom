@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- Processing-IDs im Katalog `resources/privacy-processing.json` schema-konform
+  ohne App-Präfix/Punkt (`room_booking_management`,
+  `secretariat_foreign_booking_intervention`, `temporary_admin_full_access`,
+  `personal_admin_layout`); das Rebrand hatte `flzrooms.*` eingeführt, was das
+  kanonische Muster `^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$` (docs/contracts/
+  privacy-processing-metadata.schema.json) verletzt und den zentralen
+  Provider-Vertragstest im Parent brach. Die Risk-Scope-ID in flz_data_protection
+  bleibt `flzrooms.secretariat_foreign_booking_intervention` (Scope-Verträge
+  erlauben Punkte; `app_id.processing_id`-Konvention bleibt gewahrt).
 - Handbuch-Screenshots gegen echte App-Ansichten ausgetauscht: Monatsübersicht
   Dezember 2026 mit Beispielbuchungen, Dialog `Raumbuchung bearbeiten` und
   Einstellungstab `Räume verwalten` (Raumliste, Berechtigungsmatrix,
