@@ -68,3 +68,15 @@ Nach `ddev restart` mit umgestelltem Mount (`docker inspect`: Host `…/flzroom`
 - `occ app:enable flzrooms` frisch erfolgreich (Migrationen liefen fehlerfrei), `occ status`: NC 35.0.3, `needsDbUpgrade: false`.
 - App-Route `https://nextcloud-dev.ddev.site/apps/flzrooms/` → HTTP 401 (Route registriert, Auth greift).
 - Statische Assets über HTTPS mit korrektem Content-Type: `/custom_apps/flzrooms/css/style.css` → 200 `text/css`; `/custom_apps/flzrooms/js/main.js` und `js/admin.js` → 200 `text/javascript`.
+
+## Store-Kandidat rc-gate-2026-12-03 (03.12.2026)
+
+`scripts/build-app-store-candidate.sh --app flzrooms --label rc-gate-2026-12-03`
+aus sauberem Commit 59951c5: alle Maschinenprüfungen OK (Archivwurzel
+`flzrooms/` = App-ID, keine Entwicklungsdateien, AGPL-Lizenz, l10n-Kataloge,
+kein LocalBase-Bezug, Handbuch-Vertrag vollständig, PHP-Lint, Handbuch-PDF
+im Paket, Bilder seitenhoch skaliert). Artefakt + Evidence:
+`dist/flzrooms-store-rc-gate-2026-12-03.tar.gz(.evidence.json)`.
+Das Builder-Skript löst `--app` inzwischen über `config/workspace-repositories.tsv`
+auf (App-ID `flzrooms` ↔ Repo-Pfad `flzroom`). Processing-IDs sind wieder
+schema-konform ohne Punkt-Präfix (siehe CHANGELOG Unreleased).
