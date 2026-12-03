@@ -4,19 +4,39 @@ Monatliche Raumbelegung und kollisionsfreie Raumbuchungen.
 
 ## Für Anwenderinnen und Anwender
 
-Sie öffnen die App über das App-Menü oben in Nextcloud. Verwaltet Räume und eigene sowie administrative Buchungen in einer kompakten Monatsmatrix. Bietet serverseitige Berechtigungen, Least Privilege und Privacy/Security by Design. Vollständig eigenständig lauffähig ohne weitere Filzmann-Apps. Offene App von Filzmann Software – mehr unter https://simonbeyer.de/filzmann/
+Sie öffnen die App über das App-Menü oben in Nextcloud. Der Raumkalender
+zeigt alle aktiven Räume und Buchungen des gewählten Monats in einer Matrix:
+Tage stehen in den Zeilen, Räume in den Spalten. Über den Monatswähler
+wechseln Sie den Monat.
 
-![Hauptansicht mit synthetischen Demo-Daten](screenshots/hauptansicht.png)
+![Monatsübersicht mit synthetischen Demo-Daten](screenshots/hauptansicht.png)
 
-Die wichtigsten Bedienschritte im Überblick:
+Über das Plus in einer freien Zelle legen Sie eine Buchung an. Über den
+Stift an einer eigenen Buchung bearbeiten Sie diese wieder.
 
-![Bedienung mit synthetischen Demo-Daten](screenshots/bedienung.png)
+![Buchungsdialog mit synthetischen Demo-Daten](screenshots/bedienung.png)
+
+Im Dialog wählen Sie Raum und Datum und tragen Beginn und Ende in
+5-Minuten-Schritten ein. Zweck und Titel beschreiben nur die notwendigen
+Sachangaben – die Oberfläche weist sichtbar darauf hin, keine Namen,
+Gesundheits-, Fall- oder andere unnötige Drittpersonenangaben einzutragen.
+Buchungen desselben Raums dürfen sich nicht überschneiden; angrenzende
+Buchungen sind erlaubt.
 
 ## Für Administratorinnen und Administratoren
 
-Die App wird in der App-Verwaltung von Nextcloud aktiviert und im eigenen
-Admin-Bereich der App eingerichtet und konfiguriert.
+Die App wird in der App-Verwaltung von Nextcloud aktiviert. Raumstammdaten,
+Berechtigungen und Aufbewahrungsfristen richten Sie im Tab `Einstellungen`
+der App ein (native Nextcloud-Administration oder die zugewiesene
+Organigrammrolle).
 
-![Admin-Bereich mit synthetischen Demo-Daten](screenshots/admin.png)
+![Räume verwalten mit synthetischen Demo-Daten](screenshots/admin.png)
+
+Beim Löschen eines Raums werden auch alle zugehörigen Buchungen gelöscht.
+Die Berechtigungsmatrix zeigt Berechtigungen als Zeilen und
+Organigrammrollen als Spalten; Änderungen werden erst mit
+`Berechtigungen speichern` wirksam. Die Aufbewahrungsprüfung legt die
+Kalenderfrist, die Adminfreigabehistorie, das Eingriffsaudit und dauerhaft
+fehlgeschlagene Benachrichtigungen fest.
 
 Alle Screenshots in diesem Handbuch zeigen ausschließlich synthetische Demo-Daten.

@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Handbuch-Screenshots gegen echte App-Ansichten ausgetauscht: Monatsübersicht
+  Dezember 2026 mit Beispielbuchungen, Dialog `Raumbuchung bearbeiten` und
+  Einstellungstab `Räume verwalten` (Raumliste, Berechtigungsmatrix,
+  Aufbewahrungsprüfung). Alle Bilder wurden in der lokalen DDEV-Umgebung mit
+  dem synthetischen Demo-Pack aufgenommen (`docs/manual/screenshots/`, Manifest
+  in `screenshots.tsv`); das Handbuch referenziert jeden Eintrag.
 - Standalone-Navigation: Registriert den eigenen Hauptnavigationseintrag zusätzlich, wenn
   die OrgSuite-Capability `menu_apps['flz']` meldet und `flzrooms` darin fehlt (Fallback gegen
   stilles Verschwinden aus dem Suite-Menü, z. B. nach App-ID-Umbenennungen). Vertrag:
