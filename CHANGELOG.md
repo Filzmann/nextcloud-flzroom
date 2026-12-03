@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.13.3 (2026-12-03)
+
 - Processing-IDs im Katalog `resources/privacy-processing.json` schema-konform
   ohne App-Präfix/Punkt (`room_booking_management`,
   `secretariat_foreign_booking_intervention`, `temporary_admin_full_access`,
