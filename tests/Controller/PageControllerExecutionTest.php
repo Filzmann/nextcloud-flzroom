@@ -22,7 +22,14 @@ namespace OCP {
 }
 namespace OCA\FlzRooms\AppInfo { final class Application { public const APP_ID='flzrooms'; } }
 namespace OCA\FlzRooms\Service {
-    final class TemporaryAdminAccessService { public bool $needsGrant=false; public function canManageGrants():bool{return false;} public function currentAdminNeedsGrant():bool{return $this->needsGrant;} }
+    final class TemporaryAdminAccessService implements \OCA\FlzRooms\Vendor\Filzmann\Shared\AdminAccess\TemporaryAdminAccessManager {
+        public bool $needsGrant=false;
+        public function state():array{return ['maxDurationMinutes'=>1440,'history'=>[]];}
+        public function activate(string $targetUid,int $durationMinutes):array{return [];}
+        public function revoke(string $targetUid):bool{return true;}
+        public function canManageGrants():bool{return false;}
+        public function currentAdminNeedsGrant():bool{return $this->needsGrant;}
+    }
     final class RoomRetentionPolicyService { public function canConfigure():bool{return false;} }
     final class RoomAccessService { public bool $allowed=false; public bool $manageRooms=false; public function canView():bool{return $this->allowed;} public function canManageRooms():bool{return $this->manageRooms;} }
     final class RoomPermissionPolicyService { public bool $configurator=false; public function canConfigure():bool{return $this->configurator;} }

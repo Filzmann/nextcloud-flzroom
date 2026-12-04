@@ -13,10 +13,15 @@ use OCA\FlzRooms\Privacy\RoomRetentionExecutionProviderListener;
 use OCA\FlzRooms\Privacy\RoomPersonalDataProviderListener;
 use OCA\FlzRooms\Privacy\RoomProcessingMetadataProviderListener;
 use OCA\FlzRooms\Permission\RoomPermissionProviderListener;
-use OCA\FlzRooms\Repository\TemporaryAdminAccessRepository;
-use OCA\FlzRooms\Repository\TemporaryAdminAccessRepositoryInterface;
-use OCA\FlzRooms\Service\TemporaryAdminAccessChecker;
-use OCA\FlzRooms\Service\TemporaryAdminAccessService;
+use OCA\FlzRooms\Repository\RoomAdminAccessHistoryRepository;
+use OCA\FlzRooms\Repository\RoomAdminAccessHistoryRepositoryInterface;
+use OCA\FlzRooms\Vendor\Filzmann\Shared\AdminAccess\DbTemporaryAdminAccessRepository;
+use OCA\FlzRooms\Vendor\Filzmann\Shared\AdminAccess\GroupTemporaryAdminAccessManagerPolicy;
+use OCA\FlzRooms\Vendor\Filzmann\Shared\AdminAccess\TemporaryAdminAccessChecker;
+use OCA\FlzRooms\Vendor\Filzmann\Shared\AdminAccess\TemporaryAdminAccessManager;
+use OCA\FlzRooms\Vendor\Filzmann\Shared\AdminAccess\TemporaryAdminAccessManagerPolicy;
+use OCA\FlzRooms\Vendor\Filzmann\Shared\AdminAccess\TemporaryAdminAccessRepositoryInterface;
+use OCA\FlzRooms\Vendor\Filzmann\Shared\AdminAccess\TemporaryAdminAccessService;
 use OCA\FlzDataProtection\PublicApi\V1\RegisterPersonalDataProvidersEvent;
 use OCA\FlzDataProtection\PublicApi\V1\RegisterProcessingMetadataProvidersEvent;
 use OCA\FlzDataProtection\PublicApi\V1\RegisterRetentionProvidersEvent;
@@ -27,6 +32,8 @@ use OCP\AppFramework\App;
 use OCP\AppFramework\Bootstrap\IBootContext;
 use OCP\AppFramework\Bootstrap\IBootstrap;
 use OCP\AppFramework\Bootstrap\IRegistrationContext;
+use OCP\IDBConnection;
+use OCP\IGroupManager;
 use OCP\Navigation\Events\LoadAdditionalEntriesEvent;
 use OCP\User\Events\UserDeletedEvent;
 
@@ -75,11 +82,17 @@ final class Application extends App implements IBootstrap
         );
         $context->registerEventListener(UserDeletedEvent::class, UserDeletedLayoutListener::class);
         $context->registerNotifierService(Notifier::class);
+        // App-lokaler Admin-Vollzugriff (ADR 0004) kommt aus dem Kategorie-A-Bundle;
+        // Tabelle und Manager-Gruppe bleiben app-lokal konfiguriert.
+        $context->registerService(DbTemporaryAdminAccessRepository::class, static fn($c): DbTemporaryAdminAccessRepository => new DbTemporaryAdminAccessRepository($c->get(IDBConnection::class), 'flz_room_admin_access'));
+        $context->registerServiceAlias(TemporaryAdminAccessRepositoryInterface::class, DbTemporaryAdminAccessRepository::class);
+        $context->registerService(GroupTemporaryAdminAccessManagerPolicy::class, static fn($c): GroupTemporaryAdminAccessManagerPolicy => new GroupTemporaryAdminAccessManagerPolicy($c->get(IGroupManager::class), 'Datenschutzbeauftragte'));
+        $context->registerServiceAlias(TemporaryAdminAccessManagerPolicy::class, GroupTemporaryAdminAccessManagerPolicy::class);
         $context->registerServiceAlias(TemporaryAdminAccessChecker::class, TemporaryAdminAccessService::class);
-        $context->registerServiceAlias(
-            TemporaryAdminAccessRepositoryInterface::class,
-            TemporaryAdminAccessRepository::class
-        );
+        $context->registerServiceAlias(TemporaryAdminAccessManager::class, TemporaryAdminAccessService::class);
+        // App-lokale Retention-Historie der Adminfreigaben auf derselben Tabelle.
+        $context->registerService(RoomAdminAccessHistoryRepository::class, static fn($c): RoomAdminAccessHistoryRepository => new RoomAdminAccessHistoryRepository($c->get(IDBConnection::class)));
+        $context->registerServiceAlias(RoomAdminAccessHistoryRepositoryInterface::class, RoomAdminAccessHistoryRepository::class);
     }
 
     public function boot(IBootContext $context): void
