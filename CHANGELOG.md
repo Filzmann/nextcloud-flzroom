@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Browser-Bundle `js/shared/` auf `flz_shared` 0.4.0 aktualisiert (inkl. `tabs.js`, `l10n.js`, `pdfjs-loader.js`; Lock-Datei entsprechend).
+- Einstellungstab: `js/settings-tabs.js` nutzt statt eigener `SettingsTabs`-Klasse das gebündelte `shared.ui.Tabs` (`new shared.ui.Tabs({ root: document, hash: true })`); `templates/index.php` lädt `shared/tabs` an derselben Position vor dem Auto-Init. Verhalten identisch (Klick, ArrowLeft/Right/Home/End mit Fokus, aria-selected/tabindex, Panel-Umschaltung, Location-Hash-Initialwahl mit Vorrang vor dem serverseitig markierten Tab).
+- `css/style.css`: tote Admin-Grant-Warnungs-Blöcke mit Fremdpräfixen (`.recr-`/`.bq-`/`.data-protection-admin-grant-warning` inkl. `summary`- und `__details`-Varianten) entfernt; das sichtbare Styling kommt aus `js/shared/overlay.js` (`.flz-shared-warn-trigger`/`.flz-shared-overlay`).
+
 ## 0.13.4 (2026-12-04)
 
 - Store-Auftritt überarbeitet (beauftragt Simon, 04.12.2026): neues Filzmann-App-Icon (`img/app.svg`, Markenfarbe #245b78 mit Raum-Motiv), Markdown-Beschreibungen de/en in `appinfo/info.xml` mit Feature-Liste und dezentem Verweis auf https://simonbeyer.de/filzmann/ sowie drei Store-Screenshots (`<screenshot>`-URLs auf simonbeyer.de, lokale Kopien in `img/screenshots/`).
