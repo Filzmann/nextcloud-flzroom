@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Store-Auftritt überarbeitet (beauftragt Simon, 04.12.2026): neues Filzmann-App-Icon (`img/app.svg`, Markenfarbe #245b78 mit Raum-Motiv), Markdown-Beschreibungen de/en in `appinfo/info.xml` mit Feature-Liste und dezentem Verweis auf https://simonbeyer.de/filzmann/ sowie drei Store-Screenshots (`<screenshot>`-URLs auf simonbeyer.de, lokale Kopien in `img/screenshots/`).
+
 ## 0.13.3 (2026-12-03)
 
 - Processing-IDs im Katalog `resources/privacy-processing.json` schema-konform
