@@ -24,7 +24,7 @@ Offene App von Filzmann Software – mehr unter https://simonbeyer.de/filzmann/<
 Server-side permissions, least privilege and privacy/security by design. Fully standalone operational without other Filzmann apps.
 
 Open app by Filzmann Software – learn more at https://simonbeyer.de/filzmann/</description>
-    <version>0.13.3</version>
+    <version>0.13.4</version>
     <licence>agpl</licence>
     <author>Filzmann Software</author>
     <namespace>FlzRooms</namespace>
