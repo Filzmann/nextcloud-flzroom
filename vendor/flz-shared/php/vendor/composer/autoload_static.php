@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInitFlzRoomsFlzShared3288cf9d068a2697
+class ComposerStaticInitFlzRoomsFlzSharedab7d5c4a6138375e
 {
     public static $prefixLengthsPsr4 = array (
         'O' => 
@@ -22,6 +22,15 @@ class ComposerStaticInitFlzRoomsFlzShared3288cf9d068a2697
 
     public static $classMap = array (
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
+        'OCA\\FlzRooms\\Vendor\\Filzmann\\Shared\\AdminAccess\\DbTemporaryAdminAccessRepository' => __DIR__ . '/../..' . '/src/AdminAccess/DbTemporaryAdminAccessRepository.php',
+        'OCA\\FlzRooms\\Vendor\\Filzmann\\Shared\\AdminAccess\\GroupTemporaryAdminAccessManagerPolicy' => __DIR__ . '/../..' . '/src/AdminAccess/GroupTemporaryAdminAccessManagerPolicy.php',
+        'OCA\\FlzRooms\\Vendor\\Filzmann\\Shared\\AdminAccess\\TemporaryAdminAccessChecker' => __DIR__ . '/../..' . '/src/AdminAccess/TemporaryAdminAccessChecker.php',
+        'OCA\\FlzRooms\\Vendor\\Filzmann\\Shared\\AdminAccess\\TemporaryAdminAccessController' => __DIR__ . '/../..' . '/src/AdminAccess/TemporaryAdminAccessController.php',
+        'OCA\\FlzRooms\\Vendor\\Filzmann\\Shared\\AdminAccess\\TemporaryAdminAccessDeniedException' => __DIR__ . '/../..' . '/src/AdminAccess/TemporaryAdminAccessDeniedException.php',
+        'OCA\\FlzRooms\\Vendor\\Filzmann\\Shared\\AdminAccess\\TemporaryAdminAccessManager' => __DIR__ . '/../..' . '/src/AdminAccess/TemporaryAdminAccessManager.php',
+        'OCA\\FlzRooms\\Vendor\\Filzmann\\Shared\\AdminAccess\\TemporaryAdminAccessManagerPolicy' => __DIR__ . '/../..' . '/src/AdminAccess/TemporaryAdminAccessManagerPolicy.php',
+        'OCA\\FlzRooms\\Vendor\\Filzmann\\Shared\\AdminAccess\\TemporaryAdminAccessRepositoryInterface' => __DIR__ . '/../..' . '/src/AdminAccess/TemporaryAdminAccessRepositoryInterface.php',
+        'OCA\\FlzRooms\\Vendor\\Filzmann\\Shared\\AdminAccess\\TemporaryAdminAccessService' => __DIR__ . '/../..' . '/src/AdminAccess/TemporaryAdminAccessService.php',
         'OCA\\FlzRooms\\Vendor\\Filzmann\\Shared\\Controller\\ApiResponder' => __DIR__ . '/../..' . '/src/Controller/ApiResponder.php',
         'OCA\\FlzRooms\\Vendor\\Filzmann\\Shared\\Model\\ModelApiTrait' => __DIR__ . '/../..' . '/src/Model/ModelApiTrait.php',
         'OCA\\FlzRooms\\Vendor\\Filzmann\\Shared\\Service\\AppLogger' => __DIR__ . '/../..' . '/src/Service/AppLogger.php',
@@ -32,9 +41,9 @@ class ComposerStaticInitFlzRoomsFlzShared3288cf9d068a2697
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInitFlzRoomsFlzShared3288cf9d068a2697::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInitFlzRoomsFlzShared3288cf9d068a2697::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInitFlzRoomsFlzShared3288cf9d068a2697::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInitFlzRoomsFlzSharedab7d5c4a6138375e::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInitFlzRoomsFlzSharedab7d5c4a6138375e::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInitFlzRoomsFlzSharedab7d5c4a6138375e::$classMap;
 
         }, null, ClassLoader::class);
     }
