@@ -117,3 +117,10 @@ curl -I https://apps.nextcloud.com/apps/flzrooms
 - signature.json: 132 Hash-Keys, 0 mit `flzrooms/`-Präfix (integrity:sign-app auf entpacktem Verzeichnis).
 - Store-Upload via API (JSON, POST /api/v1/apps/releases): HTTP 200 am 2026-12-01; Store-Seite apps/flzrooms listet 0.13.1 + 0.13.2 mit der v0.13.2-Download-URL. apps.json-CDN puffert (max-age 14400s) — teamcloud-seitig Fetcher-Cache löschen.
 - Production-Regel: ab Store-Release gilt die App als Production ohne breaking changes (ADR 0005 im Parent).
+
+## 9. Patch-Release 0.13.3 (2026-12-03)
+- Version 0.13.3 in `appinfo/info.xml`, CHANGELOG ergänzt; Commit 9b06944 auf Branch `docs/evidence-0.13.2` (gepusht).
+- Inhalt: Handbuch-Screenshots gegen echte DDEV-Ansichten ausgetauscht; Processing-IDs schema-konform ohne Punkt-Präfix (Rebrand-Regression); Parent-Builder löst App-ID über `workspace-repositories.tsv` auf.
+- Store-Kandidat: `dist/flzrooms-store-0.13.3.tar.gz` (Gate grün, 26 Maschinenchecks OK); signiert `dist/flzrooms-store-v0.13.3-signed.tar.gz`, SHA-256 `f8811a468aefae15fa793f0f9e85136625c8db79e41ba6b94bc5f6a5699bcdf5`; signature.json 138 Hash-Keys ohne Präfix; `occ integrity:check-app` Exit 0 + manuelle sha512-Verifikation 138/138.
+- GitHub-Release v0.13.3 (Commit 9b06944): https://github.com/Filzmann/nextcloud-flzrooms/releases/download/v0.13.3/flzrooms-store-v0.13.3-signed.tar.gz (HTTP 200 verifiziert).
+- Store-Upload: POST /api/v1/apps/releases (JSON download+signature) → HTTP 201 am 2026-12-03; Store-Seite apps/flzrooms listet 0.13.3.

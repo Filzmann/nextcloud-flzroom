@@ -1,5 +1,31 @@
 # Changelog
 
+## 0.13.4 (2026-12-04)
+
+- Store-Auftritt überarbeitet (beauftragt Simon, 04.12.2026): neues Filzmann-App-Icon (`img/app.svg`, Markenfarbe #245b78 mit Raum-Motiv), Markdown-Beschreibungen de/en in `appinfo/info.xml` mit Feature-Liste und dezentem Verweis auf https://simonbeyer.de/filzmann/ sowie drei Store-Screenshots (`<screenshot>`-URLs auf simonbeyer.de, lokale Kopien in `img/screenshots/`).
+
+## 0.13.3 (2026-12-03)
+
+- Processing-IDs im Katalog `resources/privacy-processing.json` schema-konform
+  ohne App-Präfix/Punkt (`room_booking_management`,
+  `secretariat_foreign_booking_intervention`, `temporary_admin_full_access`,
+  `personal_admin_layout`); das Rebrand hatte `flzrooms.*` eingeführt, was das
+  kanonische Muster `^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$` (docs/contracts/
+  privacy-processing-metadata.schema.json) verletzt und den zentralen
+  Provider-Vertragstest im Parent brach. Die Risk-Scope-ID in flz_data_protection
+  bleibt `flzrooms.secretariat_foreign_booking_intervention` (Scope-Verträge
+  erlauben Punkte; `app_id.processing_id`-Konvention bleibt gewahrt).
+- Handbuch-Screenshots gegen echte App-Ansichten ausgetauscht: Monatsübersicht
+  Dezember 2026 mit Beispielbuchungen, Dialog `Raumbuchung bearbeiten` und
+  Einstellungstab `Räume verwalten` (Raumliste, Berechtigungsmatrix,
+  Aufbewahrungsprüfung). Alle Bilder wurden in der lokalen DDEV-Umgebung mit
+  dem synthetischen Demo-Pack aufgenommen (`docs/manual/screenshots/`, Manifest
+  in `screenshots.tsv`); das Handbuch referenziert jeden Eintrag.
+- Standalone-Navigation: Registriert den eigenen Hauptnavigationseintrag zusätzlich, wenn
+  die OrgSuite-Capability `menu_apps['flz']` meldet und `flzrooms` darin fehlt (Fallback gegen
+  stilles Verschwinden aus dem Suite-Menü, z. B. nach App-ID-Umbenennungen). Vertrag:
+  `orgsuite/docs/architecture.md`. Tests: `tests/StandaloneNavigationListenerTest.php` (Faelle a-g).
+
 ## 0.13.2 (2026-12-01)
 
 - Provider-Missing-Guards: Fehlende oder zu alte optionale Provider-Apps

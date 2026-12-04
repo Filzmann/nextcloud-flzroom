@@ -191,5 +191,30 @@ namespace {
 	$listener_d->handle(new LoadAdditionalEntriesEvent());
 	assertNavigationCount($nav_d, 0, 'Test (d)');
 
+	// Test case (e): orgsuite enabled + menu_enabled=true + menu_apps enthaelt flzrooms -> NO own entry
+	$nav_e = createNavigationManager();
+	$apps_e = createAppManager(true);
+	setupServerWithCapabilities(['orgsuite' => ['menu_enabled' => true, 'menu_apps' => ['flz' => ['flzcalendar', 'flzrooms'], 'br' => ['brtop']]]]);
+	$listener_e = new StandaloneNavigationListener($session, $apps_e, $nav_e, $url, $l10n);
+	$listener_e->handle(new LoadAdditionalEntriesEvent());
+	assertNavigationCount($nav_e, 0, 'Test (e)');
+
+	// Test case (f): orgsuite enabled + menu_enabled=true + menu_apps ohne flzrooms -> eigener Eintrag (Fallback gegen stilles Verschwinden)
+	$nav_f = createNavigationManager();
+	$apps_f = createAppManager(true);
+	setupServerWithCapabilities(['orgsuite' => ['menu_enabled' => true, 'menu_apps' => ['flz' => ['flzcalendar', 'flzplaner'], 'br' => ['brtop']]]]);
+	$listener_f = new StandaloneNavigationListener($session, $apps_f, $nav_f, $url, $l10n);
+	$listener_f->handle(new LoadAdditionalEntriesEvent());
+	assertNavigationCount($nav_f, 1, 'Test (f)');
+	assertNavigationEntry($nav_f, 0, ['id' => 'flzrooms', 'name' => 'Räume', 'href' => 'flzrooms.page.index'], 'Test (f)');
+
+	// Test case (g): orgsuite enabled + menu_enabled=true + menu_apps fehlt (alte OrgSuite) -> NO own entry (Abwaertskompatibilitaet)
+	$nav_g = createNavigationManager();
+	$apps_g = createAppManager(true);
+	setupServerWithCapabilities(['orgsuite' => ['menu_enabled' => true]]);
+	$listener_g = new StandaloneNavigationListener($session, $apps_g, $nav_g, $url, $l10n);
+	$listener_g->handle(new LoadAdditionalEntriesEvent());
+	assertNavigationCount($nav_g, 0, 'Test (g)');
+
 	echo "StandaloneNavigationListener tests passed\n";
 }

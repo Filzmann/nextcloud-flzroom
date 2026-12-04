@@ -103,7 +103,7 @@ Die priorisierte Produktplanung und offene Entscheidungen stehen in `ROADMAP.md`
 ## Gemeinsame Suite-Navigation
 
 - Ohne aktive OrgSuite registriert Filzmann Rooms einen eigenen Nextcloud-Hauptnavigationseintrag. Ab zwei FLZ-Produkten ersetzt `orgsuite` diesen durch den gemeinsamen Einstieg `FLZ`.
-- OrgSuite stellt die Capability `OCA\OrgSuite\Capability\SuiteMenuCapability` bereit, die `['orgsuite' => ['menu_enabled' => bool]]` zurückgibt. Filzmann Rooms registriert seinen eigenen Hauptnavigationseintrag, wenn OrgSuite für die angemeldete Person nicht aktiviert ist ODER die Capability explizit `menu_enabled === false` meldet. Fehlt die Capability-Klasse (alte OrgSuite-Version), gilt die Abwärtskompatibilität: kein eigener Eintrag bei aktivierter OrgSuite.
+- OrgSuite stellt die Capability `OCA\OrgSuite\Capability\SuiteMenuCapability` bereit, die `['orgsuite' => ['menu_enabled' => bool, 'menu_apps' => array{flz:list<string>,br:list<string>}]]` zurückgibt. Filzmann Rooms registriert seinen eigenen Hauptnavigationseintrag, wenn OrgSuite für die angemeldete Person nicht aktiviert ist ODER die Capability explizit `menu_enabled === false` meldet ODER `menu_apps['flz']` vorhanden ist und `flzrooms` darin fehlt (Fallback, damit der Eintrag nicht still verschwindet). Fehlt `menu_apps` (alte OrgSuite-Version), gilt die Abwärtskompatibilität: kein eigener Eintrag bei aktivierter OrgSuite.
 - Das Template stellt den optionalen Menühost mit `data-suite="flz"` und `data-current-app="flzrooms"` bereit, lädt aber keine OrgSuite-Assets direkt.
 - Ohne Kalender oder Assistenzplanung bleiben Raumbuchungen vollständig manuell nutzbar; optionale Direktbuchungen dürfen nicht als harte Abhängigkeit modelliert werden.
 - Menuesichtbarkeit ist keine Berechtigung.
@@ -131,6 +131,19 @@ Die priorisierte Produktplanung und offene Entscheidungen stehen in `ROADMAP.md`
 - `AGENTS.md` enthält ausschließlich verbindliche Arbeits-, Sicherheits-,
   Architektur- und Prüfregeln. Zusätzliche Dokumente werden in `README.md`
   mit eindeutiger Zuständigkeit eingeordnet.
+
+## Bedienungsbeständigkeit
+
+„Was funktioniert, darf bleiben“ (verbindlich ab 2026-12-04): Bewährte
+Navigation, Bezeichnungen, Position und Reihenfolge häufig benutzter
+Bedienelemente, Symbole, semantische Farben, Standardwerte und Interaktionen
+bleiben erhalten; sichtbare Änderungen brauchen einen konkreten Nutzen und
+erfolgen als kleinste wirksame Änderung. Die vollständige Regel steht im
+lokalen Skill `work-in-nextcloud-app` (Abschnitt „UI and accessibility
+contract“). Das Release-Gate „Bedienungsregression“ ist in
+`docs/manual-acceptance.md` verankert; wesentliche geplante Änderungen am
+erlernten Bedienablauf benötigen vor regulärer Umsetzung bzw. Veröffentlichung
+die explizite Freigabe durch Simon.
 
 ## Parent-Governance-Vertrag: 2
 

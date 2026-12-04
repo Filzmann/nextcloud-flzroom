@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace OCA\FlzRooms\Listener;
 
+use OCA\FlzRooms\AppInfo\AppId;
 use OCP\App\IAppManager;
 use OCP\EventDispatcher\Event;
 use OCP\EventDispatcher\IEventListener;
@@ -18,6 +19,7 @@ use Throwable;
 /** @template-implements IEventListener<LoadAdditionalEntriesEvent> */
 final class StandaloneNavigationListener implements IEventListener {
     private const SUITE_APP_ID = 'orgsuite';
+    private const SUITE = 'flz';
 
     public function __construct(
         private IUserSession $userSession,
@@ -54,8 +56,18 @@ final class StandaloneNavigationListener implements IEventListener {
             $capabilities = $manager->getCapabilities();
             
             // Defensively check for the orgsuite capability and menu_enabled flag
-            if (isset($capabilities['orgsuite']['menu_enabled']) 
+            if (isset($capabilities['orgsuite']['menu_enabled'])
                 && $capabilities['orgsuite']['menu_enabled'] === false) {
+                $this->registerOwnNavigation();
+                return;
+            }
+
+            // menu_apps fallback: if the suite menu is enabled and publishes its app ids,
+            // but our own app id is missing (e.g. catalog not yet updated), register our
+            // own entry so the app does not silently disappear from the navigation.
+            // A missing menu_apps key (old orgsuite version) keeps the default below.
+            $menuApps = $capabilities['orgsuite']['menu_apps'][self::SUITE] ?? null;
+            if (is_array($menuApps) && !in_array(AppId::VALUE, $menuApps, true)) {
                 $this->registerOwnNavigation();
                 return;
             }
